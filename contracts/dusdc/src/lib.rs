@@ -86,7 +86,6 @@ fn move_balance(env: &Env, from: &Address, to: &Address, amount: i128) -> Result
 
 #[contractimpl]
 impl DUsdc {
-    #[constructor]
     pub fn __constructor(
         env: Env,
         admin: Address,

@@ -34,7 +34,6 @@ pub struct Guardrail;
 impl Guardrail {
     // ---------------------------------------------------------------- lifecycle
 
-    #[constructor]
     pub fn __constructor(env: Env, admin: Address) {
         env.storage().instance().set(&DataKey::Admin, &admin);
         env.storage().instance().set(&DataKey::Paused, &false);

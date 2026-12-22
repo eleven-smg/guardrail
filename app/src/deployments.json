@@ -1,0 +1,13 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "deployedAt": "",
+  "contracts": {
+    "guardrail": { "id": "", "wasmHash": "", "deployTx": "", "version": "guardrail-1.0.0" },
+    "dusdc": { "id": "", "wasmHash": "", "deployTx": "", "symbol": "dUSDC", "decimals": 7, "faucetAmount": "100000000000" }
+  },
+  "actors": { "admin": "" }
+}

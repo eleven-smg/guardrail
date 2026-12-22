@@ -640,7 +640,10 @@ fn list_policies_by_owner_and_subject() {
     );
     let by_owner = s.client.list_policies(&s.owner);
     assert_eq!(by_owner.len(), 2);
-    let ids: Vec<u64> = by_owner.iter().map(|p: Policy| p.id).collect();
+    let mut ids: Vec<u64> = Vec::new(&s.env);
+    for p in by_owner.iter() {
+        ids.push_back(p.id);
+    }
     assert!(ids.contains(&a) && ids.contains(&b));
     assert_eq!(s.client.list_subject_policies(&s.subject).len(), 2);
     assert_eq!(s.client.list_subject_policies(&s.other).len(), 0);

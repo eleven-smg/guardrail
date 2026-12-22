@@ -1,4 +1,7 @@
-use soroban_sdk::{testutils::Address as _, Address, Env, String, Symbol};
+use soroban_sdk::{
+    testutils::{Address as _, Ledger as _},
+    Address, Env, String, Symbol,
+};
 
 use crate::{DUsdc, DUsdcClient, Error, FAUCET_COOLDOWN};
 
@@ -19,7 +22,8 @@ fn setup<'a>() -> (Env, DUsdcClient<'a>, Address) {
             10_000 * USDC,
         ),
     );
-    (env, DUsdcClient::new(&env, &id), admin)
+    let client = DUsdcClient::new(&env, &id);
+    (env, client, admin)
 }
 
 #[test]
