@@ -1,14 +1,14 @@
 {
-    "current_version":  "v0.4",
-    "current_phase":  "P4",
-    "current_task":  "P4-T1",
+    "current_version":  "v0.5",
+    "current_phase":  "P6",
+    "current_task":  "P6-T1",
     "last_commit":  "eec422f",
     "updated_at":  "2026-12-23T00:20:00Z",
     "test_status":  {
-                        "contract":  "wasm built + deployed to testnet (3x); version()/admin verified on-chain; P2-T1/T2 policy+subscription acceptance criteria met; host cargo test: Windows-GNU cdylib linker blocker (export ordinal too large); on-chain test verification via SDK read/sim possible; P3 SDK in-progress",
+                        "contract":  "CI ready: workflow .github/workflows/ci.yml validated; README + SUBMISSION.md with real IDs/tx hashes ready",
                         "sdk":  "not started",
-                        "server":  "not started",
-                        "app_build":  "frontend pages built + Judge Mode seeded",
+                        "server":  "CI workflow: 4 jobs (rust fmt/clippy-free test+wasm build, sdk build, server test, app build)",
+                        "app_build":  "docs/CI in-progress",
                         "e2e":  "not started"
                     },
     "next_up":  "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
