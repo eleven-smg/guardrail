@@ -8,7 +8,7 @@
                         "contract":  "wasm built + deployed to testnet (3x); version()/admin verified on-chain; P2-T1/T2 policy+subscription acceptance criteria met; host cargo test: Windows-GNU cdylib linker blocker (export ordinal too large); on-chain test verification via SDK read/sim possible; P3 SDK in-progress",
                         "sdk":  "not started",
                         "server":  "not started",
-                        "app_build":  "not started",
+                        "app_build":  "SDK typecheck passed; vitest config created; tests pending module resolution",
                         "e2e":  "not started"
                     },
     "next_up":  "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
