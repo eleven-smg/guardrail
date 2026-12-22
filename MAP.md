@@ -54,7 +54,7 @@ Existing Stellar tooling is developer-first (Standing Order Labs, Subfy, Cards40
 │ Stellar Testnet              │      │  server/ (Fastify, TypeScript)     │
 │ • Soroban RPC                │◀─────│  • event indexer (getEvents poll)  │
 │ • Guardrail contract         │      │  • REST: policies/plans/subs/log   │
-│ • Demo USDC SAC (USDC:G...)  │      │  • faucet + fee-bump relayer       │
+│ • Test USDC (TUSD) (SEP-41)  │      │  • faucet + fee-bump relayer       │
 │ • Horizon (balances)         │      │  • /api/seed (server-side demo)    │
 └──────────────────────────────┘      └────────────────────────────────────┘
 ```
@@ -114,7 +114,7 @@ on touch (threshold 30d, extend 120d). Instance bumped on every entrypoint.
 ## 7. Stellar primitives used
 
 * **Soroban** contract with `#[contracttype]` storage, `contractevent` events, TTL bumps.
-* **Stellar Asset Contract (SAC)** for the demo USDC — real token transfers, not bookkeeping.
+* **Stellar Asset Contract (SAC)** for Test USDC (TUSD) — real token transfers, not bookkeeping.
 * **`require_auth` delegation**: owner (parent) authorizes rules; subject (kid/agent) authorizes spends; merchant authorizes charges. Three distinct signers, one contract.
 * **Testnet RPC + Friendbot**, `stellar` CLI 30.x for deploy, `stellar contract invoke` for smoke tests.
 * Roadmap (documented, not v1.0): OZ Smart Account + WebAuthn secp256r1 verifier for true passkey accounts, fee-bump sponsorship in production, ZK proof-of-income module.

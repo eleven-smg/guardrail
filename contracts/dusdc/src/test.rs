@@ -16,8 +16,8 @@ fn setup<'a>() -> (Env, DUsdcClient<'a>, Address) {
         DUsdc,
         (
             admin.clone(),
-            String::from_str(&env, "Guardrail Demo USDC"),
-            Symbol::new(&env, "dUSDC"),
+            String::from_str(&env, "Test USDC (TUSD)"),
+            Symbol::new(&env, "TUSD"),
             7u32,
             10_000 * USDC,
         ),
@@ -30,7 +30,7 @@ fn setup<'a>() -> (Env, DUsdcClient<'a>, Address) {
 fn metadata() {
     let (_env, client, _admin) = setup();
     assert_eq!(client.decimals(), 7);
-    assert_eq!(client.symbol(), Symbol::new(&_env, "dUSDC"));
+    assert_eq!(client.symbol(), Symbol::new(&_env, "TUSD"));
     assert_eq!(client.total_supply(), 0);
     assert_eq!(client.faucet_amount(), 10_000 * USDC);
 }

@@ -1,5 +1,5 @@
 #![no_std]
-//! # dUSDC — demo USDC for Guardrail
+//! # TUSD — Test USDC (TUSD) for Guardrail
 //!
 //! A minimal SEP-41 token with one extra entrypoint: `faucet(to)`. Anyone who
 //! controls `to` can mint themselves a fixed amount every 60 seconds. That makes

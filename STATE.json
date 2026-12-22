@@ -1,10 +1,24 @@
 {
-  "current_version": "v0.0",
-  "current_phase": "P0",
-  "current_task": "P0-T1",
-  "last_commit": "",
-  "updated_at": "2026-12-20T03:30:00Z",
-  "test_status": {"contract": "not started", "sdk": "not started", "server": "not started", "app_build": "not started", "e2e": "not started"},
-  "next_up": "P1-T1: Rust toolchain + contract skeleton compiles to wasm",
-  "blockers": ["gh CLI not authenticated / no repo push yet — GITHUB_MCP_TOKEN for user eleven-smg available for API-based publish in P6-T4"]
+  "current_version": "v0.1",
+  "current_phase": "P1",
+  "current_task": "P1-T2",
+  "last_commit": "f5c5b05",
+  "updated_at": "2026-12-22T23:19:23Z",
+  "test_status": {
+    "contract": "wasm built + deployed to testnet; version()/admin verified on-chain; host cargo test pending (Windows-GNU cdylib linker — rlib-only workaround next)",
+    "sdk": "not started",
+    "server": "not started",
+    "app_build": "not started",
+    "e2e": "not started"
+  },
+  "next_up": "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
+  "blockers": [],
+  "deployed": {
+    "network": "testnet",
+    "guardrail": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
+    "guardrailDeployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
+    "tusd": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+    "tusdDeployTx": "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
+    "admin": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z"
+  }
 }

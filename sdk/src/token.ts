@@ -4,7 +4,7 @@ import { TESTNET } from './constants';
 import { ContractRejection, parseErrorCode } from './errors';
 import { scv, toNative } from './scval';
 
-/** SEP-41 client for the demo USDC token (works with any SAC too). */
+/** SEP-41 client for the Test USDC (TUSD) token (works with any SAC too). */
 export class TokenClient {
   readonly server: rpc.Server;
   readonly contract: Contract;

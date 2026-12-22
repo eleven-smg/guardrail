@@ -3,7 +3,7 @@ name = "dusdc"
 version = "1.0.0"
 edition = "2021"
 authors = ["Guardrail"]
-description = "Demo USDC (SEP-41) with a self-serve faucet for the Guardrail testnet demo"
+description = "Test USDC (TUSD) - a SEP-41 demo token with a self-serve faucet for the Guardrail testnet demo"
 license = "MIT"
 
 [lib]

@@ -54,7 +54,7 @@ export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
           </p>
           <div className="mt-4 space-y-3">
             <ContractRow label="Guardrail policy engine" id={config.contractId} />
-            <ContractRow label="Test USDC (demo) · dUSDC" id={config.tokenId} note="Purpose-built SEP-41 token with an open faucet. Testnet only, no real value." />
+            <ContractRow label="Test USDC (TUSD) · TUSD" id={config.tokenId} note="Purpose-built SEP-41 token with an open faucet. Testnet only, no real value." />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 text-[12px]">
             <div className="rounded-2xl border border-line bg-ink-900/60 p-3">
@@ -89,7 +89,7 @@ export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {data.balances[a!.id] !== undefined && (
-                      <span className="text-[11.5px] text-mist-dim">{Number(data.balances[a!.id]) / 1e7} dUSDC</span>
+                      <span className="text-[11.5px] text-mist-dim">{Number(data.balances[a!.id]) / 1e7} TUSD</span>
                     )}
                     <a href={config.explorerAccount(a!.address)} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-cyan hover:underline">
                       {shortAddr(a!.address, 4)} ↗
@@ -99,7 +99,7 @@ export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
               ))}
           </div>
           <div className="mt-3 rounded-2xl border border-warn/20 bg-warn/[0.05] px-3 py-2.5 text-[11.5px] leading-relaxed text-warn">
-            <b>Test USDC (demo)</b> is a purpose-built token for this demo, not real USDC. Secret keys live in
+            <b>Test USDC (TUSD)</b> is a purpose-built token for this demo, not real USDC. Secret keys live in
             localStorage for this browser only and can be reset at any time.
           </div>
           {onNavigate && (

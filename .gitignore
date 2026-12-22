@@ -18,3 +18,5 @@ tmp/
 .stellar/
 .wrangler/
 *.tsbuildinfo
+
+Microsoft/

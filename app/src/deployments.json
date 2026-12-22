@@ -4,10 +4,23 @@
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "horizonUrl": "https://horizon-testnet.stellar.org",
   "explorer": "https://stellar.expert/explorer/testnet",
-  "deployedAt": "",
+  "deployedAt": "2026-12-22",
   "contracts": {
-    "guardrail": { "id": "", "wasmHash": "", "deployTx": "", "version": "guardrail-1.0.0" },
-    "dusdc": { "id": "", "wasmHash": "", "deployTx": "", "symbol": "dUSDC", "decimals": 7, "faucetAmount": "100000000000" }
+    "guardrail": {
+      "id": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
+      "wasmHash": "43b3232cd533ffd89c2d46ec915e5a4a6f39db0a58f6d4edd8dc13e85e7a0009",
+      "deployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
+      "version": "guardrail-1.0.0"
+    },
+    "tusd": {
+      "id": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+      "wasmHash": "2c31729bdd2f29a9a6f3f2feb0962998a54d70359b7cf9f51551cd92a975860f",
+      "deployTx": "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
+      "name": "Test USDC (TUSD)",
+      "symbol": "TUSD",
+      "decimals": 7,
+      "faucetAmount": "100000000000"
+    }
   },
-  "actors": { "admin": "" }
+  "actors": { "admin": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z" }
 }

@@ -21,7 +21,7 @@ mod types;
 #[cfg(test)]
 mod test;
 
-use soroban_sdk::{contract, contractimpl, Address, Env, String, Symbol, Vec};
+use soroban_sdk::{contract, contractimpl, Address, Env, String, Vec};
 
 use crate::errors::Error;
 use crate::storage::{bump_instance, DataKey};
@@ -40,8 +40,8 @@ impl Guardrail {
         bump_instance(&env);
     }
 
-    pub fn version(env: Env) -> Symbol {
-        Symbol::new(&env, "guardrail-1.0.0")
+    pub fn version(env: Env) -> String {
+        String::from_str(&env, "guardrail-1.0.0")
     }
 
     pub fn admin(env: Env) -> Address {

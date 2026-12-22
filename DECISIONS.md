@@ -14,7 +14,7 @@ Format: `## D<n> · <title>` — context, decision, consequence.
 
 ## D3 · Demo token is a custom SAC (`USDC:<our issuer>`)
 **Context:** Circle's testnet USDC is rate-limited and not mintable by us.
-**Decision:** Deploy a classic asset `USDC` with a Guardrail-controlled testnet issuer. It is a real Stellar Asset Contract with the standard SAC interface. Clearly labeled "demo USDC (dUSDC), testnet only" in UI/docs.
+**Decision:** Deploy a classic asset `USDC` with a Guardrail-controlled testnet issuer. It is a real Stellar Asset Contract with the standard SAC interface. Clearly labeled "Test USDC (TUSD), testnet only" in UI/docs.
 **Consequence:** Faucet can mint arbitrary amounts for Judge Mode; contract code is identical to production.
 
 ## D4 · Embedded ed25519 signer in the browser (pre-approved fallback)

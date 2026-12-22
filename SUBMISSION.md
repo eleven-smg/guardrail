@@ -6,12 +6,12 @@
 Guardrail — programmable spending rules for smart accounts.
 
 ## Deployed contracts (Stellar Testnet)
-_Filled by P1-T2 / P2-T3. Every ID will have a matching deploy tx hash._
+_Deployed to Stellar Testnet (P1-T2). Every contract ID below has a matching deploy tx hash and was verified live with `stellar contract invoke`._
 
 | Contract | ID | Deploy tx |
 |---|---|---|
-| Guardrail | TBD | TBD |
-| Demo USDC (SAC) | TBD | TBD |
+| Guardrail (policy engine) | `CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF` | `883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b` |
+| Test USDC (TUSD) | `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ` | `7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158` |
 
 Network passphrase: `Test SDF Network ; September 2015`
 RPC: `https://soroban-testnet.stellar.org`
@@ -22,4 +22,4 @@ RPC: `https://soroban-testnet.stellar.org`
 - Demo video: TBD (script in `DEMO_SCRIPT.md`)
 
 ## What was built
-See README.md. Summary placeholder.
+Guardrail enforces spending rules on-chain. An owner grants a subject — a child, a teammate, or an AI agent — a **policy**: a per-transaction cap, a weekly/monthly budget, a merchant allowlist, and an expiry. The allowance sits in a vault held by the Soroban contract, and every payment (a one-off `spend` or a recurring subscription `charge`) runs the same rule check and reverts with a typed error if any limit is broken. Owners can pause, resume, or instantly revoke-and-refund a policy. Deployed to Stellar Testnet; Judge Mode seeds a parent, a teen, an AI agent and a merchant so every rule path is clickable.

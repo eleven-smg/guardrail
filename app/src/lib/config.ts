@@ -12,14 +12,14 @@ export const config = {
   horizonUrl: deployments.horizonUrl ?? TESTNET.horizonUrl,
   explorer: deployments.explorer ?? TESTNET.explorerBase,
   contractId: env.VITE_CONTRACT_ID ?? (deployments as Deployments).contracts.guardrail.id ?? '',
-  tokenId: env.VITE_TOKEN_ID ?? (deployments as Deployments).contracts.dusdc.id ?? '',
+  tokenId: env.VITE_TOKEN_ID ?? (deployments as Deployments).contracts.tusd.id ?? '',
   admin: (deployments as Deployments).actors?.admin ?? '',
   deployedAt: (deployments as Deployments).deployedAt ?? '',
-  faucetAmount: BigInt((deployments as Deployments).contracts.dusdc.faucetAmount ?? '100000000000'),
+  faucetAmount: BigInt((deployments as Deployments).contracts.tusd.faucetAmount ?? '100000000000'),
   apiUrl: env.VITE_API_URL ?? '',
   isConfigured: Boolean(
     (env.VITE_CONTRACT_ID ?? (deployments as Deployments).contracts.guardrail.id) &&
-      (env.VITE_TOKEN_ID ?? (deployments as Deployments).contracts.dusdc.id),
+      (env.VITE_TOKEN_ID ?? (deployments as Deployments).contracts.tusd.id),
   ),
   explorerTx: (hash: string) => `${env.VITE_EXPLORER ?? deployments.explorer ?? TESTNET.explorerBase}/tx/${hash}`,
   explorerContract: (id: string) => `${env.VITE_EXPLORER ?? deployments.explorer ?? TESTNET.explorerBase}/contract/${id}`,

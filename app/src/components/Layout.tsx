@@ -134,7 +134,7 @@ export function Layout({ view, onNavigate, children }: { view: View; onNavigate:
             </a>
             <div className="flex items-center justify-between gap-2 text-[11.5px] text-mist">
               <span>Token</span>
-              <span className="font-mono text-[10.5px] text-mist-dim">dUSDC</span>
+              <span className="font-mono text-[10.5px] text-mist-dim">TUSD</span>
             </div>
           </div>
         </div>

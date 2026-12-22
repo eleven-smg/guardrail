@@ -126,7 +126,7 @@ function NotConfigured() {
       </p>
       <pre className="mono mt-4 overflow-x-auto rounded-2xl border border-line bg-ink-900 p-4 text-[12px] leading-relaxed text-chalk">
 {`npm install
-npm run deploy        # builds wasm, deploys guardrail + dUSDC to testnet
+npm run deploy        # builds wasm, deploys guardrail + TUSD to testnet
 npm run dev           # start the app`}
       </pre>
       <p className="mt-4 text-[12.5px] leading-relaxed text-mist-dim">
@@ -233,7 +233,7 @@ function Landing({ onStart, seeding, steps }: { onStart: () => void; seeding: bo
                 <Icon name="check" className="h-3 w-3 text-good" /> No backend required
               </span>
               <span className="chip">
-                <Icon name="check" className="h-3 w-3 text-good" /> Test USDC (demo) only
+                <Icon name="check" className="h-3 w-3 text-good" /> Test USDC (TUSD) only
               </span>
             </div>
           </div>

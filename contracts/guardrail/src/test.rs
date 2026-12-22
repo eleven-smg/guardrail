@@ -99,7 +99,10 @@ macro_rules! assert_err {
 #[test]
 fn version_and_admin() {
     let s = setup();
-    assert_eq!(s.client.version(), soroban_sdk::Symbol::new(&s.env, "guardrail-1.0.0"));
+    assert_eq!(
+        s.client.version(),
+        soroban_sdk::String::from_str(&s.env, "guardrail-1.0.0")
+    );
     assert_eq!(s.client.admin(), s.admin);
 }
 
