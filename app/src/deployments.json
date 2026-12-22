@@ -7,7 +7,7 @@
   "deployedAt": "2026-12-22",
   "contracts": {
     "guardrail": {
-      "id": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
+      "id": "CCDHCC4JFYBKWDOTZOU2HPSWGBAGPHMQ2EA344B2ZQLZ7J5C66TGBIES",
       "wasmHash": "43b3232cd533ffd89c2d46ec915e5a4a6f39db0a58f6d4edd8dc13e85e7a0009",
       "deployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
       "version": "guardrail-1.0.0"
