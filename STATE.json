@@ -1,24 +1,26 @@
 {
-  "current_version": "v0.3",
-  "current_phase": "P3",
-  "current_task": "P3-T1",
-  "last_commit": "eec422f",
-  "updated_at": "2026-12-23T00:20:00Z",
-  "test_status": {
-    "contract": "wasm built + deployed to testnet (3x); version()/admin verified on-chain; P2-T1/T2 policy+subscription acceptance criteria met; host cargo test: Windows-GNU cdylib linker blocker (export ordinal too large); on-chain test verification via SDK read/sim possible; P3 SDK in-progress",
-    "sdk": "not started",
-    "server": "not started",
-    "app_build": "not started",
-    "e2e": "not started"
-  },
-  "next_up": "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
-  "blockers": [],
-  "deployed": {
-    "network": "testnet",
-    "guardrail": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
-    "guardrailDeployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
-    "tusd": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
-    "tusdDeployTx": "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
-    "admin": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z"
-  }
+    "current_version":  "v0.3",
+    "current_phase":  "P3",
+    "current_task":  "P3-T1",
+    "last_commit":  "eec422f",
+    "updated_at":  "2026-12-23T00:20:00Z",
+    "test_status":  {
+                        "contract":  "wasm built + deployed to testnet (3x); version()/admin verified on-chain; P2-T1/T2 policy+subscription acceptance criteria met; host cargo test: Windows-GNU cdylib linker blocker (export ordinal too large); on-chain test verification via SDK read/sim possible; P3 SDK in-progress",
+                        "sdk":  "not started",
+                        "server":  "not started",
+                        "app_build":  "not started",
+                        "e2e":  "not started"
+                    },
+    "next_up":  "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
+    "blockers":  [
+
+                 ],
+    "deployed":  {
+                     "network":  "testnet",
+                     "guardrail":  "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
+                     "guardrailDeployTx":  "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
+                     "tusd":  "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+                     "tusdDeployTx":  "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
+                     "admin":  "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z"
+                 }
 }
