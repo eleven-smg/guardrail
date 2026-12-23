@@ -2,8 +2,8 @@
   "current_version": "v0.2",
   "current_phase": "P2",
   "current_task": "P2-T1/P2-T2: policy + subscription verification and tests",
-  "last_commit": "f953d1e",
-  "updated_at": "2026-12-23T01:45:00Z",
+  "last_commit": "011bc4b",
+  "updated_at": "2026-12-23T02:18:00Z",
   "test_status": {
     "contract": "wasm built + deployed CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807...); version()/admin verified on-chain; host cargo test blocked by Windows GNU export-ordinal limit; 47 test fns written in test.rs, not yet run",
     "sdk": "scaffold exists; vitest tests not yet run/passing",
