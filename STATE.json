@@ -1,26 +1,24 @@
 {
-    "current_version":  "v0.5",
-    "current_phase":  "P6",
-    "current_task":  "P6-T1",
-    "last_commit":  "eec422f",
-    "updated_at":  "2026-12-23T00:20:00Z",
-    "test_status":  {
-                        "contract":  "CI ready: workflow .github/workflows/ci.yml validated; README + SUBMISSION.md with real IDs/tx hashes ready",
-                        "sdk":  "not started",
-                        "server":  "CI workflow: 4 jobs (rust fmt/clippy-free test+wasm build, sdk build, server test, app build)",
-                        "app_build":  "docs/CI in-progress",
-                        "e2e":  "not started"
-                    },
-    "next_up":  "P2-T1/P2-T2: run the contract test suite and verify policy + subscription enforcement end-to-end on testnet",
-    "blockers":  [
-
-                 ],
-    "deployed":  {
-                     "network":  "testnet",
-                     "guardrail":  "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
-                     "guardrailDeployTx":  "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
-                     "tusd":  "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
-                     "tusdDeployTx":  "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
-                     "admin":  "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z"
-                 }
+  "current_version": "v0.2",
+  "current_phase": "P2",
+  "current_task": "P2-T1/P2-T2: policy + subscription verification and tests",
+  "last_commit": "f953d1e",
+  "updated_at": "2026-12-23T01:45:00Z",
+  "test_status": {
+    "contract": "wasm built + deployed CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807...); version()/admin verified on-chain; host cargo test blocked by Windows GNU export-ordinal limit; 47 test fns written in test.rs, not yet run",
+    "sdk": "scaffold exists; vitest tests not yet run/passing",
+    "server": "scaffold only (no server/src yet)",
+    "app_build": "not verified",
+    "e2e": "not started"
+  },
+  "next_up": "P2-T1/P2-T2: finish policy + subscription verification/tests; reconcile deployments JSON (CCDHCC4JFY vs CD5UZPJFY); P2-T3 smoke with real tx hashes",
+  "blockers": [],
+  "deployed": {
+    "network": "testnet",
+    "guardrail": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
+    "guardrailDeployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
+    "tusd": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+    "tusdDeployTx": "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
+    "admin": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z"
+  }
 }
