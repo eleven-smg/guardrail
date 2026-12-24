@@ -11,7 +11,7 @@
     "app_build": "not verified",
     "e2e": "not started"
   },
-  "next_up": "P2-T1/P2-T2: finish policy + subscription verification/tests; reconcile deployments JSON (CCDHCC4JFY vs CD5UZPJFY); P2-T3 smoke with real tx hashes",
+  "next_up": "P2-T1/P2-T2: finish policy + subscription verification/tests; deployments reconciled; P2-T3 redeploy v0.2 + on-chain smoke script with real tx hashes",
   "blockers": [],
   "deployed": {
     "network": "testnet",
