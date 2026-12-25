@@ -1,16 +1,16 @@
 {
   "current_version": "v0.2",
   "current_phase": "P2",
-  "current_task": "P2-T2",
+  "current_task": "P2-T3: Redeploy v0.2 + on-chain smoke script",
   "last_commit": "64b2658",
-  "updated_at": "2026-12-25T10:10:00Z",
+  "updated_at": "2026-12-25T12:01:30Z",
   "test_status": {
-    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib; verified by orchestrator after restoring paused-spend assertion); deployed contract CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807..., wasm 43b3232c...); version() verified on-chain",
+    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib); verified deployed contract CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807..., wasm 43b3232c..., version() guardrail-1.0.0). P2-T3 redeploy + on-chain smoke NOT yet verified (no deploy tx hash; smoke script not written/executed)",
     "sdk": "scaffold exists; vitest tests not yet run/passing",
     "server": "scaffold only (no server/src yet)",
     "app_build": "not verified",
     "e2e": "not started"
   },
-  "next_up": "P3-T1: TypeScript SDK (contract client) - scaffold, vitest config, typed wrappers for every contract call",
+  "next_up": "P2-T3: rebuild wasm (record sha256/size), deploy to testnet (record real deploy/upload tx hash + contract id, verify version() on-chain), write and execute scripts/smoke.mjs with real NEW tx hashes (create_policy, fund_policy, spend allowed, spend rejected, set_paused+withdraw, create_plan+subscribe+charge), record tx hashes in deployments/testnet.json; then P3-T1",
   "blockers": []
 }
