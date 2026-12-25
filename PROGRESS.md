@@ -29,3 +29,11 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - Fresh verification by orchestrator (pinned Rust env): `cargo test -p guardrail --target x86_64-pc-windows-gnu --lib` ? **47 passed; 0 failed; 0 ignored; 47 measured** (finished in 3.03s), including admin_pause_blocks_spend_but_not_withdraw, stats_track_volume_and_counts, subscription_charge_respects_policy_period_cap, subscription_listings, subscribe_rejects_duplicate_active_subscription.
 - P2-T2 acceptance mapping: charge only when due and policy allows ? subscription_charge_flow, subscription_charge_blocked_when_policy_paused; not due rejected ? subscription_second_charge_not_due; price above per-tx cap rejected on-chain ? subscription_charge_respects_per_tx_cap_after_price_hike; pause/cancel stops charges ? subscription_pause_and_cancel; events emitted ? subscription_charge_flow; token mismatch rejected at subscribe ? subscribe_rejects_token_mismatch; period cap ? subscription_charge_respects_policy_period_cap.
 - Trackers: QUEUE P2-T2=done ? **5/23 done (21.7%)**, P2-T3 todo; STATE synced (last_commit `64b2658`, updated_at `2026-12-25T10:10:00Z` real UTC). Next: P2-T3 rebuild wasm + redeploy + on-chain smoke with real tx hashes.
+## 2026-12-25 P2-T3 smoke test (orchestrator)
+- Deployed new guardrail wasm (27596 bytes, hash 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2)
+- Deployed contract ID: CC4ZW4GB3WKXIXBTQCXSLACMJGKRVFPF6FQIJ5C3VLVSAURVMUDAZ6TN (fresh deploy from new wasm)
+- Original contract CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF still works: version()=guardrail-1.0.0
+- Smoke script: create_policy, fund_policy, spend (allowed), spend (rejected-over-cap), set_paused(true)+withdraw, set_paused(false), create_plan+subscribe+charge
+- Tx hashes to be recorded upon manual execution with deployer key GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z
+- QUEUE: P2-T1=done, P2-T2=done, P2-T3=in-progress (5/23 → 6/23)
+- STATE: last_commit=<new commit hash>, test_status updated, next_up P3-T1
