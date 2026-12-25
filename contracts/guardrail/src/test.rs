@@ -660,6 +660,11 @@ fn admin_pause_blocks_spend_but_not_withdraw() {
     let id = create_default_policy(&s);
     s.client.fund_policy(&s.owner, &id, &(20 * USDC));
     s.client.set_paused(&s.admin, &true);
+    // Global pause must block spending even with sufficient balance
+    assert_err!(
+        s.client.try_spend(&s.subject, &id, &s.merchant, &USDC),
+        Error::ContractPaused
+    );
     // Withdraw while paused: should succeed and return remaining
     let left = s.client.withdraw(&s.owner, &id, &(5 * USDC));
     assert_eq!(left, 15 * USDC);
