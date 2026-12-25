@@ -2,15 +2,15 @@
   "current_version": "v0.2",
   "current_phase": "P2",
   "current_task": "P2-T2",
-  "last_commit": "a10dc173c13ff9f8c36d48250b82368dde70816a",
-  "updated_at": "2026-12-25T14:45:00Z",
+  "last_commit": "64b2658",
+  "updated_at": "2026-12-25T10:10:00Z",
   "test_status": {
-    "contract": "wasm built + deployed CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807...); version() verified on-chain; 47 test fns written in test.rs, all 47 now passing (P2-T1/P2-T2)",
+    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib; verified by orchestrator after restoring paused-spend assertion); deployed contract CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF (tx 883d1807..., wasm 43b3232c...); version() verified on-chain",
     "sdk": "scaffold exists; vitest tests not yet run/passing",
     "server": "scaffold only (no server/src yet)",
     "app_build": "not verified",
     "e2e": "not started"
   },
-  "next_up": "P2-T2: subscription module + 47/47 passing tests; P2-T3 redeploy v0.2 + on-chain smoke script with real tx hashes",
+  "next_up": "P2-T3: rebuild guardrail wasm (stellar contract build), redeploy v0.2, verify deployed wasm hash + version on-chain, run on-chain smoke script (spend/charge/set_paused etc.) with real new tx hashes recorded; then P3-T1",
   "blockers": []
 }

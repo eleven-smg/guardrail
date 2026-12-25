@@ -103,7 +103,7 @@
     "depends_on": [
       "P2-T1"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
       "contracts/guardrail/src/subscription.rs"
     ]
