@@ -189,6 +189,7 @@ pub fn subscribe(
     };
     save_sub(env, &sub);
     push_index(env, DataKey::SubscriberSubs(subscriber.clone()), id);
+    push_index(env, DataKey::PlanSubs(plan.id), id);
 
     let mut plan = plan;
     plan.subscriber_count += 1;
