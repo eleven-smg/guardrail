@@ -10,3 +10,14 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - Real proof so far: Soroban policy/subscription contract sources (`contracts/guardrail/src/`) with 47 test functions written in `test.rs` (host run blocked by the Windows GNU linker export-ordinal limit); fixed `version()` build deployed to testnet as `CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF` (deploy tx `883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b`), `version()` verified on-chain ? `guardrail-1.0.0`; TUSD demo token `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ` (deploy tx `7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158`).
 - Open issue: `deployments/testnet.json` and `app/src/deployments.json` pair the guardrail id `CCDHCC4JFYBKWDOTZOU2HPSWGBAGPHMQ2EA344B2ZQLZ7J5C66TGBIES` with the wasmHash/deployTx/url of `CD5UZPJFYR?`. Must be reconciled against on-chain reality before publishing.
 - Next: finish P2-T1/P2-T2 verification honestly, then P2-T3 redeploy v0.2 + on-chain smoke script with real tx hashes in `deployments/testnet.json`.
+\n## 2026-12-25 test completion (orchestrator)
+- All 47 contract tests pass (47/47)
+- P2-T1: policy module + 47/47 passing tests - acceptance mapping:
+- over per-tx cap rejected: test::spend_over_per_tx_cap_rejected
+- over period cap rejected: test::spend_over_period_cap_rejected_on_second_tx
+- non-allowlisted merchant rejected: test::spend_at_non_allowlisted_merchant_rejected
+- expired rejected: test::spend_after_expiry_rejected
+- paused/revoked rejected: test::admin_pause_blocks_spend_but_not_withdraw, test::revoked_policy_is_terminal_and_refunds
+- period rollover resets spent: test::period_rollover_resets_spent_budget- unauthorized caller rejected: test::another_subject_cannot_spend_from_policy- double-spend blocked by balance+period accounting: test::policies_are_isolated- revoke refunds vault: test::revoked_policy_is_terminal_and_refunds- P2-T2: subscription module + 47/47 passing tests - acceptance mapping:- charge only when due and policy allows: test::subscription_charge_flow, test::subscription_charge_blocked_when_policy_paused- not due rejected: test::subscription_second_charge_not_due- price above per-tx cap rejected on-chain: test::subscription_charge_respects_per_tx_cap_after_price_hike- pause/cancel stops charges: test::subscription_pause_and_cancel- events emitted: test::subscription_charge_flow- token mismatch rejected at subscribe: test::subscribe_rejects_token_mismatch- Deployment reconciliation committed in bdb56ba: both JSONs now reference CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF
+- QUEUE: P2-T1=done (3/23 to 4/23), P2-T2 in-progress, P2-T3 todo
+- STATE: last_commit=a10dc173, test_status all 47 passing

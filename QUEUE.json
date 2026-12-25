@@ -1,25 +1,445 @@
 [
-  {"id":"P0-T1","phase":"P0","version":"v0.0","title":"Bootstrap repo + planning files","spec":"git init, folder layout, MAP/QUEUE/STATE/PROGRESS/DECISIONS/BACKLOG/SUBMISSION, .gitignore, LICENSE","acceptance":["all 7 planning files exist","repo initialized on main with first commit"],"depends_on":[],"status":"done","files":["MAP.md","QUEUE.json","STATE.json","PROGRESS.md","DECISIONS.md","BACKLOG.md","SUBMISSION.md"]},
-  {"id":"P1-T1","phase":"P1","version":"v0.1","title":"Rust toolchain + contract skeleton compiles to wasm","spec":"install stable rust + wasm target, cargo workspace, scaffold guardrail contract crate with constructor + stub version(), build wasm release","acceptance":["cargo build --target wasm32v1-none --release succeeds","wasm artifact exists"],"depends_on":["P0-T1"],"status":"done","files":["contracts/guardrail/Cargo.toml","contracts/guardrail/src/lib.rs"]},
-  {"id":"P1-T2","phase":"P1","version":"v0.1","title":"Testnet deploy: Test USDC (TUSD) + guardrail v0.1","spec":"generate testnet identities, fund via friendbot, deploy custom USDC asset SAC + guardrail wasm, write deployments/testnet.json","acceptance":["contract IDs recorded with deploy tx hashes","stellar contract invoke version returns ok"],"depends_on":["P1-T1"],"status":"done","files":["deployments/testnet.json","scripts/deploy.sh"]},
-  {"id":"P2-T1","phase":"P2","version":"v0.2","title":"Policy module + tests","spec":"full policy lifecycle: create/update/pause/resume/revoke/fund/withdraw/spend/can_spend/policy_status, events, TTL, typed errors","acceptance":["over per-tx cap rejected","over period cap rejected","non-allowlisted merchant rejected","expired rejected","paused/revoked rejected","period rollover resets spent","unauthorized caller rejected","double-spend blocked by balance+period accounting","revoke refunds vault"],"depends_on":["P1-T2"],"status":"in-progress","files":["contracts/guardrail/src/policy.rs","contracts/guardrail/src/errors.rs","contracts/guardrail/src/storage.rs"]},
-  {"id":"P2-T2","phase":"P2","version":"v0.2","title":"Subscription module + tests","spec":"plans + subscriptions drawing from a policy vault; charge enforces due + policy rules; pause/cancel/resume; update_plan","acceptance":["charge succeeds only when due and policy allows","charge rejected when not due","price above per-tx cap rejected on-chain","pause/cancel stops charges","events emitted","token mismatch rejected at subscribe"],"depends_on":["P2-T1"],"status":"todo","files":["contracts/guardrail/src/subscription.rs"]},
-  {"id":"P2-T3","phase":"P2","version":"v0.2","title":"Redeploy v0.2 + on-chain smoke script","spec":"deploy final wasm, run smoke: create policy, fund, spend allowed, spend rejected, subscribe, charge","acceptance":["smoke script passes against testnet","tx hashes recorded in deployments/testnet.json"],"depends_on":["P2-T2"],"status":"todo","files":["scripts/smoke.mjs","deployments/testnet.json"]},
-  {"id":"P3-T1","phase":"P3","version":"v0.3","title":"TypeScript SDK (contract client)","spec":"packages/sdk: typed wrappers for every contract call, error code map, unit conversion, browser-safe (only stellar-sdk)","acceptance":["vitest unit tests for encoders/error map pass","used by app and server"],"depends_on":["P2-T3"],"status":"todo","files":["sdk/src/index.ts"]},
-  {"id":"P3-T2","phase":"P3","version":"v0.3","title":"Backend: indexer + REST API","spec":"server/: Fastify, Soroban getEvents polling indexer into JSON store, routes /api/policies /api/plans /api/subscriptions /api/activity /api/stats /api/health, /api/seed","acceptance":["unit tests for indexer decoding + routes pass","server boots and serves indexed events from testnet"],"depends_on":["P3-T1"],"status":"todo","files":["server/src/index.ts","server/src/indexer.ts","server/src/routes.ts"]},
-  {"id":"P3-T3","phase":"P3","version":"v0.3","title":"Backend: faucet + fee-bump relayer","spec":"/api/faucet (demo USDC + XLM for any testnet address, rate-limited), /api/relay (fee-bump any signed inner tx), /api/tx submit helper","acceptance":["relayer wraps and submits a signed tx paid by sponsor","faucet mints demo USDC","sponsor key never required by app"],"depends_on":["P3-T2"],"status":"todo","files":["server/src/relayer.ts","server/src/faucet.ts"]},
-  {"id":"P4-T1","phase":"P4","version":"v0.5","title":"Frontend shell + embedded signer + chain layer","spec":"Vite React TS Tailwind app, design system, local signer (localStorage), RPC client, identity switcher, toasts, explorer links","acceptance":["pnpm build passes","create account funds via friendbot/faucet","reads contract stats from testnet"],"depends_on":["P3-T3"],"status":"todo","files":["app/src/App.tsx","app/src/lib/chain.ts","app/src/lib/signer.ts"]},
-  {"id":"P4-T2","phase":"P4","version":"v0.5","title":"Owner dashboard: policy cards + create/edit/pause/revoke/fund","spec":"visual policy cards with spend progress, create sheet, edit, fund, withdraw, pause/resume, revoke","acceptance":["each action produces on-chain tx + UI updates","validation of caps/period/allowlist"],"depends_on":["P4-T1"],"status":"todo","files":["app/src/pages/Owner.tsx"]},
-  {"id":"P4-T3","phase":"P4","version":"v0.5","title":"Subject (kid/agent) view + spend log","spec":"identity picker, allowance ring/bars, remaining per-tx, spend log with tx links incl. failed attempts","acceptance":["shows remaining from chain","log links to stellar.expert testnet"],"depends_on":["P4-T2"],"status":"todo","files":["app/src/pages/Subject.tsx","app/src/components/SpendLog.tsx"]},
-  {"id":"P4-T4","phase":"P4","version":"v0.5","title":"Merchant checkout + subscription management","spec":"checkout panel with merchant picker, amount, attempt -> real spend or on-chain reject with reason; plan creation; subscriber manage subscriptions (pause/resume/cancel); charge now","acceptance":["allowed + over-cap + non-allowlisted flows work on-chain","subscription charge succeeds and is policy-gated"],"depends_on":["P4-T3"],"status":"todo","files":["app/src/pages/Merchant.tsx","app/src/pages/Subscriptions.tsx"]},
-  {"id":"P4-T5","phase":"P4","version":"v0.5","title":"Judge Mode one-click seed","spec":"seed parent/kid/merchant/agent keys, fund, create 3 policies + plan + subscription, switch to dashboard","acceptance":["cold browser -> seeded demo in <60s","idempotent / resettable"],"depends_on":["P4-T4"],"status":"todo","files":["app/src/lib/seed.ts","app/src/pages/Landing.tsx"]},
-  {"id":"P5-T1","phase":"P5","version":"v0.8","title":"End-to-end integration pass","spec":"run full demo story against testnet with seeded identities, fix issues","acceptance":["all 9 demo beats succeed with tx hashes recorded"],"depends_on":["P4-T5"],"status":"todo","files":["scripts/e2e-demo.mjs"]},
-  {"id":"P5-T2","phase":"P5","version":"v0.8","title":"Bug bash + UX hardening","spec":"mobile viewport check, loading/empty/error states, offline API fallback, copy polish","acceptance":["no console errors in main flows","errors show human-readable on-chain reason"],"depends_on":["P5-T1"],"status":"todo","files":["app/src"]},
-  {"id":"P6-T1","phase":"P6","version":"v1.0","title":"Contract test coverage expansion","spec":"auth tests (mock_auths), boundary tests, invariants, multi-policy isolation, state machine tests","acceptance":["cargo test >=30 tests green","wasm size reported"],"depends_on":["P5-T2"],"status":"todo","files":["contracts/guardrail/src/test.rs"]},
-  {"id":"P6-T2","phase":"P6","version":"v1.0","title":"CI workflow","spec":"GitHub Actions: rust fmt/clippy-free test+wasm build, sdk build, server test, app build","acceptance":[".github/workflows/ci.yml valid YAML with 4 jobs"],"depends_on":["P6-T1"],"status":"todo","files":[".github/workflows/ci.yml"]},
-  {"id":"P6-T3","phase":"P6","version":"v1.0","title":"README, SUBMISSION, docs","spec":"README with architecture, 5-min walkthrough, run instructions, limitations, roadmap; SUBMISSION.md with IDs + tx hashes","acceptance":["every command in README verified","no placeholder text"],"depends_on":["P6-T2"],"status":"todo","files":["README.md","SUBMISSION.md"]},
-  {"id":"P6-T4","phase":"P6","version":"v1.0","title":"Publish: GitHub public repo + Pages live link","spec":"push repo to GitHub via API token if available, enable Pages for static app build","acceptance":["public repo URL or exact human-only steps documented","live link verified or fallback documented"],"depends_on":["P6-T3"],"status":"todo","files":["README.md"]},
-  {"id":"P7-T1","phase":"P7","version":"v1.0","title":"Demo video script + recording checklist","spec":"shot-by-shot <3 min script tied to UI, with fallback captions, exact clicks","acceptance":["DEMO_SCRIPT.md exists with timestamps, narration, expected hashes"],"depends_on":["P6-T4"],"status":"todo","files":["DEMO_SCRIPT.md"]},
-  {"id":"P8-T1","phase":"P8","version":"v1.1","title":"Judge verification: fresh clone + cold run","spec":"delete build artifacts, run one-command setup, full tests, verify deployments JSON, verify live link","acceptance":["one-command setup works from clean state","all tests green","STATE reflects final"],"depends_on":["P7-T1"],"status":"todo","files":["scripts/verify.mjs"]},
-  {"id":"P8-T2","phase":"P8","version":"v1.1","title":"Release tag + backlog triage","spec":"tag v1.0.0, finalize BACKLOG, daily summaries","acceptance":["git tag exists","PROGRESS daily summary complete"],"depends_on":["P8-T1"],"status":"todo","files":["CHANGELOG.md"]}
+  {
+    "id": "P0-T1",
+    "phase": "P0",
+    "version": "v0.0",
+    "title": "Bootstrap repo + planning files",
+    "spec": "git init, folder layout, MAP/QUEUE/STATE/PROGRESS/DECISIONS/BACKLOG/SUBMISSION, .gitignore, LICENSE",
+    "acceptance": [
+      "all 7 planning files exist",
+      "repo initialized on main with first commit"
+    ],
+    "depends_on": [],
+    "status": "done",
+    "files": [
+      "MAP.md",
+      "QUEUE.json",
+      "STATE.json",
+      "PROGRESS.md",
+      "DECISIONS.md",
+      "BACKLOG.md",
+      "SUBMISSION.md"
+    ]
+  },
+  {
+    "id": "P1-T1",
+    "phase": "P1",
+    "version": "v0.1",
+    "title": "Rust toolchain + contract skeleton compiles to wasm",
+    "spec": "install stable rust + wasm target, cargo workspace, scaffold guardrail contract crate with constructor + stub version(), build wasm release",
+    "acceptance": [
+      "cargo build --target wasm32v1-none --release succeeds",
+      "wasm artifact exists"
+    ],
+    "depends_on": [
+      "P0-T1"
+    ],
+    "status": "done",
+    "files": [
+      "contracts/guardrail/Cargo.toml",
+      "contracts/guardrail/src/lib.rs"
+    ]
+  },
+  {
+    "id": "P1-T2",
+    "phase": "P1",
+    "version": "v0.1",
+    "title": "Testnet deploy: Test USDC (TUSD) + guardrail v0.1",
+    "spec": "generate testnet identities, fund via friendbot, deploy custom USDC asset SAC + guardrail wasm, write deployments/testnet.json",
+    "acceptance": [
+      "contract IDs recorded with deploy tx hashes",
+      "stellar contract invoke version returns ok"
+    ],
+    "depends_on": [
+      "P1-T1"
+    ],
+    "status": "done",
+    "files": [
+      "deployments/testnet.json",
+      "scripts/deploy.sh"
+    ]
+  },
+  {
+    "id": "P2-T1",
+    "phase": "P2",
+    "version": "v0.2",
+    "title": "Policy module + tests",
+    "spec": "full policy lifecycle: create/update/pause/resume/revoke/fund/withdraw/spend/can_spend/policy_status, events, TTL, typed errors",
+    "acceptance": [
+      "over per-tx cap rejected",
+      "over period cap rejected",
+      "non-allowlisted merchant rejected",
+      "expired rejected",
+      "paused/revoked rejected",
+      "period rollover resets spent",
+      "unauthorized caller rejected",
+      "double-spend blocked by balance+period accounting",
+      "revoke refunds vault"
+    ],
+    "depends_on": [
+      "P1-T2"
+    ],
+    "status": "done",
+    "files": [
+      "contracts/guardrail/src/policy.rs",
+      "contracts/guardrail/src/errors.rs",
+      "contracts/guardrail/src/storage.rs"
+    ]
+  },
+  {
+    "id": "P2-T2",
+    "phase": "P2",
+    "version": "v0.2",
+    "title": "Subscription module + tests",
+    "spec": "plans + subscriptions drawing from a policy vault; charge enforces due + policy rules; pause/cancel/resume; update_plan",
+    "acceptance": [
+      "charge succeeds only when due and policy allows",
+      "charge rejected when not due",
+      "price above per-tx cap rejected on-chain",
+      "pause/cancel stops charges",
+      "events emitted",
+      "token mismatch rejected at subscribe"
+    ],
+    "depends_on": [
+      "P2-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "contracts/guardrail/src/subscription.rs"
+    ]
+  },
+  {
+    "id": "P2-T3",
+    "phase": "P2",
+    "version": "v0.2",
+    "title": "Redeploy v0.2 + on-chain smoke script",
+    "spec": "deploy final wasm, run smoke: create policy, fund, spend allowed, spend rejected, subscribe, charge",
+    "acceptance": [
+      "smoke script passes against testnet",
+      "tx hashes recorded in deployments/testnet.json"
+    ],
+    "depends_on": [
+      "P2-T2"
+    ],
+    "status": "todo",
+    "files": [
+      "scripts/smoke.mjs",
+      "deployments/testnet.json"
+    ]
+  },
+  {
+    "id": "P3-T1",
+    "phase": "P3",
+    "version": "v0.3",
+    "title": "TypeScript SDK (contract client)",
+    "spec": "packages/sdk: typed wrappers for every contract call, error code map, unit conversion, browser-safe (only stellar-sdk)",
+    "acceptance": [
+      "vitest unit tests for encoders/error map pass",
+      "used by app and server"
+    ],
+    "depends_on": [
+      "P2-T3"
+    ],
+    "status": "todo",
+    "files": [
+      "sdk/src/index.ts"
+    ]
+  },
+  {
+    "id": "P3-T2",
+    "phase": "P3",
+    "version": "v0.3",
+    "title": "Backend: indexer + REST API",
+    "spec": "server/: Fastify, Soroban getEvents polling indexer into JSON store, routes /api/policies /api/plans /api/subscriptions /api/activity /api/stats /api/health, /api/seed",
+    "acceptance": [
+      "unit tests for indexer decoding + routes pass",
+      "server boots and serves indexed events from testnet"
+    ],
+    "depends_on": [
+      "P3-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "server/src/index.ts",
+      "server/src/indexer.ts",
+      "server/src/routes.ts"
+    ]
+  },
+  {
+    "id": "P3-T3",
+    "phase": "P3",
+    "version": "v0.3",
+    "title": "Backend: faucet + fee-bump relayer",
+    "spec": "/api/faucet (demo USDC + XLM for any testnet address, rate-limited), /api/relay (fee-bump any signed inner tx), /api/tx submit helper",
+    "acceptance": [
+      "relayer wraps and submits a signed tx paid by sponsor",
+      "faucet mints demo USDC",
+      "sponsor key never required by app"
+    ],
+    "depends_on": [
+      "P3-T2"
+    ],
+    "status": "todo",
+    "files": [
+      "server/src/relayer.ts",
+      "server/src/faucet.ts"
+    ]
+  },
+  {
+    "id": "P4-T1",
+    "phase": "P4",
+    "version": "v0.5",
+    "title": "Frontend shell + embedded signer + chain layer",
+    "spec": "Vite React TS Tailwind app, design system, local signer (localStorage), RPC client, identity switcher, toasts, explorer links",
+    "acceptance": [
+      "pnpm build passes",
+      "create account funds via friendbot/faucet",
+      "reads contract stats from testnet"
+    ],
+    "depends_on": [
+      "P3-T3"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src/App.tsx",
+      "app/src/lib/chain.ts",
+      "app/src/lib/signer.ts"
+    ]
+  },
+  {
+    "id": "P4-T2",
+    "phase": "P4",
+    "version": "v0.5",
+    "title": "Owner dashboard: policy cards + create/edit/pause/revoke/fund",
+    "spec": "visual policy cards with spend progress, create sheet, edit, fund, withdraw, pause/resume, revoke",
+    "acceptance": [
+      "each action produces on-chain tx + UI updates",
+      "validation of caps/period/allowlist"
+    ],
+    "depends_on": [
+      "P4-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src/pages/Owner.tsx"
+    ]
+  },
+  {
+    "id": "P4-T3",
+    "phase": "P4",
+    "version": "v0.5",
+    "title": "Subject (kid/agent) view + spend log",
+    "spec": "identity picker, allowance ring/bars, remaining per-tx, spend log with tx links incl. failed attempts",
+    "acceptance": [
+      "shows remaining from chain",
+      "log links to stellar.expert testnet"
+    ],
+    "depends_on": [
+      "P4-T2"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src/pages/Subject.tsx",
+      "app/src/components/SpendLog.tsx"
+    ]
+  },
+  {
+    "id": "P4-T4",
+    "phase": "P4",
+    "version": "v0.5",
+    "title": "Merchant checkout + subscription management",
+    "spec": "checkout panel with merchant picker, amount, attempt -> real spend or on-chain reject with reason; plan creation; subscriber manage subscriptions (pause/resume/cancel); charge now",
+    "acceptance": [
+      "allowed + over-cap + non-allowlisted flows work on-chain",
+      "subscription charge succeeds and is policy-gated"
+    ],
+    "depends_on": [
+      "P4-T3"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src/pages/Merchant.tsx",
+      "app/src/pages/Subscriptions.tsx"
+    ]
+  },
+  {
+    "id": "P4-T5",
+    "phase": "P4",
+    "version": "v0.5",
+    "title": "Judge Mode one-click seed",
+    "spec": "seed parent/kid/merchant/agent keys, fund, create 3 policies + plan + subscription, switch to dashboard",
+    "acceptance": [
+      "cold browser -> seeded demo in <60s",
+      "idempotent / resettable"
+    ],
+    "depends_on": [
+      "P4-T4"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src/lib/seed.ts",
+      "app/src/pages/Landing.tsx"
+    ]
+  },
+  {
+    "id": "P5-T1",
+    "phase": "P5",
+    "version": "v0.8",
+    "title": "End-to-end integration pass",
+    "spec": "run full demo story against testnet with seeded identities, fix issues",
+    "acceptance": [
+      "all 9 demo beats succeed with tx hashes recorded"
+    ],
+    "depends_on": [
+      "P4-T5"
+    ],
+    "status": "todo",
+    "files": [
+      "scripts/e2e-demo.mjs"
+    ]
+  },
+  {
+    "id": "P5-T2",
+    "phase": "P5",
+    "version": "v0.8",
+    "title": "Bug bash + UX hardening",
+    "spec": "mobile viewport check, loading/empty/error states, offline API fallback, copy polish",
+    "acceptance": [
+      "no console errors in main flows",
+      "errors show human-readable on-chain reason"
+    ],
+    "depends_on": [
+      "P5-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "app/src"
+    ]
+  },
+  {
+    "id": "P6-T1",
+    "phase": "P6",
+    "version": "v1.0",
+    "title": "Contract test coverage expansion",
+    "spec": "auth tests (mock_auths), boundary tests, invariants, multi-policy isolation, state machine tests",
+    "acceptance": [
+      "cargo test >=30 tests green",
+      "wasm size reported"
+    ],
+    "depends_on": [
+      "P5-T2"
+    ],
+    "status": "todo",
+    "files": [
+      "contracts/guardrail/src/test.rs"
+    ]
+  },
+  {
+    "id": "P6-T2",
+    "phase": "P6",
+    "version": "v1.0",
+    "title": "CI workflow",
+    "spec": "GitHub Actions: rust fmt/clippy-free test+wasm build, sdk build, server test, app build",
+    "acceptance": [
+      ".github/workflows/ci.yml valid YAML with 4 jobs"
+    ],
+    "depends_on": [
+      "P6-T1"
+    ],
+    "status": "todo",
+    "files": [
+      ".github/workflows/ci.yml"
+    ]
+  },
+  {
+    "id": "P6-T3",
+    "phase": "P6",
+    "version": "v1.0",
+    "title": "README, SUBMISSION, docs",
+    "spec": "README with architecture, 5-min walkthrough, run instructions, limitations, roadmap; SUBMISSION.md with IDs + tx hashes",
+    "acceptance": [
+      "every command in README verified",
+      "no placeholder text"
+    ],
+    "depends_on": [
+      "P6-T2"
+    ],
+    "status": "todo",
+    "files": [
+      "README.md",
+      "SUBMISSION.md"
+    ]
+  },
+  {
+    "id": "P6-T4",
+    "phase": "P6",
+    "version": "v1.0",
+    "title": "Publish: GitHub public repo + Pages live link",
+    "spec": "push repo to GitHub via API token if available, enable Pages for static app build",
+    "acceptance": [
+      "public repo URL or exact human-only steps documented",
+      "live link verified or fallback documented"
+    ],
+    "depends_on": [
+      "P6-T3"
+    ],
+    "status": "todo",
+    "files": [
+      "README.md"
+    ]
+  },
+  {
+    "id": "P7-T1",
+    "phase": "P7",
+    "version": "v1.0",
+    "title": "Demo video script + recording checklist",
+    "spec": "shot-by-shot <3 min script tied to UI, with fallback captions, exact clicks",
+    "acceptance": [
+      "DEMO_SCRIPT.md exists with timestamps, narration, expected hashes"
+    ],
+    "depends_on": [
+      "P6-T4"
+    ],
+    "status": "todo",
+    "files": [
+      "DEMO_SCRIPT.md"
+    ]
+  },
+  {
+    "id": "P8-T1",
+    "phase": "P8",
+    "version": "v1.1",
+    "title": "Judge verification: fresh clone + cold run",
+    "spec": "delete build artifacts, run one-command setup, full tests, verify deployments JSON, verify live link",
+    "acceptance": [
+      "one-command setup works from clean state",
+      "all tests green",
+      "STATE reflects final"
+    ],
+    "depends_on": [
+      "P7-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "scripts/verify.mjs"
+    ]
+  },
+  {
+    "id": "P8-T2",
+    "phase": "P8",
+    "version": "v1.1",
+    "title": "Release tag + backlog triage",
+    "spec": "tag v1.0.0, finalize BACKLOG, daily summaries",
+    "acceptance": [
+      "git tag exists",
+      "PROGRESS daily summary complete"
+    ],
+    "depends_on": [
+      "P8-T1"
+    ],
+    "status": "todo",
+    "files": [
+      "CHANGELOG.md"
+    ]
+  }
 ]
