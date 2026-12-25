@@ -11,6 +11,6 @@
     "app_build": "not verified",
     "e2e": "not started"
   },
-  "next_up": "P2-T3: rebuild guardrail wasm (stellar contract build), redeploy v0.2, verify deployed wasm hash + version on-chain, run on-chain smoke script (spend/charge/set_paused etc.) with real new tx hashes recorded; then P3-T1",
+  "next_up": "P3-T1: TypeScript SDK (contract client) - scaffold, vitest config, typed wrappers for every contract call",
   "blockers": []
 }
