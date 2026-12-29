@@ -2,15 +2,15 @@
   "current_version": "v0.5",
   "current_phase": "P4",
   "current_task": "P4-T5: Judge Mode one-click seed",
-  "last_commit": "076c7d5",
-  "updated_at": "2026-12-29T14:34:34Z",
+  "last_commit": "e39c13a",
+  "updated_at": "2026-12-29T16:05:00Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib). Fresh rebuild 2026-12-29: guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). node scripts/smoke.mjs PASSED 2026-12-29T00:59:02Z: 9 real testnet txs and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19).",
     "sdk": "115/115 vitest tests pass (3 test files) including Guardrail/TUSD error namespace separation and GuardrailClient token-error remap test; tsc --noEmit clean.",
     "server": "27/27 vitest tests pass (2 test files: api.test.ts, indexer.test.ts); Fastify server typecheck clean. Server relayer preserves inner tx signatures when re-wrapping (TransactionBuilder.cloneFrom drops them). Live /api/health checked earlier.",
     "app_build": "npm run typecheck clean across sdk/server/app; fresh vite build passes (678 modules). Browser P4-T2..P4-T4 verified on real testnet in connected Chrome extension: pause/resume/edit/topup/withdraw/revoke, allowance from chain, allowed spend + rejected over-cap #11 + rejected non-allowlisted #13, subscription charge + NotDue #19 reject, pause/resume/cancel, plan publish + subscribe; Activity shows real tx hashes/expert links.",
-    "e2e": "scripts/e2e-demo.mjs written (P5-T1) but not executed yet; P4-T5 pipelined seed code built but cold-seed <60s re-verification pending."
+    "e2e": "node scripts/e2e-demo.mjs PASSED 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed testnet txs, 7 rejected simulations (#11/#13/#8/#19/#18/#17/#9); deployments/e2e-result.json written. P4-T5 pipelined cold-seed <60s browser re-verification still pending."
   },
-  "next_up": "Verify P4-T5 cold seed with pipelined seed (<60s, idempotent, resettable) and commit; then run scripts/e2e-demo.mjs (P5-T1), P5-T2 UX checks, P6-T1..T4 docs/CI/publish, P7 demo video, P8 verify/release, DONE.md and DoraHacks BUIDL.",
+  "next_up": "Verify P4-T5 cold seed with pipelined seed (<60s, idempotent, resettable); P5-T2 UX hardening; P6-T2 CI validation, P6-T3 docs/tour, P6-T4 live URL; P7 demo video; P8 verify/release; DONE.md and DoraHacks BUIDL.",
   "blockers": []
 }

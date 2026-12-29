@@ -340,7 +340,7 @@ async function main() {
     corner: Keypair.random(),
   };
   const addr = Object.fromEntries(Object.entries(keys).map(([name, kp]) => [name, kp.publicKey()]));
-  const readSource = addr.parent;
+  const readSource = deployments.admin || addr.parent;
 
   const record = {
     executedAt: new Date().toISOString(),

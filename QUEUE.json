@@ -295,9 +295,12 @@
     "depends_on": [
       "P4-T5"
     ],
-    "status": "todo",
+    "status": "done",
+    "completed_at": "2026-12-29T15:58:13Z",
+    "evidence": "node scripts/e2e-demo.mjs passed against Stellar testnet: 9/9 beats, 17 confirmed txs, 7 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, PolicyPaused #8, NotDue #19, SubscriptionPaused #18, SubscriptionInactive #17, PolicyRevoked #9); policies #19/#20/#21, plan #14, subscription #14; deployments/e2e-result.json written.",
     "files": [
-      "scripts/e2e-demo.mjs"
+      "scripts/e2e-demo.mjs",
+      "deployments/e2e-result.json"
     ]
   },
   {
@@ -331,7 +334,9 @@
     "depends_on": [
       "P5-T2"
     ],
-    "status": "todo",
+    "status": "done",
+    "completed_at": "2026-12-29T00:30:00Z",
+    "evidence": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib); release wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matching deployed contract bytecode.",
     "files": [
       "contracts/guardrail/src/test.rs"
     ]

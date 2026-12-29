@@ -81,3 +81,9 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - Judge Mode P4-T5 (in progress): Reset demo verified (clears browser keys, returns to Landing `#/`); idempotent resume verified; cold seed succeeds after source-account cache fix (measured 61s and 90s runs before pipelining). A parallel-subscription attempt hit a `tx_failed/invoke_host_function trapped` on the kid-signed subscribe when both subscribe txs overlapped; sequential resume succeeded (sub #13 tx `45ba9f58846be729c600aa37594a8dfd21671178e50810748073808ce810dccd`; sub #12 tx `f07ebe5dd0183c7489aeeef4212fcf2ae991915027d0dcd7f98edcb5641cf065`). Seed was reworked to pipeline parent policy creation with kid-funded vaults and sequential subscriptions; cold <60s verification pending.
 - P5-T1: `scripts/e2e-demo.mjs` implemented (covers 9 beats, fresh ephemeral actors, real tx hashes, simulation-only rejections) but not run yet.
 - Trackers: QUEUE P4-T2..P4-T4 = done -> **13/23 done (56.5%)**; P4-T5 todo pending <60s verification; P5-T1..P8-T2 todo.
+
+## 2026-12-29 16:05Z — P5-T1 e2e pass, P6-T1 closed, CI workflow added
+- 
+ode scripts/e2e-demo.mjs PASSED 2026-12-29T15:58:13Z against Stellar testnet: 9/9 beats, 17 confirmed txs, 7 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, PolicyPaused #8, NotDue #19, SubscriptionPaused #18, SubscriptionInactive #17, PolicyRevoked #9). Policies #19/#20/#21, plan #14, subscription #14. Result in deployments/e2e-result.json. Fixed read source in script to use funded admin account (readSource) so read-only simulation has a valid source account.
+- Added .github/workflows/ci.yml with 4 jobs (contracts test + wasm, sdk, server, app).
+- P6-T1 closed in QUEUE (47/47 contract tests, wasm 27596 bytes sha256 99ca93a3...).

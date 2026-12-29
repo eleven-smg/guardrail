@@ -1,0 +1,618 @@
+{
+  "executedAt": "2026-12-29T15:58:13.221Z",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
+  "tokenId": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+  "actors": {
+    "parent": "GC47IGU2C5XUNPYHKPNDL53EJU2P2CAEX4LQTA5U6KOFNFV6BAMU2F63",
+    "kid": "GAAIDZMUQYQRHW55YXIMUQ7TY4HMQ2BUEF62VVDANIU3DADCULYG755D",
+    "agent": "GDYVFFCLFZCMLRMPW7W3RLGMVAK66HCTCQJYGGIGRT4MHOCYI5RHVURE",
+    "merchant": "GCMIAIY5A3SOSZXZHVM2BHVU2KPKUEW7IG7AA7WT43SERWQRMJTS2562",
+    "bookMerchant": "GCGTGOFUK6WOOKRHJIH37TP36B7M5MIZAIY37MXG2UYSHJYACSTSCI3E",
+    "corner": "GDTMR7H3EKIIZSUKHMIK2VG3YYLXVU56MWHEK2KATA5CQFIVVB6JR4FH"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "key": "create_policies_fund_vaults",
+      "title": "Create policies and fund vaults",
+      "status": "passed",
+      "txs": [
+        "faucet_parent_tusd",
+        "create_policy_weekly",
+        "create_policy_books",
+        "create_policy_agent",
+        "fund_policy_weekly",
+        "fund_policy_books",
+        "fund_policy_agent"
+      ],
+      "rejections": []
+    },
+    {
+      "beat": 2,
+      "key": "allowed_purchase",
+      "title": "Allowed purchase within cap and allowlist",
+      "status": "passed",
+      "txs": [
+        "spend_allowed"
+      ],
+      "rejections": []
+    },
+    {
+      "beat": 3,
+      "key": "over_per_tx_cap_rejected",
+      "title": "Over-per-tx cap rejection",
+      "status": "passed",
+      "txs": [],
+      "rejections": [
+        "spend_over_per_tx_cap"
+      ]
+    },
+    {
+      "beat": 4,
+      "key": "non_allowlisted_merchant_rejected",
+      "title": "Non-allowlisted merchant rejection",
+      "status": "passed",
+      "txs": [],
+      "rejections": [
+        "spend_non_allowlisted_merchant"
+      ]
+    },
+    {
+      "beat": 5,
+      "key": "pause_resume_policy",
+      "title": "Pause policy, reject spend, resume policy",
+      "status": "passed",
+      "txs": [
+        "pause_policy_weekly",
+        "resume_policy_weekly"
+      ],
+      "rejections": [
+        "spend_while_policy_paused"
+      ]
+    },
+    {
+      "beat": 6,
+      "key": "subscription_charge_and_not_due",
+      "title": "Publish plan, subscribe, charge, duplicate charge rejected NotDue",
+      "status": "passed",
+      "txs": [
+        "create_plan",
+        "subscribe",
+        "charge_subscription"
+      ],
+      "rejections": [
+        "charge_not_due"
+      ]
+    },
+    {
+      "beat": 7,
+      "key": "subscription_pause_resume_cancel",
+      "title": "Pause, resume and cancel subscription",
+      "status": "passed",
+      "txs": [
+        "pause_subscription",
+        "resume_subscription",
+        "cancel_subscription"
+      ],
+      "rejections": [
+        "charge_while_subscription_paused",
+        "charge_after_subscription_cancelled"
+      ]
+    },
+    {
+      "beat": 8,
+      "key": "revoke_policy_rejected_spend",
+      "title": "Revoke policy (refund vault) and reject spend",
+      "status": "passed",
+      "txs": [
+        "revoke_policy_agent"
+      ],
+      "rejections": [
+        "spend_after_policy_revoked"
+      ]
+    },
+    {
+      "beat": 9,
+      "key": "activity_state_summary",
+      "title": "Activity and state summary (stats + remaining allowance)",
+      "status": "passed",
+      "txs": [],
+      "rejections": []
+    }
+  ],
+  "txs": {
+    "faucet_parent_tusd": {
+      "hash": "19b9cbd8a668f310e1492178968e5af226979f5f5b52d1e6c73cdc4c749baa6c",
+      "ledger": 6507249
+    },
+    "create_policy_weekly": {
+      "hash": "7d894715a575c4d10f4e92788676a2fc6a6401ce4b2c7148979bf5cb0e0eeb65",
+      "ledger": 6507250
+    },
+    "create_policy_books": {
+      "hash": "641c718c6877929627f93fb125c7c821828312e18ae94034346c8468400f56c9",
+      "ledger": 6507251
+    },
+    "create_policy_agent": {
+      "hash": "f1dcbe8c41ea299ddda46a4833d91a0ee2ad7846e7dcd5fe91ed5e9e9eb12a4b",
+      "ledger": 6507252
+    },
+    "fund_policy_weekly": {
+      "hash": "0e57a0e5b62c462d952ced1368ce7d7c87750ad20d154317561d0a0beb801faa",
+      "ledger": 6507253
+    },
+    "fund_policy_books": {
+      "hash": "99ddbeff24344c8f19353db6af1b9f1f4504ea7fab2f86951653622b1b3c0e20",
+      "ledger": 6507254
+    },
+    "fund_policy_agent": {
+      "hash": "a5dc86ca06696c22664983091fe8aeab522e8f7959778e187230d3af5a7da880",
+      "ledger": 6507255
+    },
+    "spend_allowed": {
+      "hash": "5abdd8879c34303c8f0ce25a3e22b40d6c547b321dbd367bce7ced0f25901486",
+      "ledger": 6507256
+    },
+    "pause_policy_weekly": {
+      "hash": "8f416d932b5d2dcf93215976e891061d3db87ee4362c9b4727b5d5b2d1bc3726",
+      "ledger": 6507258
+    },
+    "resume_policy_weekly": {
+      "hash": "d7a273bc99d9adaf2c9182e50aacc99c2e74b4746586bbb86b65d2ef6ca73c0a",
+      "ledger": 6507259
+    },
+    "create_plan": {
+      "hash": "8d0fb9d696534220fd08245d7b917aea1f6ec08de9147fc198025f8d71bfce78",
+      "ledger": 6507260
+    },
+    "subscribe": {
+      "hash": "55875e2d6a14ff0c346764c8a7a6dc21ca2581a56b2b9c2f82fdfb8199a01c99",
+      "ledger": 6507261
+    },
+    "charge_subscription": {
+      "hash": "d8e52f1c24deda0832d5588156a4fdab06adda03f7930d2bb805b8459358ebbd",
+      "ledger": 6507262
+    },
+    "pause_subscription": {
+      "hash": "a256cf62119390306471280dd7988d686b6cb590548b0173b19249575c5aefbb",
+      "ledger": 6507264
+    },
+    "resume_subscription": {
+      "hash": "bfc2636e5fa4e43cd15c4866fc42474eea257b30a093e380bd12f9ac335172ee",
+      "ledger": 6507265
+    },
+    "cancel_subscription": {
+      "hash": "777cdd87e7716f07f33960738ca982410167c0c75cf6fa7de6df4c5847f5dc8e",
+      "ledger": 6507266
+    },
+    "revoke_policy_agent": {
+      "hash": "5c04503aa10c5b335664064f59a3e1d51f55d0fdb243c3c25b44dc769878640f",
+      "ledger": 6507268
+    }
+  },
+  "rejections": {
+    "spend_over_per_tx_cap": {
+      "error": "OverPerTxCap (#11)",
+      "code": 11,
+      "name": "OverPerTxCap",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #11)",
+      "beat": 3
+    },
+    "spend_non_allowlisted_merchant": {
+      "error": "MerchantNotAllowed (#13)",
+      "code": 13,
+      "name": "MerchantNotAllowed",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #13)",
+      "beat": 4
+    },
+    "spend_while_policy_paused": {
+      "error": "PolicyPaused (#8)",
+      "code": 8,
+      "name": "PolicyPaused",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #8)",
+      "beat": 5
+    },
+    "charge_not_due": {
+      "error": "NotDue (#19)",
+      "code": 19,
+      "name": "NotDue",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #19)",
+      "beat": 6
+    },
+    "charge_while_subscription_paused": {
+      "error": "SubscriptionPaused (#18)",
+      "code": 18,
+      "name": "SubscriptionPaused",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #18)",
+      "beat": 7
+    },
+    "charge_after_subscription_cancelled": {
+      "error": "SubscriptionInactive (#17)",
+      "code": 17,
+      "name": "SubscriptionInactive",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #17)",
+      "beat": 7
+    },
+    "spend_after_policy_revoked": {
+      "error": "PolicyRevoked (#9)",
+      "code": 9,
+      "name": "PolicyRevoked",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #9)",
+      "beat": 8
+    }
+  },
+  "state": {
+    "before": {
+      "stats": {
+        "paused": false,
+        "plans": "13",
+        "policies": "18",
+        "subscriptions": "13",
+        "volume": "160000000"
+      }
+    },
+    "funding": {
+      "faucetBalance": "100000000000",
+      "afterFundingBalance": "99150000000",
+      "vaults": {
+        "weekly": "400000000",
+        "books": "250000000",
+        "agent": "200000000"
+      }
+    },
+    "afterAllowedSpend": {
+      "remainingPeriod": "160000000",
+      "merchantBalance": "40000000"
+    },
+    "after": {
+      "stats": {
+        "policies": "21",
+        "plans": "14",
+        "subscriptions": "14",
+        "volume": "250000000",
+        "paused": false
+      },
+      "statsDelta": {
+        "policies": "3",
+        "plans": "1",
+        "subscriptions": "1",
+        "volume": "90000000"
+      },
+      "policies": {
+        "weekly": {
+          "id": "19",
+          "status": {
+            "paused": false,
+            "revoked": false,
+            "expired": false,
+            "perTxCap": "100000000",
+            "periodCap": "200000000",
+            "periodSpent": "90000000",
+            "remainingPeriod": "110000000",
+            "remainingTx": "100000000",
+            "balance": "310000000",
+            "periodEndsAt": 1799164711,
+            "expiresAt": 1801151909,
+            "spendCount": 2
+          }
+        },
+        "books": {
+          "id": "20",
+          "status": {
+            "paused": false,
+            "revoked": false,
+            "expired": false,
+            "perTxCap": "150000000",
+            "periodCap": "250000000",
+            "periodSpent": "0",
+            "remainingPeriod": "250000000",
+            "remainingTx": "150000000",
+            "balance": "250000000",
+            "periodEndsAt": 1801151916,
+            "expiresAt": 1801151909,
+            "spendCount": 0
+          }
+        },
+        "agent": {
+          "id": "21",
+          "status": {
+            "paused": true,
+            "revoked": true,
+            "expired": false,
+            "perTxCap": "20000000",
+            "periodCap": "200000000",
+            "periodSpent": "0",
+            "remainingPeriod": "200000000",
+            "remainingTx": "0",
+            "balance": "0",
+            "periodEndsAt": 1801151921,
+            "expiresAt": 1803743909,
+            "spendCount": 0
+          }
+        }
+      },
+      "allowance": {
+        "weekly": {
+          "remainingPeriod": "110000000",
+          "remainingTx": "100000000",
+          "vaultBalance": "310000000",
+          "periodSpent": "90000000"
+        },
+        "books": {
+          "remainingPeriod": "250000000",
+          "remainingTx": "150000000",
+          "vaultBalance": "250000000",
+          "periodSpent": "0"
+        },
+        "agent": {
+          "remainingPeriod": "200000000",
+          "remainingTx": "0",
+          "vaultBalance": "0",
+          "periodSpent": "0"
+        }
+      },
+      "plan": {
+        "id": "14",
+        "name": "E2E DemoShop Pro",
+        "price": "50000000",
+        "periodSeconds": 86400,
+        "active": true,
+        "subscriberCount": 1
+      },
+      "subscription": {
+        "id": "14",
+        "planId": "14",
+        "policyId": "19",
+        "subscriber": "GAAIDZMUQYQRHW55YXIMUQ7TY4HMQ2BUEF62VVDANIU3DADCULYG755D",
+        "merchant": "GCMIAIY5A3SOSZXZHVM2BHVU2KPKUEW7IG7AA7WT43SERWQRMJTS2562",
+        "amount": "50000000",
+        "active": false,
+        "paused": false,
+        "chargeCount": 1,
+        "totalCharged": "50000000",
+        "lastChargedAt": 1798559971,
+        "nextChargeAt": 1798646371
+      },
+      "tokenBalances": {
+        "parent": "99350000000",
+        "kid": "0",
+        "agent": "0",
+        "merchant": "90000000",
+        "bookMerchant": "0",
+        "corner": "0"
+      },
+      "vaultTotal": "560000000",
+      "indexes": {
+        "policies": [
+          "19",
+          "20",
+          "21"
+        ],
+        "plans": [
+          "14"
+        ],
+        "subscriptions": [
+          "14"
+        ]
+      }
+    }
+  },
+  "activity": [
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "faucet_parent_tusd",
+      "status": "confirmed",
+      "txHash": "19b9cbd8a668f310e1492178968e5af226979f5f5b52d1e6c73cdc4c749baa6c",
+      "ledger": 6507249
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "create_policy_weekly",
+      "status": "confirmed",
+      "txHash": "7d894715a575c4d10f4e92788676a2fc6a6401ce4b2c7148979bf5cb0e0eeb65",
+      "ledger": 6507250
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "create_policy_books",
+      "status": "confirmed",
+      "txHash": "641c718c6877929627f93fb125c7c821828312e18ae94034346c8468400f56c9",
+      "ledger": 6507251
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "create_policy_agent",
+      "status": "confirmed",
+      "txHash": "f1dcbe8c41ea299ddda46a4833d91a0ee2ad7846e7dcd5fe91ed5e9e9eb12a4b",
+      "ledger": 6507252
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "fund_policy_weekly",
+      "status": "confirmed",
+      "txHash": "0e57a0e5b62c462d952ced1368ce7d7c87750ad20d154317561d0a0beb801faa",
+      "ledger": 6507253
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "fund_policy_books",
+      "status": "confirmed",
+      "txHash": "99ddbeff24344c8f19353db6af1b9f1f4504ea7fab2f86951653622b1b3c0e20",
+      "ledger": 6507254
+    },
+    {
+      "beat": 1,
+      "beatKey": "create_policies_fund_vaults",
+      "action": "fund_policy_agent",
+      "status": "confirmed",
+      "txHash": "a5dc86ca06696c22664983091fe8aeab522e8f7959778e187230d3af5a7da880",
+      "ledger": 6507255
+    },
+    {
+      "beat": 2,
+      "beatKey": "allowed_purchase",
+      "action": "spend_allowed",
+      "status": "confirmed",
+      "txHash": "5abdd8879c34303c8f0ce25a3e22b40d6c547b321dbd367bce7ced0f25901486",
+      "ledger": 6507256
+    },
+    {
+      "beat": 3,
+      "beatKey": "over_per_tx_cap_rejected",
+      "action": "spend_over_per_tx_cap",
+      "status": "rejected",
+      "error": "OverPerTxCap (#11)",
+      "code": 11,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 4,
+      "beatKey": "non_allowlisted_merchant_rejected",
+      "action": "spend_non_allowlisted_merchant",
+      "status": "rejected",
+      "error": "MerchantNotAllowed (#13)",
+      "code": 13,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 5,
+      "beatKey": "pause_resume_policy",
+      "action": "pause_policy_weekly",
+      "status": "confirmed",
+      "txHash": "8f416d932b5d2dcf93215976e891061d3db87ee4362c9b4727b5d5b2d1bc3726",
+      "ledger": 6507258
+    },
+    {
+      "beat": 5,
+      "beatKey": "pause_resume_policy",
+      "action": "resume_policy_weekly",
+      "status": "confirmed",
+      "txHash": "d7a273bc99d9adaf2c9182e50aacc99c2e74b4746586bbb86b65d2ef6ca73c0a",
+      "ledger": 6507259
+    },
+    {
+      "beat": 5,
+      "beatKey": "pause_resume_policy",
+      "action": "spend_while_policy_paused",
+      "status": "rejected",
+      "error": "PolicyPaused (#8)",
+      "code": 8,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 6,
+      "beatKey": "subscription_charge_and_not_due",
+      "action": "create_plan",
+      "status": "confirmed",
+      "txHash": "8d0fb9d696534220fd08245d7b917aea1f6ec08de9147fc198025f8d71bfce78",
+      "ledger": 6507260
+    },
+    {
+      "beat": 6,
+      "beatKey": "subscription_charge_and_not_due",
+      "action": "subscribe",
+      "status": "confirmed",
+      "txHash": "55875e2d6a14ff0c346764c8a7a6dc21ca2581a56b2b9c2f82fdfb8199a01c99",
+      "ledger": 6507261
+    },
+    {
+      "beat": 6,
+      "beatKey": "subscription_charge_and_not_due",
+      "action": "charge_subscription",
+      "status": "confirmed",
+      "txHash": "d8e52f1c24deda0832d5588156a4fdab06adda03f7930d2bb805b8459358ebbd",
+      "ledger": 6507262
+    },
+    {
+      "beat": 6,
+      "beatKey": "subscription_charge_and_not_due",
+      "action": "charge_not_due",
+      "status": "rejected",
+      "error": "NotDue (#19)",
+      "code": 19,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 7,
+      "beatKey": "subscription_pause_resume_cancel",
+      "action": "pause_subscription",
+      "status": "confirmed",
+      "txHash": "a256cf62119390306471280dd7988d686b6cb590548b0173b19249575c5aefbb",
+      "ledger": 6507264
+    },
+    {
+      "beat": 7,
+      "beatKey": "subscription_pause_resume_cancel",
+      "action": "resume_subscription",
+      "status": "confirmed",
+      "txHash": "bfc2636e5fa4e43cd15c4866fc42474eea257b30a093e380bd12f9ac335172ee",
+      "ledger": 6507265
+    },
+    {
+      "beat": 7,
+      "beatKey": "subscription_pause_resume_cancel",
+      "action": "cancel_subscription",
+      "status": "confirmed",
+      "txHash": "777cdd87e7716f07f33960738ca982410167c0c75cf6fa7de6df4c5847f5dc8e",
+      "ledger": 6507266
+    },
+    {
+      "beat": 7,
+      "beatKey": "subscription_pause_resume_cancel",
+      "action": "charge_while_subscription_paused",
+      "status": "rejected",
+      "error": "SubscriptionPaused (#18)",
+      "code": 18,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 7,
+      "beatKey": "subscription_pause_resume_cancel",
+      "action": "charge_after_subscription_cancelled",
+      "status": "rejected",
+      "error": "SubscriptionInactive (#17)",
+      "code": 17,
+      "simulatedOnly": true
+    },
+    {
+      "beat": 8,
+      "beatKey": "revoke_policy_rejected_spend",
+      "action": "revoke_policy_agent",
+      "status": "confirmed",
+      "txHash": "5c04503aa10c5b335664064f59a3e1d51f55d0fdb243c3c25b44dc769878640f",
+      "ledger": 6507268
+    },
+    {
+      "beat": 8,
+      "beatKey": "revoke_policy_rejected_spend",
+      "action": "spend_after_policy_revoked",
+      "status": "rejected",
+      "error": "PolicyRevoked (#9)",
+      "code": 9,
+      "simulatedOnly": true
+    }
+  ],
+  "version": "guardrail-1.0.0",
+  "policyIds": {
+    "weekly": "19",
+    "books": "20",
+    "agent": "21"
+  },
+  "planId": "14",
+  "subscriptionId": "14"
+}
