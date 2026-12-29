@@ -159,7 +159,7 @@
     "depends_on": [
       "P3-T1"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
       "server/src/index.ts",
       "server/src/indexer.ts",

@@ -1,16 +1,16 @@
 {
-  "current_version": "v0.3",
+  "current_version": "v0.4",
   "current_phase": "P3",
-  "current_task": "P3-T1: vitest SDK encoders/error map/amount tests",
-  "last_commit": "c070a28",
-  "updated_at": "2026-12-29T02:12:48Z",
+  "current_task": "P3-T2: Fastify backend indexer + REST API done",
+  "last_commit": "d6d38cf",
+  "updated_at": "2026-12-29T03:12:48Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib). Fresh rebuild 2026-12-29: guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). node scripts/smoke.mjs PASSED 2026-12-29T00:59:02Z: 9 real testnet txs (create_policy, fund_policy, spend_allowed, set_paused_true, withdraw_while_paused, set_paused_false, create_plan, subscribe, charge) and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19); every tx confirmed SUCCESS on Horizon.",
     "sdk": "vitest tests added and pass (112/112); typecheck passes; sdk/src unchanged, sdk/test/ added with amount/errors/scval test files. 112 tests passing, 0 failures.",
-    "server": "not implemented yet (P3-T2/T3)",
+    "server": "P3-T2 Fastify backend indexer + REST API implemented (health, stats, policies, plans, subscriptions, faucet, relayer routes); typecheck passes. P3-T3 pending.",
     "app_build": "typecheck previously passed; fresh build + browser click-through pending P4/P5",
     "e2e": "not started"
   },
-  "next_up": "P3-T2: backend indexer + REST API (Fastify, routes, indexer into JSON store); P3-T3: faucet + fee-bump relayer; P4 app verification, P5 e2e, P6 docs/CI, P7 demo script, P8 release verification",
+  "next_up": "P3-T3: faucet + fee-bump relayer; P4 app verification, P5 e2e, P6 docs/CI, P7 demo script, P8 release verification",
   "blockers": []
 }
