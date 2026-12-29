@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ContractRejection, parseErrorCode, explainError, CONTRACT_ERRORS } from '../src/errors'
+import { ContractRejection, parseErrorCode, explainError, CONTRACT_ERRORS, TOKEN_ERRORS } from '../src/errors'
 
 describe('CONTRACT_ERRORS', () => {
   it('has exactly 24 codes', () => {
@@ -45,7 +45,29 @@ describe('ContractRejection', () => {
     const rej = new ContractRejection('raw', 13)
     const json = rej.toJSON()
     // hint includes trailing period per the source
-    expect(json).toEqual({ code: 13, name: 'MerchantNotAllowed', message: 'Merchant not on the allowlist', hint: 'This policy only works at approved merchants.', raw: 'raw' })
+    expect(json).toEqual({ code: 13, name: 'MerchantNotAllowed', message: 'Merchant not on the allowlist', hint: 'This policy only works at approved merchants.', raw: 'raw', namespace: 'guardrail' })
+  })
+  it('token namespace maps code 3 to TUSD insufficient balance, not Guardrail PlanNotFound', () => {
+    const rej = new ContractRejection('HostError: Error(Contract, #3)', 3, 'token')
+    expect(rej.name).toBe('TokenInsufficientBalance')
+    expect(rej.message).toMatch(/TUSD/)
+    expect(rej.namespace).toBe('token')
+  })
+  it('explainError accepts token namespace and maps faucet cooldown #5', () => {
+    const result = explainError('Error(Contract, #5)', 'token')
+    expect(result.name).toBe('FaucetCooldown')
+    expect(result.message).toMatch(/cooldown/i)
+  })
+})
+
+describe('TOKEN_ERRORS', () => {
+  it('has 6 token error codes with non-empty fields', () => {
+    expect(Object.keys(TOKEN_ERRORS).map(Number).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6])
+    for (const info of Object.values(TOKEN_ERRORS)) {
+      expect(info.name).toMatch(/^.+$/)
+      expect(info.message).toMatch(/^.+$/)
+      expect(info.hint).toMatch(/^.+$/)
+    }
   })
 })
 

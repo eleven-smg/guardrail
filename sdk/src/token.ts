@@ -30,7 +30,7 @@ export class TokenClient {
       .build();
     const sim = await this.server.simulateTransaction(tx);
     if (rpc.Api.isSimulationError(sim)) {
-      throw new ContractRejection(sim.error, parseErrorCode(sim.error));
+      throw new ContractRejection(sim.error, parseErrorCode(sim.error), 'token');
     }
     return toNative<T>(sim.result?.retval);
   }
@@ -56,7 +56,7 @@ export class TokenClient {
       .build();
     const sim = await this.server.simulateTransaction(tx);
     if (rpc.Api.isSimulationError(sim)) {
-      throw new ContractRejection(sim.error, parseErrorCode(sim.error));
+      throw new ContractRejection(sim.error, parseErrorCode(sim.error), 'token');
     }
     const rpcAny = rpc as unknown as { assembleTransaction?: (t: Transaction, s: typeof sim) => TransactionBuilder };
     if (typeof rpcAny.assembleTransaction === 'function') {
@@ -82,14 +82,18 @@ export class TokenClient {
     tx.sign(signer);
     const res = await this.server.sendTransaction(tx);
     if (res.status === 'ERROR') {
-      throw new ContractRejection(res.errorResult?.toXDR('base64') ?? 'submit failed');
+      const raw = res.errorResult?.toXDR('base64') ?? 'submit failed';
+      throw new ContractRejection(raw, parseErrorCode(raw), 'token');
     }
     const started = Date.now();
     while (Date.now() - started < 45_000) {
       const t = await this.server.getTransaction(res.hash);
       if (t.status === 'SUCCESS') return { hash: res.hash };
-      if (t.status === 'FAILED') throw new ContractRejection(t.resultXdr.toXDR('base64'));
-      await new Promise((r) => setTimeout(r, 1200));
+      if (t.status === 'FAILED') {
+        const raw = t.resultXdr.toXDR('base64');
+        throw new ContractRejection(raw, parseErrorCode(raw), 'token');
+      }
+      await new Promise((r) => setTimeout(r, 350));
     }
     throw new Error(`faucet tx ${res.hash} not confirmed`);
   }

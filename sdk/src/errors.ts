@@ -32,23 +32,44 @@ export const CONTRACT_ERRORS: Record<number, ErrorInfo> = {
   24: { name: 'AlreadySubscribed', message: 'Already subscribed', hint: 'An active subscription already exists for this policy and plan.' },
 };
 
+/** TUSD (Test USDC) token error codes — must stay in sync with contracts/dusdc/src/lib.rs. */
+export const TOKEN_ERRORS: Record<number, ErrorInfo> = {
+  1: { name: 'NotAdmin', message: 'Token admin only', hint: 'Only the TUSD admin can perform this token action.' },
+  2: { name: 'TokenInvalidAmount', message: 'Invalid token amount', hint: 'Token amounts must be greater than zero.' },
+  3: { name: 'TokenInsufficientBalance', message: 'Not enough TUSD in the wallet', hint: 'Use the TUSD faucet (Judge Mode does this) to top up test USDC.' },
+  4: { name: 'InsufficientAllowance', message: 'Token allowance too low', hint: 'Approve the spender for at least this amount first.' },
+  5: { name: 'FaucetCooldown', message: 'Faucet cooldown is active', hint: 'Wait 60 seconds between TUSD faucet drips for the same address.' },
+  6: { name: 'NegativeNotAllowed', message: 'Negative amount not allowed', hint: 'Amounts must be positive.' },
+};
+
+export type ErrorNamespace = 'guardrail' | 'token';
+
+/**
+ * Guardrail and TUSD share the same 1-based error-number space, and Soroban's
+ * short HostError string does not say which contract threw. Pass the expected
+ * namespace when the call can only come from that contract (e.g. a token
+ * transfer inside `fund_policy`).
+ */
 export class ContractRejection extends Error {
   readonly code: number;
   readonly name: string;
   readonly hint: string;
   readonly raw: string;
+  readonly namespace: ErrorNamespace;
 
-  constructor(raw: string, code?: number) {
-    const info = code ? CONTRACT_ERRORS[code] : undefined;
+  constructor(raw: string, code?: number, namespace: ErrorNamespace = 'guardrail') {
+    const table = namespace === 'token' ? TOKEN_ERRORS : CONTRACT_ERRORS;
+    const info = code ? table[code] : undefined;
     super(info?.message ?? 'Transaction would be rejected on-chain');
     this.raw = raw;
     this.code = code ?? 0;
     this.name = info?.name ?? 'Rejected';
     this.hint = info?.hint ?? 'The contract rejected this transaction. See the raw error for details.';
+    this.namespace = namespace;
   }
 
   toJSON() {
-    return { code: this.code, name: this.name, message: this.message, hint: this.hint, raw: this.raw };
+    return { code: this.code, name: this.name, message: this.message, hint: this.hint, raw: this.raw, namespace: this.namespace };
   }
 }
 
@@ -63,18 +84,21 @@ export function parseErrorCode(raw: string | undefined | null): number | undefin
 }
 
 /** Human-readable explanation for any Soroban error string. */
-export function explainError(raw: string | undefined | null): { code: number; name: string; message: string; hint: string; raw: string } {
+export function explainError(
+  raw: string | undefined | null,
+  namespace: ErrorNamespace = 'guardrail',
+): { code: number; name: string; message: string; hint: string; raw: string; namespace: ErrorNamespace } {
   const code = parseErrorCode(raw);
   if (code !== undefined) {
-    const e = new ContractRejection(raw ?? '', code);
-    return { code: e.code, name: e.name, message: e.message, hint: e.hint, raw: e.raw };
+    const e = new ContractRejection(raw ?? '', code, namespace);
+    return { code: e.code, name: e.name, message: e.message, hint: e.hint, raw: e.raw, namespace: e.namespace };
   }
   const text = raw ?? 'Unknown error';
   if (/Error\(Auth/.test(text)) {
-    return { code: 0, name: 'AuthError', message: 'Signature check failed', hint: 'The transaction was not signed by the required account.', raw: text };
+    return { code: 0, name: 'AuthError', message: 'Signature check failed', hint: 'The transaction was not signed by the required account.', raw: text, namespace };
   }
   if (/Account not found|accountNotFound|not found/i.test(text)) {
-    return { code: 0, name: 'AccountNotFound', message: 'Account not found on testnet', hint: 'Fund the account first (Judge Mode does this automatically).', raw: text };
+    return { code: 0, name: 'AccountNotFound', message: 'Account not found on testnet', hint: 'Fund the account first (Judge Mode does this automatically).', raw: text, namespace };
   }
-  return { code: 0, name: 'RpcError', message: text.slice(0, 200), hint: 'The network or contract rejected the call. Try again.', raw: text };
+  return { code: 0, name: 'RpcError', message: text.slice(0, 200), hint: 'The network or contract rejected the call. Try again.', raw: text, namespace };
 }

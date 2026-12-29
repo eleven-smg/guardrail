@@ -73,13 +73,14 @@ export async function runTx(make: (actor: Actor) => Promise<Transaction>, actor:
     tx = await make(actor);
   } catch (err) {
     const info = err instanceof ContractRejection
-      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw }
+      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw, namespace: err.namespace }
       : explainError((err as Error)?.message ?? String(err));
+    console.warn('runTx prepare rejected', meta.title, info);
     store.updateActivity(activityId, {
       status: 'rejected',
       code: info.code,
       errorName: info.name,
-      hint: info.hint,
+      hint: info.code === 0 ? String(info.raw).slice(0, 500) : info.hint,
       detail: info.message,
       simulatedOnly: true,
     });
@@ -93,13 +94,14 @@ export async function runTx(make: (actor: Actor) => Promise<Transaction>, actor:
     return res;
   } catch (err) {
     const info = err instanceof ContractRejection
-      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw }
+      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw, namespace: err.namespace }
       : explainError((err as Error)?.message ?? String(err));
+    console.warn('runTx submit rejected', meta.title, info);
     store.updateActivity(activityId, {
       status: 'rejected',
       code: info.code,
       errorName: info.name,
-      hint: info.hint,
+      hint: info.code === 0 ? String(info.raw).slice(0, 500) : info.hint,
       detail: info.message,
     });
     throw new TxError(info.message, info);
@@ -170,13 +172,22 @@ export async function refresh(): Promise<void> {
 
   inflight = (async () => {
     try {
-      const [owned, subjectPolicies, plans, subs, stats] = await Promise.all([
+      const [owned, subjectPolicies, plans, parentSubs, kidSubs, stats] = await Promise.all([
         guardrail.listPolicies(parent.address, parent.address).catch(() => [] as Policy[]),
         kid ? guardrail.listSubjectPolicies(kid.address, parent.address).catch(() => [] as Policy[]) : Promise.resolve([] as Policy[]),
         merchant ? guardrail.listPlans(merchant.address, parent.address).catch(() => [] as Plan[]) : Promise.resolve([] as Plan[]),
         guardrail.listSubscriptions(parent.address, parent.address).catch(() => [] as Subscription[]),
+        kid
+          ? guardrail.listSubscriptions(kid.address, parent.address).catch(() => [] as Subscription[])
+          : Promise.resolve([] as Subscription[]),
         guardrail.stats(parent.address).catch(() => undefined),
       ]);
+
+      // Subscriptions can be signed by the parent (owner) or by the subject
+      // (e.g. Maya's book-budget plan), so merge both subscriber lists by id.
+      const subById = new Map<string, Subscription>();
+      for (const sub of [...parentSubs, ...kidSubs]) subById.set(sub.id.toString(), sub);
+      const subs = [...subById.values()].sort((a, b) => Number(a.id - b.id));
 
       const byId = new Map<string, Policy>();
       for (const p of [...owned, ...subjectPolicies]) byId.set(p.id.toString(), p);

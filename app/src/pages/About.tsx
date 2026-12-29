@@ -1,9 +1,12 @@
+import { useState } from 'react';
+
 import { formatDate, shortAddr } from '@guardrail/sdk';
 
 import { PageHeader, type View } from '../components/Layout';
-import { Badge, Button, Card, CopyButton, Icon } from '../components/ui';
+import { Badge, Button, Card, CopyButton, Icon, toast, useConfirm } from '../components/ui';
 import { useChainData } from '../lib/chain';
 import { config } from '../lib/config';
+import { resetDemo } from '../lib/seed';
 import { useDemoState } from '../lib/store';
 
 const ERROR_TABLE: [number, string, string][] = [
@@ -36,6 +39,28 @@ const ERROR_TABLE: [number, string, string][] = [
 export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
   const state = useDemoState();
   const data = useChainData();
+  const confirm = useConfirm();
+  const [resetting, setResetting] = useState(false);
+
+  async function handleReset() {
+    const ok = await confirm({
+      title: 'Reset demo and clear browser keys?',
+      body: 'This clears the local keys and session history stored in this browser. On-chain policies and subscriptions remain on testnet but become orphaned because nobody has their keys anymore.',
+      confirmLabel: 'Reset demo',
+      danger: true,
+    });
+    if (!ok) return;
+    setResetting(true);
+    try {
+      await resetDemo();
+      window.location.hash = '#/';
+      toast.success('Demo reset', 'Browser keys and session history cleared.');
+    } catch (err) {
+      toast.error('Could not reset the demo', (err as Error)?.message ?? String(err));
+    } finally {
+      setResetting(false);
+    }
+  }
 
   return (
     <>
@@ -101,6 +126,14 @@ export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
           <div className="mt-3 rounded-2xl border border-warn/20 bg-warn/[0.05] px-3 py-2.5 text-[11.5px] leading-relaxed text-warn">
             <b>Test USDC (TUSD)</b> is a purpose-built token for this demo, not real USDC. Secret keys live in
             localStorage for this browser only and can be reset at any time.
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] leading-snug text-mist-dim">
+              Clears local keys and session history; on-chain policies remain but are orphaned.
+            </span>
+            <Button variant="danger" size="sm" loading={resetting} onClick={handleReset}>
+              Reset demo / clear browser keys
+            </Button>
           </div>
           {onNavigate && (
             <div className="mt-3 flex gap-2">

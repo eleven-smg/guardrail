@@ -1,4 +1,5 @@
 import {
+  Account,
   BASE_FEE,
   Contract,
   Keypair,
@@ -35,8 +36,17 @@ type SimSuccess = rpc.Api.SimulateTransactionSuccessResponse;
 
 const CONTRACT_ERROR_RE = /Error\(Contract,\s*#\d+\)/;
 
-function rejectionFrom(raw: string): ContractRejection {
-  return new ContractRejection(raw, parseErrorCode(raw));
+/** Guardrail methods whose only possible source of error codes 3/4 is the TUSD token transfer. */
+const TOKEN_TRANSFER_METHODS = new Set(['fund_policy', 'spend', 'withdraw', 'revoke_policy']);
+const TOKEN_COLLIDING_CODES = new Set([3, 4]);
+
+function rejectionFrom(raw: string, method?: string): ContractRejection {
+  const code = parseErrorCode(raw);
+  const namespace =
+    method && TOKEN_TRANSFER_METHODS.has(method) && code !== undefined && TOKEN_COLLIDING_CODES.has(code)
+      ? 'token'
+      : 'guardrail';
+  return new ContractRejection(raw, code, namespace);
 }
 
 function isSimError(sim: rpc.Api.SimulateTransactionResponse): sim is rpc.Api.SimulateTransactionErrorResponse {
@@ -70,10 +80,15 @@ export class GuardrailClient {
   private async sourceAccount(source: string) {
     const cached = this.accountCache.get(source);
     const now = Date.now();
-    if (cached && now - cached.at < 5_000) return cached.account;
+    if (cached && now - cached.at < 5_000) {
+      // TransactionBuilder mutates the Account sequence in place, so never hand
+      // out the cached instance — otherwise a read followed by a prepare would
+      // build the next tx with sequence +2 and fail with tx_bad_seq.
+      return new Account(cached.account.accountId(), cached.account.sequenceNumber());
+    }
     const account = await this.server.getAccount(source);
     this.accountCache.set(source, { account, at: now });
-    return account;
+    return new Account(account.accountId(), account.sequenceNumber());
   }
 
   private invalidate(source: string) {
@@ -115,7 +130,7 @@ export class GuardrailClient {
       .build();
 
     const sim = await this.server.simulateTransaction(tx);
-    if (isSimError(sim)) throw rejectionFrom(sim.error);
+    if (isSimError(sim)) throw rejectionFrom(sim.error, method);
     const success = sim as SimSuccess;
 
     const rpcAny = rpc as unknown as {
@@ -144,29 +159,35 @@ export class GuardrailClient {
   /** Submit a signed transaction and poll until it is included in a ledger. */
   async submit(signed: Transaction, opts: { timeoutMs?: number } = {}): Promise<TxResult> {
     const timeout = opts.timeoutMs ?? 45_000;
-    const res = await this.server.sendTransaction(signed);
-    if (res.status === 'ERROR') {
-      const raw = res.errorResult?.toXDR('base64') ?? 'Transaction submission failed';
-      throw rejectionFrom(raw);
-    }
-    const hash = res.hash;
-    const started = Date.now();
-    while (Date.now() - started < timeout) {
-      const tx = await this.server.getTransaction(hash);
-      if (tx.status === 'SUCCESS') {
-        return {
-          hash,
-          value: tx.returnValue ? toNative(tx.returnValue) : undefined,
-          ledger: (tx as { ledger?: number }).ledger,
-        };
-      }
-      if (tx.status === 'FAILED') {
-        const raw = tx.resultXdr ? tx.resultXdr.toXDR('base64') : 'Transaction failed on-chain';
+    const source = signed.source;
+    try {
+      const res = await this.server.sendTransaction(signed);
+      if (res.status === 'ERROR') {
+        const raw = res.errorResult?.toXDR('base64') ?? 'Transaction submission failed';
         throw rejectionFrom(raw);
       }
-      await new Promise((r) => setTimeout(r, 1200));
+      const hash = res.hash;
+      const started = Date.now();
+      while (Date.now() - started < timeout) {
+        const tx = await this.server.getTransaction(hash);
+        if (tx.status === 'SUCCESS') {
+          return {
+            hash,
+            value: tx.returnValue ? toNative(tx.returnValue) : undefined,
+            ledger: (tx as { ledger?: number }).ledger,
+          };
+        }
+        if (tx.status === 'FAILED') {
+          const raw = tx.resultXdr ? tx.resultXdr.toXDR('base64') : 'Transaction failed on-chain';
+          throw rejectionFrom(raw);
+        }
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      throw new Error(`Transaction ${hash} was not confirmed within ${timeout}ms`);
+    } finally {
+      // The cached account sequence is now stale; force a fresh lookup next time.
+      if (source) this.invalidate(source);
     }
-    throw new Error(`Transaction ${hash} was not confirmed within ${timeout}ms`);
   }
 
   async signAndSend(tx: Transaction, signer: Keypair): Promise<TxResult> {

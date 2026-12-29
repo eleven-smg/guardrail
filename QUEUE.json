@@ -220,9 +220,10 @@
     "depends_on": [
       "P4-T1"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
-      "app/src/pages/Owner.tsx"
+      "app/src/pages/Dashboard.tsx",
+      "app/src/components/PolicyCard.tsx"
     ]
   },
   {
@@ -238,10 +239,10 @@
     "depends_on": [
       "P4-T2"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
-      "app/src/pages/Subject.tsx",
-      "app/src/components/SpendLog.tsx"
+      "app/src/pages/Allowance.tsx",
+      "app/src/pages/Activity.tsx"
     ]
   },
   {
@@ -257,9 +258,9 @@
     "depends_on": [
       "P4-T3"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
-      "app/src/pages/Merchant.tsx",
+      "app/src/pages/Checkout.tsx",
       "app/src/pages/Subscriptions.tsx"
     ]
   },

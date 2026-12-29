@@ -114,9 +114,16 @@ export function Subscriptions({ onNavigate }: { onNavigate: (v: View) => void })
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h3 className="text-[13.5px] font-bold">Your subscriptions</h3>
-              <p className="text-[11.5px] text-mist-dim">Signed by {parent.name}. Each charge runs through a policy.</p>
+              <p className="text-[11.5px] text-mist-dim">
+                Signed by the subscriber or policy owner. Each charge runs through a policy.
+              </p>
             </div>
-            <button onClick={() => refreshSoon(0)} className="text-[11.5px] text-mist hover:text-chalk">
+            <button
+              onClick={() => refreshSoon(0)}
+              aria-label="Refresh subscriptions"
+              title="Refresh subscriptions"
+              className="text-[11.5px] text-mist hover:text-chalk"
+            >
               <Icon name="refresh" className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -180,29 +187,31 @@ export function Subscriptions({ onNavigate }: { onNavigate: (v: View) => void })
                           </Button>
                         )}
                         <div className="flex gap-1">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            loading={busy === `pause-${key}`}
-                            onClick={() =>
-                              act(`pause-${key}`, async () => {
-                                const tx = sub.paused
-                                  ? guardrail.prepareResumeSubscription(parent.address, sub.id)
-                                  : guardrail.preparePauseSubscription(parent.address, sub.id);
-                                await runTx(() => tx, parent, {
-                                  actorId: 'parent',
-                                  kind: sub.paused ? 'resume' : 'pause',
-                                  title: sub.paused ? 'Subscription resumed' : 'Subscription paused',
-                                  detail: plan?.name ?? `Plan #${sub.planId}`,
-                                });
-                                toast.success(sub.paused ? 'Subscription resumed' : 'Subscription paused');
-                                await refreshSoon();
-                              })
-                            }
-                            title={sub.paused ? 'Resume' : 'Pause'}
-                          >
-                            <Icon name={sub.paused ? 'play' : 'pause'} className="h-3.5 w-3.5" />
-                          </Button>
+                          {sub.active && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              loading={busy === `pause-${key}`}
+                              onClick={() =>
+                                act(`pause-${key}`, async () => {
+                                  const tx = sub.paused
+                                    ? guardrail.prepareResumeSubscription(parent.address, sub.id)
+                                    : guardrail.preparePauseSubscription(parent.address, sub.id);
+                                  await runTx(() => tx, parent, {
+                                    actorId: 'parent',
+                                    kind: sub.paused ? 'resume' : 'pause',
+                                    title: sub.paused ? 'Subscription resumed' : 'Subscription paused',
+                                    detail: plan?.name ?? `Plan #${sub.planId}`,
+                                  });
+                                  toast.success(sub.paused ? 'Subscription resumed' : 'Subscription paused');
+                                  await refreshSoon();
+                                })
+                              }
+                              title={sub.paused ? 'Resume' : 'Pause'}
+                            >
+                              <Icon name={sub.paused ? 'play' : 'pause'} className="h-3.5 w-3.5" />
+                            </Button>
+                          )}
                           {sub.active && (
                             <Button
                               size="sm"
@@ -444,7 +453,7 @@ function SubscribeModal({
       open={Boolean(target)}
       onClose={onClose}
       title={target ? `Subscribe to ${target.name}` : 'Subscribe'}
-      subtitle="The first charge happens at sign-up. Each later charge must pass the policy's caps."
+      subtitle="Subscribing does not charge immediately. The merchant charges separately, and every charge must pass the policy's caps."
     >
       <div className="space-y-3">
         <div className="rounded-2xl border border-line bg-ink-900/60 px-3 py-2.5 text-[12.5px]">
@@ -470,7 +479,7 @@ function SubscribeModal({
         <SignerHint actorId="parent" />
         <div className="flex justify-end gap-2 pt-1">
           <Button variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button onClick={submit} loading={busy} disabled={!chosen}>Subscribe & charge now</Button>
+          <Button onClick={submit} loading={busy} disabled={!chosen}>Subscribe</Button>
         </div>
       </div>
     </Modal>

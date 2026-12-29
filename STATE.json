@@ -1,16 +1,16 @@
 {
-  "current_version": "v0.4",
-  "current_phase": "P3",
-  "current_task": "P4-T2: Owner dashboard: policy cards + create/edit/pause/revoke/fund",
-  "last_commit": "8f1b74a",
-  "updated_at": "2026-12-29T03:45:00Z",
+  "current_version": "v0.5",
+  "current_phase": "P4",
+  "current_task": "P4-T5: Judge Mode one-click seed",
+  "last_commit": "076c7d5",
+  "updated_at": "2026-12-29T14:34:34Z",
   "test_status": {
-    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib). Fresh rebuild 2026-12-29: guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). node scripts/smoke.mjs PASSED 2026-12-29T00:59:02Z: 9 real testnet txs (create_policy, fund_policy, spend_allowed, set_paused_true, withdraw_while_paused, set_paused_false, create_plan, subscribe, charge) and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19); every tx confirmed SUCCESS on Horizon.",
-    "sdk": "vitest tests added and pass (112/112); typecheck passes; sdk/src unchanged, sdk/test/ added with amount/errors/scval test files. 112 tests passing, 0 failures.",
-    "server": "P3-T2 Fastify backend indexer + REST API implemented (health, stats, policies, plans, subscriptions, faucet, relayer routes); typecheck passes. P3-T3 faucet+relayer routes added and tested. Both P3-T2 and P3-T3 done. P4-T1 frontend registered; P4-T2 owner dashboard in progress.",
-    "app_build": "typecheck previously passed; fresh build + browser click-through pending P4/P5",
-    "e2e": "not started"
+    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib). Fresh rebuild 2026-12-29: guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). node scripts/smoke.mjs PASSED 2026-12-29T00:59:02Z: 9 real testnet txs and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19).",
+    "sdk": "115/115 vitest tests pass (3 test files) including Guardrail/TUSD error namespace separation and GuardrailClient token-error remap test; tsc --noEmit clean.",
+    "server": "27/27 vitest tests pass (2 test files: api.test.ts, indexer.test.ts); Fastify server typecheck clean. Server relayer preserves inner tx signatures when re-wrapping (TransactionBuilder.cloneFrom drops them). Live /api/health checked earlier.",
+    "app_build": "npm run typecheck clean across sdk/server/app; fresh vite build passes (678 modules). Browser P4-T2..P4-T4 verified on real testnet in connected Chrome extension: pause/resume/edit/topup/withdraw/revoke, allowance from chain, allowed spend + rejected over-cap #11 + rejected non-allowlisted #13, subscription charge + NotDue #19 reject, pause/resume/cancel, plan publish + subscribe; Activity shows real tx hashes/expert links.",
+    "e2e": "scripts/e2e-demo.mjs written (P5-T1) but not executed yet; P4-T5 pipelined seed code built but cold-seed <60s re-verification pending."
   },
-  "next_up": "P4-T2: Owner dashboard: policy cards + create/edit/pause/revoke/fund (P4); P4-T3 Subject view, P4-T4 Merchant checkout, P4-T5 Judge Mode; P5 e2e, P6 docs/CI, P7 demo script, P8 release verification",
+  "next_up": "Verify P4-T5 cold seed with pipelined seed (<60s, idempotent, resettable) and commit; then run scripts/e2e-demo.mjs (P5-T1), P5-T2 UX checks, P6-T1..T4 docs/CI/publish, P7 demo video, P8 verify/release, DONE.md and DoraHacks BUIDL.",
   "blockers": []
 }
