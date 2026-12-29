@@ -1,0 +1,128 @@
+{
+  "executedAt": "2026-12-29T00:59:02.300Z",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
+  "tokenId": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
+  "actors": {
+    "deployer": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z",
+    "fund1": "GCAXI5A7YAR35WCFKC5JQFOW5BZ5NTCWHO6U3N3T5TBL3HJHSHGVSFA3",
+    "fund2": "GASXF7JCYFQ2775EISZDPQNUPSV3ZUTBQJW7I5K43ZTW3DJVBK5VAG4Q",
+    "fund3": "GANRQHO7LOLOAISSSRVEDM3NJHNWGHZNMKKAANF7DHDXW6QL4AWJQRBI"
+  },
+  "txs": {
+    "create_policy": {
+      "hash": "336ae6a60a39cbabaaf712a69f5708e926343242a60946e5fadf358ded003b96",
+      "ledger": 6496457
+    },
+    "fund_policy": {
+      "hash": "ff9c90d8be0e467e0234fcc443eb9aad261b3c2302b04fc9e197dc7618188d43",
+      "ledger": 6496458
+    },
+    "spend_allowed": {
+      "hash": "22176fd24a4a12e1cd3b61960ac869bd9efce093d4cff30caab20216135c32ff",
+      "ledger": 6496459
+    },
+    "set_paused_true": {
+      "hash": "1d14df39334fc815570f96ad620f4cd253d0255052c0d45d1338ab3d9235b43c",
+      "ledger": 6496460
+    },
+    "withdraw_while_paused": {
+      "hash": "91c84fcf16630a17301f98134c02acb71e8a519774e5f247f4b7076f0fc4cc24",
+      "ledger": 6496461
+    },
+    "set_paused_false": {
+      "hash": "daab5d4abec66fe41e62faed50112b3a6da8e860980dd8f20b880674b5d211a0",
+      "ledger": 6496462
+    },
+    "create_plan": {
+      "hash": "2a6c151ce533e5c9ea7750ac6a1599bb504b5aff9c637ec0f5c028b7681e01f9",
+      "ledger": 6496463
+    },
+    "subscribe": {
+      "hash": "e16fb4c7d41562fe21830f7fd7ebbe98884f858ede9fd80dd938c92acf2d07eb",
+      "ledger": 6496464
+    },
+    "charge": {
+      "hash": "c1f9edeffe968e1d0ea30df3cf7bfdf46539eeb939fb49d64c909c25b2e710ff",
+      "ledger": 6496465
+    }
+  },
+  "rejections": {
+    "spend_over_per_tx_cap": {
+      "error": "OverPerTxCap (#11)",
+      "code": 11,
+      "name": "OverPerTxCap",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #11)"
+    },
+    "spend_non_allowlisted_merchant": {
+      "error": "MerchantNotAllowed (#13)",
+      "code": 13,
+      "name": "MerchantNotAllowed",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #13)"
+    },
+    "spend_while_paused": {
+      "error": "ContractPaused (#23)",
+      "code": 23,
+      "name": "ContractPaused",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #23)"
+    },
+    "charge_not_due": {
+      "error": "NotDue (#19)",
+      "code": 19,
+      "name": "NotDue",
+      "simulatedOnly": true,
+      "raw": "HostError: Error(Contract, #19)"
+    }
+  },
+  "state": {
+    "before": {
+      "paused": false,
+      "plans": "1",
+      "policies": "1",
+      "subscriptions": "1",
+      "volume": "15000000"
+    },
+    "after": {
+      "stats": {
+        "paused": false,
+        "plans": "2",
+        "policies": "2",
+        "subscriptions": "2",
+        "volume": "30000000"
+      },
+      "policy": {
+        "id": "2",
+        "balance": "75000000",
+        "period_spent": "15000000",
+        "total_spent": "15000000",
+        "spend_count": 2,
+        "allowlist": [
+          "GASXF7JCYFQ2775EISZDPQNUPSV3ZUTBQJW7I5K43ZTW3DJVBK5VAG4Q"
+        ]
+      },
+      "plan": {
+        "id": "2",
+        "price": "5000000",
+        "period_seconds": "86400"
+      },
+      "subscription": {
+        "id": "2",
+        "charge_count": 1,
+        "total_charged": "5000000",
+        "active": true
+      },
+      "tokenBalances": {
+        "fund1": "99800000000",
+        "fund2": "100030000000"
+      }
+    }
+  },
+  "version": "guardrail-1.0.0",
+  "policyId": "2",
+  "planId": "2",
+  "subscriptionId": "2"
+}

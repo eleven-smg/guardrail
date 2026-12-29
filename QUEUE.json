@@ -121,10 +121,11 @@
     "depends_on": [
       "P2-T2"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
       "scripts/smoke.mjs",
-      "deployments/testnet.json"
+      "deployments/testnet.json",
+      "deployments/smoke-result.json"
     ]
   },
   {

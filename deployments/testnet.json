@@ -9,20 +9,20 @@
   "admin": "GBRRRRJBHQLX57QEIZQRRPEXBWM6UJC5BN4UH3WOVT3SLY7V6EQ7LR7Z",
   "contracts": {
     "guardrail": {
-      "id": "CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF",
-      "wasmHash": "43b3232cd533ffd89c2d46ec915e5a4a6f39db0a58f6d4edd8dc13e85e7a0009",
-      "wasmSizeBytes": 27588,
-      "deployTx": "883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b",
-      "deployedAt": "2026-12-22",
+      "id": "CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
+      "wasmHash": "99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2",
+      "wasmSizeBytes": 27596,
+      "deployTx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3",
+      "deployedAt": "2026-12-27T03:29:15Z",
       "version": "guardrail-1.0.0",
-      "url": "https://stellar.expert/explorer/testnet/contract/CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF"
+      "url": "https://stellar.expert/explorer/testnet/contract/CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL"
     },
     "tusd": {
       "id": "CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ",
       "wasmHash": "2c31729bdd2f29a9a6f3f2feb0962998a54d70359b7cf9f51551cd92a975860f",
       "wasmSizeBytes": 6358,
       "deployTx": "7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158",
-      "deployedAt": "2026-12-22",
+      "deployedAt": "2026-12-22T11:10:02Z",
       "name": "Test USDC (TUSD)",
       "symbol": "TUSD",
       "decimals": 7,
@@ -30,5 +30,31 @@
       "url": "https://stellar.expert/explorer/testnet/contract/CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ"
     }
   },
-  "notes": "Guardrail supersedes an earlier deploy (CAVKQPMSQNTJZXE2B7XV2GIFTO7ZUQF2XI7C2JKSVC5FVEEJRXEGJFQ2, tx 679b0357) whose version() returned an invalid Soroban Symbol; the current contract returns a String and is verified on-chain."
+  "smoke": {
+    "executedAt": "2026-12-29T00:59:02.300Z",
+    "script": "scripts/smoke.mjs",
+    "resultFile": "deployments/smoke-result.json",
+    "contractId": "CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
+    "policyId": "2",
+    "planId": "2",
+    "subscriptionId": "2",
+    "txs": {
+      "create_policy": "336ae6a60a39cbabaaf712a69f5708e926343242a60946e5fadf358ded003b96",
+      "fund_policy": "ff9c90d8be0e467e0234fcc443eb9aad261b3c2302b04fc9e197dc7618188d43",
+      "spend_allowed": "22176fd24a4a12e1cd3b61960ac869bd9efce093d4cff30caab20216135c32ff",
+      "set_paused_true": "1d14df39334fc815570f96ad620f4cd253d0255052c0d45d1338ab3d9235b43c",
+      "withdraw_while_paused": "91c84fcf16630a17301f98134c02acb71e8a519774e5f247f4b7076f0fc4cc24",
+      "set_paused_false": "daab5d4abec66fe41e62faed50112b3a6da8e860980dd8f20b880674b5d211a0",
+      "create_plan": "2a6c151ce533e5c9ea7750ac6a1599bb504b5aff9c637ec0f5c028b7681e01f9",
+      "subscribe": "e16fb4c7d41562fe21830f7fd7ebbe98884f858ede9fd80dd938c92acf2d07eb",
+      "charge": "c1f9edeffe968e1d0ea30df3cf7bfdf46539eeb939fb49d64c909c25b2e710ff"
+    },
+    "rejections": {
+      "spend_over_per_tx_cap": "OverPerTxCap (#11)",
+      "spend_non_allowlisted_merchant": "MerchantNotAllowed (#13)",
+      "spend_while_paused": "ContractPaused (#23)",
+      "charge_not_due": "NotDue (#19)"
+    }
+  },
+  "notes": "Current contract CBXDUQIF... was deployed from wasm 99ca93a3... (27596 bytes, fresh rebuild 2026-12-29 matches on-chain bytecode byte-for-byte). It supersedes earlier guardrail deploys CD5UZPJFYREF... (tx 883d1807...) and CAVKQPMSQNTJ... ; on-chain version() returns the String guardrail-1.0.0. Rejected smoke steps are simulation-only reverts (no state change, no tx hash) with the typed error code shown."
 }

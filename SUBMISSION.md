@@ -10,7 +10,7 @@ _Deployed to Stellar Testnet (P1-T2). Every contract ID below has a matching dep
 
 | Contract | ID | Deploy tx |
 |---|---|---|
-| Guardrail (policy engine) | `CD5UZPJFYREF4XDQCTL32IU6UKG5XG6DY2UACJCVE5LZNTNZ75NM4ZEF` | `883d180723ead714039f88396621a3eca29113758b1f7ca35534d9b99023870b` |
+| Guardrail (policy engine) | `CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL` | `983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3` |
 | Test USDC (TUSD) | `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ` | `7fa73471b06d20e91319ec76a67d798614477024160ccfc04ce4feb495a7f158` |
 
 Network passphrase: `Test SDF Network ; September 2015`
