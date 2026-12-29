@@ -52,10 +52,10 @@ export function Landing({ onStart, seeding, steps }: { onStart: () => void; seed
         <div className="flex items-center gap-2">
           <Badge tone="cyan">Stellar testnet</Badge>
           <a
-            href={`https://github.com`}
-            onClick={(e) => e.preventDefault()}
+            href="https://github.com/eleven-smg/guardrail"
+            target="_blank"
+            rel="noreferrer"
             className="hidden text-[12.5px] text-mist hover:text-chalk sm:inline"
-            aria-hidden
           >
             v1.0.0
           </a>

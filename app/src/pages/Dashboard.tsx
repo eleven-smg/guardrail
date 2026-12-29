@@ -19,7 +19,7 @@ import {
   EmptyState,
   useConfirm,
 } from '../components/ui';
-import { guardrail, notifyTxError, refresh, refreshSoon, runTx, useChainData } from '../lib/chain';
+import { guardrail, notifyTxError, refresh, refreshSoon, runTx, token, useChainData } from '../lib/chain';
 import { config } from '../lib/config';
 import { store, useDemoState, type Actor, type ActorId } from '../lib/store';
 import { toast } from '../components/ui';
@@ -29,6 +29,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
   const data = useChainData();
   const confirm = useConfirm();
   const parent = state.actors.parent;
+  const active = state.actors[state.activeActor];
   const [busy, setBusy] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Policy | null>(null);
@@ -39,7 +40,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
     [data.policies, parent],
   );
   const totalProtected = owned.reduce((sum, p) => sum + p.balance, 0n);
-  const active = owned.filter((p) => !p.paused && !p.revoked).length;
+  const activePolicies = owned.filter((p) => !p.paused && !p.revoked).length;
   const weeklyLeft = owned
     .filter((p) => !p.revoked)
     .reduce((sum, p) => sum + (data.statuses[p.id.toString()]?.remainingPeriod ?? 0n), 0n);
@@ -53,8 +54,26 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
     } catch (err) {
       notifyTxError(err);
     } finally {
-      setBusy(null);
+      setBusy((cur) => (cur === key ? null : cur));
     }
+  }
+
+  async function claimFaucet() {
+    if (!active) return;
+    await act('faucet', async () => {
+      await runTx(() => token.prepareFaucet(active.address), active, {
+        actorId: active.id,
+        kind: 'faucet',
+        title: 'Test USDC claimed',
+        detail: `${active.name} · TUSD faucet`,
+        amount: formatMoney(config.faucetAmount, 'USDC'),
+      });
+      toast.success(
+        'Test USDC claimed',
+        `${formatMoney(config.faucetAmount, 'USDC')} minted to ${active.name}'s wallet.`,
+      );
+      await refreshSoon(600);
+    });
   }
 
   if (!parent) return null;
@@ -66,6 +85,15 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
         subtitle="Every rule below is enforced by the Guardrail contract on Stellar testnet — not by this app."
         actions={
           <>
+            <Button
+              variant="ghost"
+              onClick={claimFaucet}
+              loading={busy === 'faucet'}
+              disabled={!active || Boolean(busy)}
+              title={active ? `Mint test USDC to ${active.name}'s wallet` : undefined}
+            >
+              <Icon name="coin" /> Get test USDC
+            </Button>
             <Button variant="ghost" onClick={() => onNavigate('activity')}>
               <Icon name="receipt" /> Activity
             </Button>
@@ -81,7 +109,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
           <Stat label="Protected" value={formatMoney(totalProtected, 'USDC')} hint="held in policy vaults" tone="accent" />
         </Card>
         <Card className="p-4">
-          <Stat label="Active policies" value={`${active}`} hint={`${owned.length} total`} />
+          <Stat label="Active policies" value={`${activePolicies}`} hint={`${owned.length} total`} />
         </Card>
         <Card className="p-4">
           <Stat label="Budget left" value={formatMoney(weeklyLeft)} hint="across all periods" tone="good" />
@@ -116,15 +144,18 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
         <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {owned.map((p) => {
             const status = data.statuses[p.id.toString()];
+            const idStr = p.id.toString();
+            const cardBusy = busy && busy.endsWith(`-${idStr}`) ? busy.slice(0, -(idStr.length + 1)) : null;
             return (
               <PolicyCard
-                key={p.id.toString()}
+                key={idStr}
                 policy={p}
                 status={status}
-                busy={busy}
+                busy={cardBusy}
+                locked={Boolean(busy)}
                 onFund={() => setFunding(p)}
                 onTogglePause={() =>
-                  act('pause', async () => {
+                  act(`pause-${idStr}`, async () => {
                     const tx = p.paused
                       ? guardrail.prepareResume(p.id, parent.address)
                       : guardrail.preparePause(p.id, parent.address);
@@ -133,7 +164,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
                       kind: p.paused ? 'resume' : 'pause',
                       title: p.paused ? 'Policy resumed' : 'Policy paused',
                       detail: p.label,
-                      policyId: p.id.toString(),
+                      policyId: idStr,
                     });
                     toast.success(p.paused ? 'Policy resumed' : 'Policy paused', p.paused ? 'Spending is allowed again.' : 'Every spend will be rejected until you resume.');
                     await refreshSoon();
@@ -141,7 +172,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
                 }
                 onEdit={() => { setEditing(p); setFormOpen(true); }}
                 onWithdraw={() =>
-                  act('withdraw', async () => {
+                  act(`withdraw-${idStr}`, async () => {
                     if (p.balance === 0n) {
                       toast.info('Nothing to withdraw', 'The vault is empty.');
                       return;
@@ -155,14 +186,14 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
                     await runTx(
                       () => guardrail.prepareWithdraw(p.id, parent.address, p.balance),
                       parent,
-                      { actorId: 'parent', kind: 'withdraw', title: 'Vault withdrawn', detail: p.label, policyId: p.id.toString(), amount: formatMoney(p.balance, 'USDC') },
+                      { actorId: 'parent', kind: 'withdraw', title: 'Vault withdrawn', detail: p.label, policyId: idStr, amount: formatMoney(p.balance, 'USDC') },
                     );
                     toast.success('Funds withdrawn', `${formatMoney(p.balance, 'USDC')} returned to ${parent.name}.`);
                     await refreshSoon();
                   })
                 }
                 onRevoke={() =>
-                  act('revoke', async () => {
+                  act(`revoke-${idStr}`, async () => {
                     const ok = await confirm({
                       title: 'Revoke this policy?',
                       body: `This is permanent. ${formatMoney(p.balance, 'USDC')} left in the vault is refunded to ${parent.name}, and every future spend is rejected.`,
@@ -175,7 +206,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
                       kind: 'revoke',
                       title: 'Policy revoked',
                       detail: p.label,
-                      policyId: p.id.toString(),
+                      policyId: idStr,
                     });
                     toast.success('Policy revoked', 'Vault refunded. This policy can never spend again.');
                     await refreshSoon();
@@ -264,6 +295,13 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
         policy={funding}
         parent={parent}
         onClose={() => setFunding(null)}
+        onBusyChange={(isBusy) => {
+          const fundKey = funding ? `fund-${funding.id.toString()}` : null;
+          setBusy((cur) => {
+            if (isBusy) return fundKey;
+            return cur && cur.startsWith('fund-') ? null : cur;
+          });
+        }}
         onDone={async () => {
           setFunding(null);
           await refreshSoon(600);
@@ -279,11 +317,13 @@ function FundModal({
   policy,
   parent,
   onClose,
+  onBusyChange,
   onDone,
 }: {
   policy: Policy | null;
   parent: Actor;
   onClose: () => void;
+  onBusyChange?: (busy: boolean) => void;
   onDone: () => Promise<void>;
 }) {
   const data = useChainData();
@@ -309,6 +349,7 @@ function FundModal({
       return;
     }
     setBusy(true);
+    onBusyChange?.(true);
     try {
       await runTx(() => guardrail.prepareFund(policy.id, parent.address, stroops), parent, {
         actorId: 'parent',
@@ -324,6 +365,7 @@ function FundModal({
       notifyTxError(err);
     } finally {
       setBusy(false);
+      onBusyChange?.(false);
     }
   }
 
@@ -540,8 +582,14 @@ function PolicyFormModal({
             <Input value={form.label} onChange={(e) => update({ label: e.target.value })} placeholder="Maya — weekly allowance" maxLength={48} />
           </Field>
         </div>
-        <Field label="Spender">
-          <Select value={form.subjectId} onChange={(e) => update({ subjectId: e.target.value as ActorId })}>
+        <Field label="Spender" hint={editing ? 'Spender cannot be changed after creation.' : undefined}>
+          <Select
+            value={form.subjectId}
+            onChange={(e) => update({ subjectId: e.target.value as ActorId })}
+            disabled={Boolean(editing)}
+            aria-disabled={Boolean(editing)}
+            title={editing ? 'Spender cannot be changed after creation' : undefined}
+          >
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} — {s.role}
@@ -604,11 +652,11 @@ function PolicyFormModal({
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-2">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[11px] leading-snug text-mist-dim">
-          {editing ? 'Rules apply to the next payment.' : 'Funds move from your wallet into the policy vault.'}
+          {editing ? 'Rules apply to the next payment. The spender is fixed at creation.' : 'Funds move from your wallet into the policy vault.'}
         </p>
-        <div className="flex gap-2">
+        <div className="ml-auto flex gap-2">
           <Button variant="ghost" onClick={onClose}>Cancel</Button>
           <Button onClick={submit} loading={busy}>{editing ? 'Save rules' : 'Create policy'}</Button>
         </div>

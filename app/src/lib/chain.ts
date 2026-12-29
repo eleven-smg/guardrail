@@ -4,6 +4,7 @@ import {
   Keypair,
   TokenClient,
   explainError,
+  type ErrorNamespace,
   type Plan,
   type Policy,
   type PolicyStatus,
@@ -52,13 +53,65 @@ export interface RunMeta {
 }
 
 export class TxError extends Error {
-  readonly info: ReturnType<typeof explainError>;
+  readonly info: AppErrorInfo;
   readonly hash?: string;
-  constructor(message: string, info: ReturnType<typeof explainError>, hash?: string) {
+  constructor(message: string, info: AppErrorInfo, hash?: string) {
     super(message);
     this.info = info;
     this.hash = hash;
   }
+}
+
+export interface AppErrorInfo {
+  code: number;
+  name: string;
+  message: string;
+  hint: string;
+  raw: string;
+  namespace: ErrorNamespace;
+}
+
+export const NETWORK_ERROR_MESSAGE = 'Network error — check your connection and try again';
+
+/** Transient connectivity / timeout failures from fetch, Soroban RPC or the network layer. */
+const NETWORK_ERROR_RE =
+  /failed to fetch|fetch failed|networkerror|network error|network request failed|load failed|econnrefused|econnreset|enotfound|etimedout|err_network|err_internet_disconnected|socket hang up|socket timeout|request time(?:d)? ?out|timed? ?out|timeout|aborted|status code (?:408|429|5\d\d)|bad gateway|service unavailable|gateway time-?out|temporarily unavailable/i;
+
+/**
+ * Turn any thrown value into a human-readable error description.
+ * - Contract rejections keep their typed Guardrail / TUSD error name, code and hint.
+ * - Network / timeout failures become a friendly connection message (never "Rejected #0").
+ * - Everything else falls through to the SDK's explainError.
+ */
+export function explainTxError(err: unknown, namespace: ErrorNamespace = 'guardrail'): AppErrorInfo {
+  if (err instanceof ContractRejection) {
+    return {
+      code: err.code,
+      name: err.name,
+      message: err.message,
+      hint: err.hint,
+      raw: err.raw,
+      namespace: err.namespace,
+    };
+  }
+  const raw = (err as Error)?.message ?? String(err);
+  if (NETWORK_ERROR_RE.test(raw)) {
+    return {
+      code: 0,
+      name: 'NetworkError',
+      message: NETWORK_ERROR_MESSAGE,
+      hint: 'Nothing was signed or submitted. Check your internet connection and try again.',
+      raw,
+      namespace,
+    };
+  }
+  return explainError(raw, namespace);
+}
+
+/** What to show under the activity detail: friendly hints for known errors, raw snippet only for unknown RPC errors. */
+function activityHint(info: AppErrorInfo): string {
+  if (info.code === 0 && info.name === 'RpcError') return String(info.raw).slice(0, 500);
+  return info.hint;
 }
 
 /**
@@ -72,15 +125,13 @@ export async function runTx(make: (actor: Actor) => Promise<Transaction>, actor:
   try {
     tx = await make(actor);
   } catch (err) {
-    const info = err instanceof ContractRejection
-      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw, namespace: err.namespace }
-      : explainError((err as Error)?.message ?? String(err));
+    const info = explainTxError(err);
     console.warn('runTx prepare rejected', meta.title, info);
     store.updateActivity(activityId, {
       status: 'rejected',
       code: info.code,
       errorName: info.name,
-      hint: info.code === 0 ? String(info.raw).slice(0, 500) : info.hint,
+      hint: activityHint(info),
       detail: info.message,
       simulatedOnly: true,
     });
@@ -93,15 +144,13 @@ export async function runTx(make: (actor: Actor) => Promise<Transaction>, actor:
     store.updateActivity(activityId, { status: 'success', txHash: res.hash });
     return res;
   } catch (err) {
-    const info = err instanceof ContractRejection
-      ? { code: err.code, name: err.name, message: err.message, hint: err.hint, raw: err.raw, namespace: err.namespace }
-      : explainError((err as Error)?.message ?? String(err));
+    const info = explainTxError(err);
     console.warn('runTx submit rejected', meta.title, info);
     store.updateActivity(activityId, {
       status: 'rejected',
       code: info.code,
       errorName: info.name,
-      hint: info.code === 0 ? String(info.raw).slice(0, 500) : info.hint,
+      hint: activityHint(info),
       detail: info.message,
     });
     throw new TxError(info.message, info);
@@ -268,6 +317,10 @@ export function notifyTxError(err: unknown) {
     toast.error(err.info.message, err.info.hint);
     return;
   }
-  const message = (err as Error)?.message ?? String(err);
-  toast.error('Transaction failed', message.slice(0, 180));
+  const info = explainTxError(err);
+  if (info.code > 0 || info.name === 'NetworkError' || info.name === 'AuthError' || info.name === 'AccountNotFound') {
+    toast.error(info.message, info.hint);
+    return;
+  }
+  toast.error('Transaction failed', String(info.raw).slice(0, 180));
 }

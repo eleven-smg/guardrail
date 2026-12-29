@@ -21,3 +21,6 @@ tmp/
 
 Microsoft/
 test_snapshots/
+
+.demo-video-work/
+

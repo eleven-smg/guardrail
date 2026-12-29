@@ -8,12 +8,18 @@ import { Avatar, Badge, CopyButton, Icon, type IconName } from './ui';
 
 export type View = 'dashboard' | 'allowance' | 'checkout' | 'subscriptions' | 'activity' | 'about';
 
-const NAV: { id: View; label: string; icon: IconName; actorHint?: ActorId }[] = [
+const NAV: { id: View; label: string; short?: string; icon: IconName; actorHint?: ActorId }[] = [
   { id: 'dashboard', label: 'Policies', icon: 'home' },
   { id: 'allowance', label: 'Allowance', icon: 'wallet', actorHint: 'kid' },
   { id: 'checkout', label: 'Checkout', icon: 'bag', actorHint: 'merchant' },
-  { id: 'subscriptions', label: 'Subscriptions', icon: 'repeat' },
+  { id: 'subscriptions', label: 'Subscriptions', short: 'Subs', icon: 'repeat' },
   { id: 'activity', label: 'Activity', icon: 'activity' },
+];
+
+/** Mobile bottom nav includes About so every view stays reachable without the sidebar. */
+const MOBILE_NAV: { id: View; label: string; short?: string; icon: IconName }[] = [
+  ...NAV,
+  { id: 'about', label: 'About', icon: 'info' },
 ];
 
 export function Logo({ compact = false }: { compact?: boolean }) {
@@ -28,7 +34,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <div className="leading-none">
           <div className="text-[15px] font-extrabold tracking-tight">Guardrail</div>
-          <div className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-mist-dim">Spend rules on-chain</div>
+          <div className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-mist-dim sm:block">Spend rules on-chain</div>
         </div>
       )}
     </div>
@@ -100,7 +106,7 @@ export function Layout({ view, onNavigate, children }: { view: View; onNavigate:
   const current = activeActor(state);
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[1400px]">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[1400px] overflow-x-clip">
       {/* desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-r border-line/70 px-4 py-5 lg:flex">
         <button onClick={() => onNavigate('dashboard')} className="text-left">
@@ -151,9 +157,9 @@ export function Layout({ view, onNavigate, children }: { view: View; onNavigate:
       {/* main */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* mobile top bar */}
-        <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-line/70 bg-ink-950/85 px-4 py-3 backdrop-blur-xl lg:hidden">
+        <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-line/70 bg-ink-950/85 px-4 py-3 backdrop-blur-xl lg:hidden">
           <Logo />
-          <div className="w-[190px]">
+          <div className="min-w-0 max-w-[190px] flex-1">
             <IdentitySwitcher align="right" />
           </div>
         </header>
@@ -163,16 +169,17 @@ export function Layout({ view, onNavigate, children }: { view: View; onNavigate:
         {/* mobile bottom nav */}
         <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-ink-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
           <div className="flex items-stretch justify-around">
-            {NAV.map((item) => (
+            {MOBILE_NAV.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-[10px] font-medium transition ${
+                aria-current={view === item.id ? 'page' : undefined}
+                className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-1 py-2.5 text-[10px] font-medium transition ${
                   view === item.id ? 'text-accent-soft' : 'text-mist-dim'
                 }`}
               >
-                <Icon name={item.icon} className="h-[18px] w-[18px]" />
-                {item.label}
+                <Icon name={item.icon} className="h-[18px] w-[18px] shrink-0" />
+                <span className="w-full truncate text-center">{item.short ?? item.label}</span>
               </button>
             ))}
           </div>

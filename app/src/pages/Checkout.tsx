@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
-  ContractRejection,
+  STROOPS_PER_UNIT,
   formatMoney,
   shortAddr,
   toStroops,
@@ -21,7 +21,7 @@ import {
   Select,
   TxLink,
 } from '../components/ui';
-import { guardrail, notifyTxError, refreshSoon, runTx, useChainData } from '../lib/chain';
+import { explainTxError, guardrail, notifyTxError, refreshSoon, runTx, useChainData } from '../lib/chain';
 import { store, useDemoState, type Actor, type ActorId } from '../lib/store';
 import { toast } from '../components/ui';
 
@@ -52,6 +52,19 @@ export function Checkout({ onNavigate }: { onNavigate: (v: View) => void }) {
     [data.policies, spender],
   );
   const selected: Policy | undefined = policies.find((p) => p.id.toString() === policyId) ?? policies[0];
+  const checkSeq = useRef(0);
+
+  // Any change to what is being paid (spender, policy, merchant, amount) invalidates the previous verdict.
+  useEffect(() => {
+    checkSeq.current += 1;
+    setVerdict({ kind: 'idle' });
+  }, [selected?.id, merchantId, amount]);
+
+  const allowlistBlockedMerchant = useMemo(() => {
+    if (!selected || selected.allowAllMerchants) return undefined;
+    const blocked = state.merchants.filter((m) => !selected.allowlist.includes(m.address));
+    return blocked.find((m) => m.id === 'corner') ?? blocked[0];
+  }, [selected, state.merchants]);
 
   const amountStroops = (() => {
     try {
@@ -61,34 +74,49 @@ export function Checkout({ onNavigate }: { onNavigate: (v: View) => void }) {
     }
   })();
 
+  function chooseSpender(id: ActorId) {
+    store.setActive(id);
+    setPolicyId('');
+    setVerdict({ kind: 'idle' });
+  }
+
   async function check() {
-    if (!selected || !merchant || amountStroops <= 0n) {
+    if (!selected || !merchant || !spender || amountStroops <= 0n) {
       toast.error('Missing details', 'Pick a policy, a merchant and a positive amount.');
       return;
     }
+    const seq = ++checkSeq.current;
     setVerdict({ kind: 'checking' });
     try {
       const [canSpend, status] = await Promise.all([
-        guardrail.canSpend(selected.id, merchant.address, amountStroops, spender!.address),
-        guardrail.getPolicyStatus(selected.id, spender!.address),
+        guardrail.canSpend(selected.id, merchant.address, amountStroops, spender.address),
+        guardrail.getPolicyStatus(selected.id, spender.address),
       ]);
+      if (seq !== checkSeq.current) return;
       if (canSpend) {
         setVerdict({ kind: 'allowed', remaining: status.remainingPeriod, perTxCap: status.perTxCap });
       } else {
         // Ask the chain why: simulate the real spend to get the contract error code.
         try {
-          await guardrail.prepareSpend(selected.id, spender!.address, merchant.address, amountStroops);
+          await guardrail.prepareSpend(selected.id, spender.address, merchant.address, amountStroops);
+          if (seq !== checkSeq.current) return;
           setVerdict({ kind: 'allowed', remaining: status.remainingPeriod, perTxCap: status.perTxCap });
         } catch (err) {
-          const info =
-            err instanceof ContractRejection
-              ? { code: err.code, name: err.name, message: err.message, hint: err.hint }
-              : { code: undefined, name: 'Rejected', message: (err as Error).message, hint: 'The contract rejected this spend.' };
-          setVerdict({ kind: 'blocked', ...info });
+          if (seq !== checkSeq.current) return;
+          const info = explainTxError(err);
+          if (info.code > 0) {
+            setVerdict({ kind: 'blocked', code: info.code, name: info.name, message: info.message, hint: info.hint });
+          } else {
+            // Not a contract rejection (network / account / simulation transport error).
+            toast.error(info.message, info.hint);
+            setVerdict({ kind: 'idle' });
+          }
         }
       }
     } catch (err) {
-      toast.error('Could not reach testnet', (err as Error).message.slice(0, 140));
+      if (seq !== checkSeq.current) return;
+      const info = explainTxError(err);
+      toast.error(info.message, info.hint);
       setVerdict({ kind: 'idle' });
     }
   }
@@ -138,11 +166,7 @@ export function Checkout({ onNavigate }: { onNavigate: (v: View) => void }) {
           <div className="flex items-center gap-2">
             <Select
               value={spender.id}
-              onChange={(e) => {
-                store.setActive(e.target.value as ActorId);
-                setPolicyId('');
-                setVerdict({ kind: 'idle' });
-              }}
+              onChange={(e) => chooseSpender(e.target.value as ActorId)}
               className="!w-auto !py-2 text-[13px]"
             >
               {spenders.map((s) => (
@@ -257,7 +281,7 @@ export function Checkout({ onNavigate }: { onNavigate: (v: View) => void }) {
           <Card className="p-4">
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-[13.5px] font-bold">Paying as</h3>
-              <button onClick={() => store.setActive(spender.id === 'kid' ? 'agent' : 'kid')} className="text-[11px] text-cyan hover:underline">
+              <button onClick={() => chooseSpender(spender.id === 'kid' ? 'agent' : 'kid')} className="text-[11px] text-cyan hover:underline">
                 Switch
               </button>
             </div>
@@ -286,12 +310,44 @@ export function Checkout({ onNavigate }: { onNavigate: (v: View) => void }) {
 
           <Card className="p-4">
             <h3 className="text-[13.5px] font-bold">Quick attacks</h3>
-            <p className="mb-2 text-[11.5px] text-mist-dim">Each of these is rejected by the contract.</p>
-            <div className="space-y-1.5">
-              <AttackButton label="Over the per-purchase cap" onClick={() => { setAmount('75'); setVerdict({ kind: 'idle' }); }} />
-              <AttackButton label="Merchant not on allowlist" onClick={() => { setMerchantId('corner'); setVerdict({ kind: 'idle' }); }} />
-              <AttackButton label="Empty the vault" onClick={() => { setAmount('999'); setVerdict({ kind: 'idle' }); }} />
-            </div>
+            <p className="mb-2 text-[11.5px] text-mist-dim">
+              {selected?.allowAllMerchants
+                ? `This policy allows any merchant — overspending is stopped by the ${formatMoney(selected.perTxCap)} per-purchase cap (error #11).`
+                : 'Each of these is rejected by the contract.'}
+            </p>
+            {selected ? (
+              <div className="space-y-1.5">
+                <AttackButton
+                  label={`Over the ${formatMoney(selected.perTxCap)} per-purchase cap`}
+                  onClick={() => {
+                    setAmount(formatMoney(selected.perTxCap + STROOPS_PER_UNIT));
+                    setVerdict({ kind: 'idle' });
+                  }}
+                />
+                {allowlistBlockedMerchant && (
+                  <AttackButton
+                    label="Merchant not on allowlist"
+                    onClick={() => {
+                      setMerchantId(allowlistBlockedMerchant.id);
+                      setAmount(formatMoney(selected.perTxCap));
+                      setVerdict({ kind: 'idle' });
+                    }}
+                  />
+                )}
+                <AttackButton
+                  label="Try to spend more than the vault holds"
+                  onClick={() => {
+                    const held = selected.balance > 0n ? selected.balance : selected.periodCap;
+                    setAmount(formatMoney(held + STROOPS_PER_UNIT));
+                    setVerdict({ kind: 'idle' });
+                  }}
+                />
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-line px-3 py-4 text-center text-[12px] text-mist-dim">
+                No policy for this spender yet.
+              </p>
+            )}
             <button onClick={() => onNavigate('activity')} className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-line py-2 text-[12px] text-mist hover:border-line-strong hover:text-chalk">
               See every blocked attempt <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </button>
@@ -375,7 +431,8 @@ function VerdictPanel({
             {verdict.code ? <span className="chip border-bad/30 text-bad">Error #{verdict.code}</span> : null}
           </div>
           <div className="mt-0.5 text-[12.5px] font-semibold text-chalk">{verdict.name}</div>
-          <p className="mt-1 text-[12px] leading-relaxed text-mist">{verdict.hint}</p>
+          <p className="mt-1 text-[12px] font-medium leading-relaxed text-chalk">{verdict.message}</p>
+          <p className="mt-0.5 text-[12px] leading-relaxed text-mist">{verdict.hint}</p>
         </div>
       </div>
     </Card>

@@ -19,6 +19,7 @@ export function PolicyCard({
   onRevoke,
   onWithdraw,
   busy,
+  locked,
   compact,
 }: {
   policy: Policy;
@@ -28,7 +29,10 @@ export function PolicyCard({
   onEdit?: () => void;
   onRevoke?: () => void;
   onWithdraw?: () => void;
+  /** Action currently running on THIS card: 'fund' | 'pause' | 'withdraw' | 'revoke'. */
   busy?: string | null;
+  /** Another transaction is running elsewhere; disable buttons without showing a spinner. */
+  locked?: boolean;
   compact?: boolean;
 }) {
   const state = useDemoState();
@@ -36,6 +40,7 @@ export function PolicyCard({
   const merchantNames = policy.allowAllMerchants
     ? ['Any merchant']
     : policy.allowlist.map((addr) => state.merchants.find((m) => m.address === addr)?.name ?? shortAddr(addr, 3));
+  const disabled = Boolean(busy) || Boolean(locked);
 
   const spent = status?.periodSpent ?? policy.periodSpent;
   const cap = policy.periodCap;
@@ -106,35 +111,35 @@ export function PolicyCard({
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-line/60 px-4 py-2.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 px-4 py-2.5">
         <div className="min-w-0">
           <div className="text-[10px] uppercase tracking-[0.14em] text-mist-dim">Vault</div>
           <div className="text-[13px] font-semibold">{formatMoney(policy.balance)} USDC</div>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
           {onFund && !policy.revoked && (
-            <Button size="sm" variant="ghost" onClick={onFund} disabled={Boolean(busy)}>
-              {busy === 'fund' ? '…' : 'Top up'}
+            <Button size="sm" variant="ghost" onClick={onFund} loading={busy === 'fund'} disabled={disabled}>
+              Top up
             </Button>
           )}
           {onWithdraw && !policy.revoked && (
-            <Button size="sm" variant="ghost" onClick={onWithdraw} disabled={Boolean(busy)} title="Withdraw unspent funds">
-              <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+            <Button size="sm" variant="ghost" onClick={onWithdraw} loading={busy === 'withdraw'} disabled={disabled} title="Withdraw unspent funds">
+              {busy !== 'withdraw' && <Icon name="arrow-up-right" className="h-3.5 w-3.5" />}
             </Button>
           )}
           {onTogglePause && !policy.revoked && (
-            <Button size="sm" variant="ghost" onClick={onTogglePause} disabled={Boolean(busy)} title={policy.paused ? 'Resume' : 'Pause'}>
-              <Icon name={policy.paused ? 'play' : 'pause'} className="h-3.5 w-3.5" />
+            <Button size="sm" variant="ghost" onClick={onTogglePause} loading={busy === 'pause'} disabled={disabled} title={policy.paused ? 'Resume' : 'Pause'}>
+              {busy !== 'pause' && <Icon name={policy.paused ? 'play' : 'pause'} className="h-3.5 w-3.5" />}
             </Button>
           )}
           {onEdit && !policy.revoked && (
-            <Button size="sm" variant="ghost" onClick={onEdit} disabled={Boolean(busy)} title="Edit rules">
+            <Button size="sm" variant="ghost" onClick={onEdit} disabled={disabled} title="Edit rules">
               <Icon name="settings" className="h-3.5 w-3.5" />
             </Button>
           )}
           {onRevoke && !policy.revoked && (
-            <Button size="sm" variant="danger" onClick={onRevoke} disabled={Boolean(busy)} title="Revoke and refund">
-              <Icon name="trash" className="h-3.5 w-3.5" />
+            <Button size="sm" variant="danger" onClick={onRevoke} loading={busy === 'revoke'} disabled={disabled} title="Revoke and refund">
+              {busy !== 'revoke' && <Icon name="trash" className="h-3.5 w-3.5" />}
             </Button>
           )}
         </div>

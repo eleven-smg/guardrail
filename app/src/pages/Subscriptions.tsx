@@ -71,7 +71,7 @@ export function Subscriptions({ onNavigate }: { onNavigate: (v: View) => void })
               <h3 className="text-[13.5px] font-bold">Merchant plans</h3>
               <p className="text-[11.5px] text-mist-dim">Published by {merchant.name} on-chain.</p>
             </div>
-            <Badge tone="neutral">{data.plans.length} live</Badge>
+            <Badge tone="neutral">{data.plans.length} total</Badge>
           </div>
           {data.plans.length === 0 ? (
             <p className="rounded-xl border border-dashed border-line px-3 py-6 text-center text-[12px] text-mist-dim">
@@ -82,9 +82,10 @@ export function Subscriptions({ onNavigate }: { onNavigate: (v: View) => void })
               {data.plans.map((plan) => {
                 const planSubs = data.planSubs[plan.id.toString()] ?? [];
                 const activeSubs = planSubs.filter((s) => s.active && !s.paused).length;
+                const planKey = plan.id.toString();
                 return (
-                  <li key={plan.id.toString()} className="rounded-2xl border border-line bg-ink-900/50 p-3">
-                    <div className="flex items-start justify-between gap-3">
+                  <li key={planKey} className="rounded-2xl border border-line bg-ink-900/50 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="truncate text-[13px] font-semibold">{plan.name}</span>
@@ -95,13 +96,57 @@ export function Subscriptions({ onNavigate }: { onNavigate: (v: View) => void })
                           {activeSubs === 1 ? '' : 's'}
                         </div>
                       </div>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setSubscribeTo({ planId: plan.id, name: plan.name, price: plan.price })}
-                      >
-                        Subscribe
-                      </Button>
+                      <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          loading={busy === `plan-${planKey}`}
+                          disabled={Boolean(busy) && busy !== `plan-${planKey}`}
+                          title={plan.active ? 'Pause plan (blocks charges and new sign-ups)' : 'Activate plan'}
+                          onClick={() =>
+                            act(`plan-${planKey}`, async () => {
+                              await runTx(
+                                () =>
+                                  guardrail.prepareUpdatePlan(
+                                    merchant.address,
+                                    plan.id,
+                                    plan.price,
+                                    plan.periodSeconds,
+                                    !plan.active,
+                                  ),
+                                merchant,
+                                {
+                                  actorId: 'merchant',
+                                  kind: 'plan',
+                                  title: plan.active ? 'Plan paused' : 'Plan activated',
+                                  detail: `${plan.name} · ${formatMoney(plan.price)} / ${formatPeriod(plan.periodSeconds)}`,
+                                },
+                              );
+                              toast.success(
+                                plan.active ? 'Plan paused' : 'Plan activated',
+                                plan.active
+                                  ? 'Charges and new subscriptions are rejected while the plan is paused.'
+                                  : 'New subscribers can sign up and existing subscriptions can be charged again.',
+                              );
+                              await refreshSoon();
+                            })
+                          }
+                        >
+                          {busy !== `plan-${planKey}` && (
+                            <Icon name={plan.active ? 'pause' : 'play'} className="h-3.5 w-3.5" />
+                          )}
+                          {plan.active ? 'Pause' : 'Activate'}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          disabled={!plan.active || (Boolean(busy) && busy !== `plan-${planKey}`)}
+                          title={plan.active ? 'Subscribe with a policy' : 'Activate the plan before subscribing'}
+                          onClick={() => setSubscribeTo({ planId: plan.id, name: plan.name, price: plan.price })}
+                        >
+                          Subscribe
+                        </Button>
+                      </div>
                     </div>
                   </li>
                 );

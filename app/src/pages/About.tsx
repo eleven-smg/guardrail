@@ -148,7 +148,7 @@ export function About({ onNavigate }: { onNavigate?: (v: View) => void }) {
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {[
               ['1', 'Vault per policy', 'The owner funds a vault owned by the contract. Spending moves funds vault → merchant inside one atomic call.'],
-              ['2', 'Ordered checks', 'Every spend is validated in a fixed order: revoked → paused → expiry → allowlist → per-tx cap → period cap → vault balance. The first failure returns its error code.'],
+              ['2', 'Ordered checks', 'Every spend is validated in a fixed order: contract pause → revoked → paused → expiry → amount > 0 → per-tx cap → allowlist → period cap → vault balance. The first failure returns its error code.'],
               ['3', 'Pull subscriptions', 'A merchant charges a subscriber at most once per period. The charge reuses the same policy validation, so a price hike above the cap is rejected.'],
             ].map(([n, title, body]) => (
               <div key={n} className="rounded-2xl border border-line bg-ink-900/50 p-4">

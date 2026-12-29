@@ -1,0 +1,373 @@
+{
+  "url": "http://localhost:4173/?v=tour",
+  "startedUtc": "2026-12-29T18:33:10.237Z",
+  "viewport": "1440x900",
+  "startUtc": "2026-12-29T18:34:02.769Z",
+  "endUtc": "2026-12-29T18:35:35.042Z",
+  "elapsedSec": 92.27,
+  "seededAtMs": 1798569327964,
+  "seededAtUtc": "2026-12-29T18:35:27.964Z",
+  "state": {
+    "actors": {
+      "parent": {
+        "address": "GA2H7BTBK65CGJAF3LXB4YMXGOLORFP663A4O3F7RXSETZ5UQ3YTBS47",
+        "name": "Ada Reyes"
+      },
+      "kid": {
+        "address": "GCEL427QIUSVAQWLVK56L5FCQRKQF3JQW22COC7TGWLS2CHWPA6FXYEB",
+        "name": "Maya"
+      },
+      "merchant": {
+        "address": "GDGCOJCG4HPFY6TSWZNPNBKI237OJW52P4I4OEDQUEJXOKEZ4Q2HTRK5",
+        "name": "DemoShop"
+      },
+      "agent": {
+        "address": "GCVX5MK34OLQ7PBQ6VRSIEWFCYEQAJ5M76KLS3ZQEKIDS7BZ6ECZWXMT",
+        "name": "Scout"
+      }
+    },
+    "merchants": [
+      {
+        "id": "demo",
+        "name": "DemoShop",
+        "address": "GDGCOJCG4HPFY6TSWZNPNBKI237OJW52P4I4OEDQUEJXOKEZ4Q2HTRK5"
+      },
+      {
+        "id": "book",
+        "name": "BookNook",
+        "address": "GDK5X3X3IKB7Y5Z5SUCB6WRNEYMADA3TOOYFKR6ACE3ITDGEE5XGB2UY"
+      },
+      {
+        "id": "weather",
+        "name": "WeatherAPI",
+        "address": "GA2THP55GC43LPNKZFUK5BBH67HPKSCYSWBNH4HJD5N4NS4NE474VPBN"
+      },
+      {
+        "id": "corner",
+        "name": "Corner Store",
+        "address": "GC2O23JBA27HAYRHNGBEEB3UPBPDDFNFEA7BDGAQ23KTTPAJZQMMYSOA"
+      }
+    ],
+    "activityCount": 11,
+    "confirmed": 10,
+    "rejected": 0,
+    "seededAt": 1798569327964
+  },
+  "reloadSeededAt": 1798569327964,
+  "reloadIdempotent": true,
+  "reloadHadLaunchButton": false,
+  "pageErrors": [],
+  "rects": {
+    "landing": {
+      "startBtn": {
+        "x": 164,
+        "y": 456,
+        "w": 135,
+        "h": 92
+      },
+      "setupCard": null,
+      "features": {
+        "x": 164,
+        "y": 681,
+        "w": 1112,
+        "h": 412
+      },
+      "firstFeature": {
+        "x": 164,
+        "y": 758,
+        "w": 363,
+        "h": 162
+      }
+    },
+    "dashboard": {
+      "newPolicyBtn": {
+        "x": 1262,
+        "y": 51,
+        "w": 126,
+        "h": 40
+      },
+      "sidebarNav": {
+        "x": 36,
+        "y": 84,
+        "w": 215,
+        "h": 217
+      },
+      "identitySwitcher": {
+        "x": 36,
+        "y": 787,
+        "w": 215,
+        "h": 50
+      },
+      "firstPolicyCard": {
+        "x": 300,
+        "y": 280,
+        "w": 355,
+        "h": 310
+      },
+      "blockedCard": {
+        "x": 300,
+        "y": 619,
+        "w": 538,
+        "h": 396
+      },
+      "proofCard": {
+        "x": 850,
+        "y": 619,
+        "w": 538,
+        "h": 396
+      },
+      "topUpBtn": {
+        "x": 393,
+        "y": 527,
+        "w": 61,
+        "h": 51
+      },
+      "firstCardButtons": {
+        "x": 301,
+        "y": 515,
+        "w": 353,
+        "h": 75
+      }
+    },
+    "allowance": {
+      "ring": {
+        "x": 44,
+        "y": 28,
+        "w": 20,
+        "h": 20
+      },
+      "primaryCard": {
+        "x": 300,
+        "y": 116,
+        "w": 1088,
+        "h": 229
+      },
+      "purchaseBtn": {
+        "x": 1225,
+        "y": 52,
+        "w": 163,
+        "h": 40
+      },
+      "recentCard": {
+        "x": 300,
+        "y": 602,
+        "w": 538,
+        "h": 174
+      },
+      "canDoCard": {
+        "x": 850,
+        "y": 602,
+        "w": 538,
+        "h": 174
+      }
+    },
+    "checkout_blocked": {
+      "merchantsCard": {
+        "x": 300,
+        "y": 116,
+        "w": 712,
+        "h": 185
+      },
+      "amountCard": {
+        "x": 300,
+        "y": 317,
+        "w": 712,
+        "h": 269
+      },
+      "verdictCard": {
+        "x": 300,
+        "y": 601,
+        "w": 712,
+        "h": 105
+      },
+      "attacksCard": {
+        "x": 1028,
+        "y": 445,
+        "w": 360,
+        "h": 248
+      },
+      "payAsCard": {
+        "x": 1028,
+        "y": 116,
+        "w": 360,
+        "h": 313
+      },
+      "checkBtn": {
+        "x": 317,
+        "y": 488,
+        "w": 227,
+        "h": 42
+      },
+      "payBtn": {
+        "x": 552,
+        "y": 489,
+        "w": 156,
+        "h": 40
+      }
+    },
+    "checkout": {
+      "merchantsCard": {
+        "x": 300,
+        "y": 116,
+        "w": 712,
+        "h": 185
+      },
+      "amountCard": {
+        "x": 300,
+        "y": 317,
+        "w": 712,
+        "h": 269
+      },
+      "attacksCard": {
+        "x": 1028,
+        "y": 445,
+        "w": 360,
+        "h": 248
+      },
+      "payAsCard": {
+        "x": 1028,
+        "y": 116,
+        "w": 360,
+        "h": 313
+      }
+    },
+    "subscriptions": {
+      "plansCard": {
+        "x": 300,
+        "y": 137,
+        "w": 536,
+        "h": 273
+      },
+      "subsCard": {
+        "x": 852,
+        "y": 137,
+        "w": 536,
+        "h": 273
+      },
+      "newPlanBtn": {
+        "x": 1159,
+        "y": 71,
+        "w": 118,
+        "h": 42
+      },
+      "chargeBtn": {
+        "x": 1241,
+        "y": 217,
+        "w": 117,
+        "h": 31
+      },
+      "safetyCard": {
+        "x": 300,
+        "y": 426,
+        "w": 536,
+        "h": 200
+      },
+      "recentCard": {
+        "x": 852,
+        "y": 426,
+        "w": 536,
+        "h": 200
+      }
+    },
+    "activity": {
+      "stats": {
+        "x": 300,
+        "y": 137,
+        "w": 1088,
+        "h": 106
+      },
+      "filters": {
+        "x": 301,
+        "y": 260,
+        "w": 1086,
+        "h": 55
+      },
+      "list": {
+        "x": 301,
+        "y": 315,
+        "w": 1086,
+        "h": 692
+      },
+      "contractBtn": {
+        "x": 1259,
+        "y": 81,
+        "w": 129,
+        "h": 33
+      }
+    },
+    "about": {
+      "contractsCard": {
+        "x": 300,
+        "y": 137,
+        "w": 536,
+        "h": 514
+      },
+      "sessionCard": {
+        "x": 852,
+        "y": 137,
+        "w": 536,
+        "h": 514
+      },
+      "resetBtn": {
+        "x": 873,
+        "y": 553,
+        "w": 216,
+        "h": 33
+      },
+      "errorsCard": {
+        "x": 300,
+        "y": 910,
+        "w": 1088,
+        "h": 568
+      },
+      "roadmapCard": {
+        "x": 300,
+        "y": 1494,
+        "w": 1088,
+        "h": 180
+      }
+    },
+    "mobile": {
+      "topBar": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 75
+      },
+      "bottomNav": {
+        "x": 0,
+        "y": 786,
+        "w": 390,
+        "h": 58
+      },
+      "newPolicyBtn": {
+        "x": 130,
+        "y": 187,
+        "w": 126,
+        "h": 40
+      }
+    }
+  },
+  "shots": [
+    "01-home.jpg",
+    "01-landing.png",
+    "02-dashboard.png",
+    "02-lesson1.jpg",
+    "03-allowance.png",
+    "03-lesson3-inputs.jpg",
+    "04-checkout-blocked.png",
+    "04-lesson3-readback.jpg",
+    "05-checkout.png",
+    "05-showcase.jpg",
+    "06-marketplace-parts.jpg",
+    "06-opportunities.jpg",
+    "06-subscriptions.png",
+    "07-activity.png",
+    "07-handles.jpg",
+    "07-marketplace-status.jpg",
+    "08-about.png",
+    "08-handles.jpg",
+    "09-mobile-dashboard.png",
+    "09-opportunities.jpg"
+  ]
+}

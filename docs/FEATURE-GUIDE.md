@@ -1,0 +1,311 @@
+# Guardrail — Feature Guide
+
+Shipped: v1.0.0 source on branch `orbit/guardrail-v1` (commit `fc83d9c` at time of writing) plus the documentation set finalized 2026-12-29.
+Offline guided tour: [`docs/tour/onboarding.html`](tour/onboarding.html) (open by double-click; no network, no side effects).
+Interactive app: run `npm run dev` and open the printed local URL (default `http://localhost:5173`).
+
+This guide lists every feature that exists in the shipped code, what it means, and exactly how to use it, including defaults, limits, and controls that are missing, dead, or unverified.
+
+---
+
+## 1. Landing page and Judge Mode
+
+**What it is:** The zero-install entry point. If the browser has no seeded demo state (or during seeding), the app shows the Landing page instead of the app shell. It explains the product, lists the six value propositions, shows what gets created, and offers one-button Judge Mode setup.
+
+**How to use:**
+- Open the app root (no hash, or any hash when unseeded). Click **Launch Judge Mode** (or **Continue with Judge Mode** if demo keys already exist in this browser).
+- The right card switches to live setup progress with eight steps:
+  1. Create 4 demo identities in your browser
+  2. Fund them on Stellar testnet (Friendbot)
+  3. Mint test USDC into the parent wallet
+  4. Create 3 on-chain spending policies
+  5. Fund the policy vaults
+  6. Publish 2 merchant subscription plans
+  7. Opt into subscriptions
+  8. Load the dashboard
+- A second button inside the "What gets created" card reads **Create demo accounts & policies** and starts the same seed.
+- When seeding completes, a toast says "Judge Mode is live" and the app navigates to `#/dashboard`.
+
+**What gets seeded:**
+- Four throwaway ed25519 keypairs generated locally and stored in `localStorage` under `guardrail.demo.v1`:
+  - **Ada Reyes** (`parent`) — Parent · owner. Creates policies, funds vaults, can pause/resume/edit/revoke.
+  - **Maya** (`kid`) — Teen · spender. Subject of the weekly and book policies.
+  - **DemoShop** (`merchant`) — Merchant. Signs plans and subscription charges.
+  - **Scout** (`agent`) — AI agent · spender. Subject of the API budget policy.
+- Four local merchant entries (`DemoShop`, `BookNook`, `WeatherAPI`, `Corner Store`). Only DemoShop is a signing actor; BookNook/WeatherAPI/Corner Store are deterministic-per-browser recipient addresses generated on first seed (BookNook is on Maya's book allowlist; Corner Store is on no allowlist and is used for the rejection demo).
+- Three policies:
+  - **Maya — weekly allowance**: $10 max per purchase, $20 per week, allowlist DemoShop only, $40 vault, expires in 90 days.
+  - **Maya — book budget**: $15 max per purchase, $25 per month, allowlist DemoShop + BookNook, $25 vault, expires in 90 days.
+  - **Scout — API budget**: $2 max per purchase, $20 per month, any merchant (no allowlist), $20 vault, expires in 60 days.
+- Two plans on DemoShop: **DemoShop Pro** ($5/month) and **DemoShop Plus** ($9/month).
+- Two subscriptions: DemoShop Pro on the weekly policy (signed by parent) and DemoShop Plus on the book policy (signed by Maya/`kid`). Subscribing does not charge immediately.
+- Vault funding total: $85 (40 + 25 + 20) in TUSD; parent and Maya each mint test TUSD from the TUSD faucet as needed (100,000 TUSD per faucet call).
+
+**Behavior and limits:**
+- Seeding is idempotent: existing local actors are reused, and existing matching on-chain plans, policies, funds and subscriptions are detected and reused instead of duplicated.
+- Seeding resumes from partial state (existing policy IDs/plan IDs/sub IDs are reconciled with chain state).
+- Funding calls to Friendbot run in parallel; policy creation (parent) pipelines with vault funding (Maya), plans run in parallel, and the two subscriptions are submitted sequentially on purpose.
+- Previous measured cold seeds were 61 s and 90 s before pipelining; the pipelined cold-seed under-60 s re-verification is still pending (ROADMAP P4-T5 PARTIAL). The landing copy says "about 30 seconds" — treat that as a target, not verified evidence.
+- Friendbot is rate-limited: if an account cannot be funded, seeding stops with an error toast ("Judge Mode hit a snag") and names the actor. Wait a few seconds and retry.
+- Seed requires contract IDs in `app/src/deployments.json` or `VITE_CONTRACT_ID` / `VITE_TOKEN_ID`; otherwise the app shows **Guardrail needs contract addresses** with the local deploy hint.
+- The header shows a decorative "v1.0.0" link (`href="https://github.com"`, `preventDefault`, `aria-hidden`) that cannot be clicked to navigate. It is cosmetic only.
+- Landing footer states testnet only, MIT license, Built for Stellar Hacks: Full Orbit.
+
+---
+
+## 2. App shell, navigation, and signer switching
+
+**What it is:** Once seeded, the app shows a responsive shell with desktop sidebar (`lg` and up), mobile top bar and bottom nav, live testnet status card, and active-signer switcher.
+
+**How to use:**
+- Desktop sidebar nav: **Policies** (`#/dashboard`), **Allowance** (`#/allowance`), **Checkout** (`#/checkout`), **Subscriptions** (`#/subscriptions`), **Activity** (`#/activity`). Click the Guardrail logo to return to Policies. A bottom link **About & contracts** opens `#/about`.
+- Mobile top bar: logo + active signer switcher. Mobile bottom nav: the same five items (Policies, Allowance, Checkout, Subscriptions, Activity). There is no mobile About link; open `#/about` directly in the address bar.
+- **Testnet live** card shows a green pulse, a **Contract** link to Stellar Expert (`explorerContract(config.contractId)`), and a static **TUSD** label for the token.
+- **Active signer** switcher (sidebar bottom on desktop, top right on mobile): opens a "Sign as" menu with all four actors, their name/role/address, and a check mark on the current actor. Clicking an actor sets `activeActor`; it also shows a copyable "This address" row.
+- URL hash routing: `#/dashboard`, `#/allowance`, `#/checkout`, `#/subscriptions`, `#/activity`, `#/about`. Unknown hashes fall back to `dashboard`. Hash changes are synced with browser navigation.
+
+**What the active signer actually controls:**
+- It selects which actor is displayed in the switcher and controls the subject view on Allowance (Scout if active signer is Scout, otherwise Maya) and the default payer on Checkout (Maya or Scout; parent/merchant active signer falls back to Maya).
+- It does not change who signs owner/merchant-only actions: policy actions are always signed by the parent actor, plan creation and charges by the merchant actor, subscribe/pause/resume/cancel subscription by the parent actor (with explanatory signer hints where relevant). The UI labels the signing role; there is no hidden privilege escalation.
+
+**Chain refresh:**
+- While seeded and on the app shell, chain data refreshes immediately on signer change and every 20 s while the tab is visible (`document.hidden` pauses polling).
+- Dashboard has a manual **Refresh chain state** control. Subscriptions has a refresh icon button.
+
+---
+
+## 3. Policies (owner dashboard)
+
+**Route:** `#/dashboard` — default app view after seeding.
+
+**Summary cards (top):**
+- **Protected** — total TUSD balance across all non-revoked/revoked? (sum of all parent-owned policy balances, including revoked showing 0).
+- **Active policies** — count of parent-owned policies that are not paused and not revoked, with total count hint.
+- **Budget left** — sum of `remainingPeriod` across all non-revoked parent-owned policies ("across all periods" hint).
+- **Blocked attempts** — count of rejected session activity entries, with "rejected on-chain" hint.
+
+**Header actions:** **Activity** (navigates to `#/activity`), **New policy** (opens create modal).
+
+**Policy cards:** One card per parent-owned policy, showing:
+- Subject avatar, policy label (or `Policy #id`), "for <subject> · #id"
+- Status badge: **Active** (green), **Paused** (amber), **Expired** (red), **Revoked** (red, card dimmed)
+- Remaining amount for the current period, period budget total, progress bar (turns amber above 80% used, amber when paused, red when expired/revoked), "spent" amount, and "resets <relative time>"
+- Chips (non-compact): per-purchase cap, merchant allowlist names or "Any merchant", expiry time or "no expiry"
+- Vault balance in TUSDC (label "USDC" in UI)
+- Action buttons (hidden/disabled when policy is revoked): **Top up**, withdraw (arrow icon button, locked to non-revoked), pause/resume (pause/play icon, locked to non-revoked), edit rules (gear icon, locked to non-revoked), revoke and refund (red trash icon, locked to non-revoked). Buttons are disabled while that card's action is busy.
+- Empty state when there are no policies: "No policies yet" with **Create your first policy**.
+
+**Create policy modal (New policy):**
+- Fields and defaults: Policy name (empty, max length 48), Spender select (Maya/Scout, default Maya), Resets select (Every day / Every week default / Every month / Every year), Max per purchase (default `10`), Budget per period (default `20`), Expires in days, 0 = never (default `90`), Initial funding (default `40`).
+- Where can it be spent: checkbox **Any merchant** (unchecked by default; disables/grays the merchant grid), or click merchant tiles to toggle the allowlist. New-policy modal pre-selects DemoShop.
+- Validation before submit: amounts must parse as positive numbers; caps > 0; per-purchase cap <= period budget; at least one merchant selected unless "Any merchant"; a non-empty policy name. Errors appear as toasts.
+- Saving calls `create_policy` signed by parent, then, if initial funding > 0, calls `fund_policy` from the parent wallet. On success the new policy ID is stored and the form closes; the list refreshes after ~600 ms.
+- Contract-side validation also applies: caps positive, period in [1 hour, 366 days], expiry either 0 or in the future.
+- Note: the UI offers four period presets only (day/week/month/year = 86,400 / 604,800 / 2,592,000 / 31,536,000 seconds); the contract itself accepts any period between 1 hour and 366 days.
+
+**Edit policy modal (gear button):**
+- Same fields pre-filled from the policy (label, subject select, period derived from seconds, caps, expiry days rounded from `expiresAt`, allowlist); initial funding field is hidden.
+- Saves with `update_policy` signed by parent. Rules apply to the next payment immediately. Cannot un-revoke or edit a revoked policy (controls hidden).
+
+**Top up modal:**
+- Quick amount buttons `$10`, `$25`, `$50`, `$100`; free-text amount input default `25`; hint shows parent wallet TUSD balance.
+- Validates parse, positive amount, and parent balance sufficiency (`Not enough test USDC` toast otherwise). Submits `fund_policy` from parent and refreshes.
+
+**Withdraw (arrow icon button):**
+- If vault balance is 0, shows info toast "Nothing to withdraw". Otherwise asks for confirmation ("Withdraw remaining funds? ... returns to Ada Reyes. The policy stays active with an empty vault.") and calls `withdraw` for the full balance to the parent. Policy stays active.
+
+**Pause / Resume (pause/play icon):**
+- Calls `pause_policy` or `resume_policy` signed by parent with no confirmation modal. Paused blocks spends and charges (`PolicyPaused #8`) but still allows owner withdraw/revoke. Toasts confirm the state.
+
+**Revoke (trash icon):**
+- Confirmation modal: "Revoke this policy? This is permanent. <balance> left in the vault is refunded to Ada Reyes, and every future spend is rejected." Confirm button **Revoke policy** (danger).
+- Calls `revoke_policy` signed by parent. Vault refunds to owner. Policy is terminal: further spends reject `PolicyRevoked #9`; action buttons disappear and card shows Revoked.
+
+**Bottom cards:**
+- **Blocked attempts** — up to 4 most recent rejected session activity entries, showing error name, `#code`, detail, and relative time. Empty state links to Checkout.
+- **On-chain proof** — up to 6 most recent confirmed session transactions with tx hash links to Stellar Expert. Header link **Contract ↗** opens the contract on Stellar Expert.
+
+**Defaults/limits:** amounts in the UI are entered in TUSD units (7 decimals, converted to stroops). Only parent-owned policies appear on this page. Revoked policies still appear (dimmed). Spend counts/remaining values come from live chain reads; the blocked/transaction lists are session history stored in this browser (`localStorage`, capped at 200 activity entries).
+
+---
+
+## 4. Allowance (subject view)
+
+**Route:** `#/allowance` — nav item **Allowance**. Viewer is Scout when the active signer is Scout, otherwise Maya.
+
+**What it shows:**
+- Header "<Name>'s allowance" with a Teen or AI agent badge, subtitle that the numbers are read live from testnet, and **Make a purchase** button (goes to Checkout).
+- Empty state if the subject has no non-revoked policies: "No allowance yet" with **Back to policies**.
+- Primary policy card:
+  - Ring showing percentage of period budget remaining and the remaining amount (`left this week/month/...`)
+  - Policy label, Active/Paused badge, max per purchase, reset relative time
+  - Stats: Vault balance ("funded by owner"), Per purchase, Spent (`of <period cap>`)
+  - Chips: allowlist merchant names or "Any merchant"; expiry time or "no expiry"; "auto-stops" chip when an expiry exists
+- Additional subject policies (beyond the first) render as compact PolicyCards below (read-only, no action buttons).
+- **Recent purchases** card: up to 8 spend activity entries for the viewer, with success/rejected dot, detail, relative time, error name + code if rejected, amount, and Stellar Expert tx link when a hash exists. **View all** opens Activity.
+- **What you can do** card: remaining per-purchase amount, allowed merchants, next budget reset, and a note that the subject cannot raise their own limits.
+
+**Limits:** only non-revoked policies are listed; the primary policy is the first returned policy (no selector). Activity is session-local.
+
+---
+
+## 5. Checkout (merchant / subject payment demo)
+
+**Route:** `#/checkout` — nav item **Checkout**. Badge "Try to break it".
+
+**How to use:**
+- **Pay as** select (top right or "Paying as" card **Switch** link): choose Maya or Scout. Changing it sets the active signer and clears the selected policy/verdict.
+- **Buy from** grid: click a merchant card (DemoShop, BookNook, WeatherAPI, Corner Store). Each shows the note and a green/red dot indicating whether the selected policy allows that merchant.
+- **Amount (test USDC)** input with hint "Max per purchase: ..." and quick buttons `$2`, `$5`, `$8`, `$15`, `$25`, `$60`. Default amount `8`.
+- **Pay from policy** select: lists non-revoked policies for the chosen spender (defaults to the first policy). Default spender/merchant/amount: Maya, DemoShop, `8`.
+- **Check against the contract** (ghost button): simulates only, submits nothing. Calls `can_spend` + `policy_status`; if `can_spend` is false, it also simulates the real `spend` to obtain the exact contract error code. Renders a verdict panel: **Allowed by the contract** (with remaining period amount) or **Blocked by the contract** (error `#code`, name, hint). Shows "Simulating against testnet…" while running.
+- **Pay <amount>** (primary button): submits a real signed transaction as the chosen spender. If allowed, vault → merchant transfer confirms, success toast includes tx hash, and UI refreshes. If a rule blocks it, the prepare simulation throws, no transaction is submitted, a toast explains the contract error, and Activity records the rejection with code/name/hint.
+- Right-hand **Paying as** card shows actor name/role, copyable address, and (when a policy is selected) Policy #, Vault balance, Period left, Merchant allowed/not on allowlist.
+- **Quick attacks** card: buttons **Over the per-purchase cap** (sets amount `75`), **Merchant not on allowlist** (selects Corner Store), **Empty the vault** (sets amount `999`). Each only changes the form; click Check or Pay to run it. **See every blocked attempt** goes to Activity.
+
+**Expected outcomes with seeded data (Maya + DemoShop):**
+- $8 to DemoShop from weekly allowance: allowed, vault decreases, period remaining decreases.
+- $75: `OverPerTxCap (#11)`.
+- $5 to Corner Store: `MerchantNotAllowed (#13)`.
+- $5 to DemoShop from weekly allowance when period budget is low: could return `OverPeriodCap (#12)`; $999 could hit `OverPerTxCap (#11)` first because per-tx cap is checked before balance — the exact code shown comes from the contract simulation order.
+- Scout API budget with DemoShop: $2 per purchase allowed at any merchant; above $2 returns `OverPerTxCap (#11)`.
+
+**Limits:** blocked attempts are rejected during simulation before signing/submitting, so they have an error code and no tx hash (this is how Soroban enforces rules). The checkout uses TUSD only. Merchant cards are demo addresses; any merchant can be the transfer recipient, but only DemoShop signs plans/charges.
+
+---
+
+## 6. Subscriptions (plans, pull charges, subscriber controls)
+
+**Route:** `#/subscriptions` — nav item **Subscriptions**. Badge "Pull payments".
+
+**Merchant plans card:**
+- Lists plans published by the merchant actor from chain (`listPlans`) with name, active/paused badge, price per period, and count of active non-paused subscribers.
+- Each plan has a **Subscribe** button opening the subscribe modal.
+- Empty state: "No plans yet".
+- **New plan** button in the header opens **Publish a plan** modal:
+  - Plan name default `DemoShop Premium`, max length 40
+  - Price (USDC) default `7`, must parse positive
+  - Billed select: Weekly (`604800` s), Monthly default (`2592000` s), Yearly (`31536000` s)
+  - **Publish plan** signs `create_plan` as the merchant actor and refreshes.
+- There is no UI to edit or deactivate a published plan, although the contract and SDK expose `update_plan`. This is a known UI gap.
+
+**Your subscriptions card:**
+- Lists subscriptions for parent and Maya (merged by id from chain). Each row shows plan name, status badge (**due now** if next charge time <= now, **active**, **paused**, **cancelled**), amount/period, next charge relative time, charged count, and "via <policy label>".
+- **Charge now** button (only when active and not paused): signed by the merchant actor via `charge`. If due, succeeds and shows a toast with tx hash; a second immediate attempt rejects with `NotDue (#19)`. The button is still clickable when not due and will show the rejection toast.
+- Pause / Resume icon button (when active): signed by parent, calls `pause_subscription` / `resume_subscription`. Paused blocks charges (`SubscriptionPaused #18`).
+- Cancel icon button (when active): danger confirm ("Cancel this subscription? DemoShop will not be able to charge you again for <plan>.") then `cancel_subscription` signed by parent. Cancelled subscriptions cannot be charged (`SubscriptionInactive #17`).
+- If charges occurred, shows total collected and last charged relative time.
+- Refresh icon button in the card header re-reads chain state.
+- Empty states for plans and subscriptions.
+
+**Subscribe modal:**
+- Shows plan price.
+- **Pay from policy** select lists only non-revoked policies whose `perTxCap >= plan price`; displays label and max per purchase / budget per period. If none qualify, shows "No eligible policy" and disables Subscribe.
+- Displays a signer hint if the active signer is not the parent.
+- Subscribing does not charge immediately; it calls `subscribe` signed by the parent actor with the selected policy.
+- Contract checks on subscribe include: policy owned by subscriber or allowed caller (`NotAuthorized`/`NotPolicyOwner`), plan exists and active (`PlanInactive #20`), merchant on policy allowlist (`MerchantNotAllowed #13`), price <= per-tx cap (`OverPerTxCap #11`), token match (`TokenMismatch #16`), no duplicate active subscription for the same policy+plan (`AlreadySubscribed #24`), price/per-tx validated.
+
+**Explainer card "How recurring billing stays safe":** subscriber signs once (policy with period cap + merchant allowlist), merchant pulls at most once per period and never above plan price, price hike above cap is rejected, subscriber can cancel instantly.
+
+**Recent charges card:** up to 8 session activity entries of kind charge/subscribe, with amount, tx link for success, `#code` badge for rejected, or pending badge.
+
+**Limits:** `charge` enforces due time and policy rules on-chain; price changes via `update_plan` affect future charges only (SDK/contract only, no UI). The demo cannot advance time, so charging the same subscription twice in one period always rejects `NotDue`.
+
+---
+
+## 7. Activity
+
+**Route:** `#/activity` — nav item **Activity**, badge "Live session".
+
+**Summary cards:**
+- **Confirmed on-chain** — count of session activity entries with status success and a tx hash
+- **Rejected by contract** — count of session rejected entries ("blocked before funds moved")
+- **Chain volume** — contract-wide `stats.volume` in TUSD
+- **On-chain totals** — contract-wide `stats.policies` policies · `stats.subscriptions` subscriptions
+
+**Filters:** All (default), Confirmed, Rejected, Purchases (`kind === spend`), Subscriptions (`kind` in charge/subscribe/plan).
+
+**Rows:** title, kind chip (Setup, Policy, Funding, Purchase, Recurring charge, Subscription, Pause, Resume, Revoke / cancel, Plan, Faucet, Withdrawal), "simulation" chip when rejected during simulation, error name + detail, hint, amount, Stellar Expert tx link for confirmed rows, `error #code` badge for rejected rows with a code, pending badge, relative time.
+
+**Footer notice:** blocked attempts are rejected during Soroban simulation before signing/submission, so they have an error code not a hash; session history lives in this browser only; chain totals above are read from testnet.
+
+**Limits:** session activity is localStorage-backed and capped at the newest 200 entries. Refreshing the page keeps it; **Reset demo** clears it. Confirmed/Rejected/Purchases/Subscriptions filter session items, while chain volume/totals are global contract stats.
+
+---
+
+## 8. About & contracts
+
+**Route:** `#/about` — desktop sidebar link **About & contracts**; on mobile open the hash directly. No nav item in the bottom bar.
+
+**Cards:**
+- **Deployed on Stellar testnet**: shows the Guardrail policy engine contract ID (copy button + explorer link), Test USDC (TUSD) contract ID with note that it is purpose-built for the demo and not real USDC, network name/passphrase, deployed date, and "contract version guardrail-1.0.0". Explains the app talks directly to Soroban RPC.
+- **Session state**: lists the four actors with emoji/name/role, live TUSD balance if loaded, Stellar Expert account link, and an editable note. Warning that TUSD is a demo token and secret keys live in localStorage for this browser. **Reset demo / clear browser keys** button (danger):
+  - Opens a confirmation modal: "Reset demo and clear browser keys? This clears the local keys and session history stored in this browser. On-chain policies and subscriptions remain on testnet but become orphaned because nobody has their keys anymore." Confirm **Reset demo**.
+  - Calls `resetDemo()`: aborts any in-flight seed, clears chain cache, resets store (keys, merchants, IDs, activity, seededAt) in localStorage, sets hash to `#/`, and emits toast "Demo reset".
+  - Does not revoke or refund on-chain policies; they remain but keys are gone.
+  - Quick links **Policies** and **Activity**.
+- **How enforcement works**: three cards describing vault per policy, ordered checks (revoked → paused → expiry → allowlist → per-tx cap → period cap → vault balance), pull subscriptions with the same policy validation.
+- **Contract error codes**: full table of 24 Guardrail codes (see below).
+- **Roadmap**: Now / Next / Later / Never cards (now: on-chain policies/subscriptions/vaults/instant revoke/embedded demo signer; next: Freighter/Wallet Kit adapters, passkey signers; later: recurring charge keeper with fee-bump sponsorship, indexer REST API, multi-asset vaults; never: custody of user funds or real-money operation without audits).
+
+---
+
+## Contract error codes
+
+| Code | Name | Meaning |
+|---|---|---|
+| 1 | `NotAuthorized` | Caller signed for an address that does not own the resource |
+| 2 | `PolicyNotFound` | No policy with that id |
+| 3 | `PlanNotFound` | No merchant plan with that id |
+| 4 | `SubscriptionNotFound` | No subscription with that id |
+| 5 | `InvalidAmount` | Amount must be strictly positive |
+| 6 | `InvalidCaps` | Caps must be positive and per-purchase cap <= period budget |
+| 7 | `InvalidPeriod` | Period must be 1 hour–366 days; expiry must be in the future |
+| 8 | `PolicyPaused` | Owner paused the policy |
+| 9 | `PolicyRevoked` | Policy was permanently revoked |
+| 10 | `PolicyExpired` | Policy passed its expiry date |
+| 11 | `OverPerTxCap` | Purchase is above the per-purchase cap |
+| 12 | `OverPeriodCap` | Purchase would exceed budget left in this period |
+| 13 | `MerchantNotAllowed` | Merchant is not on the policy allowlist |
+| 14 | `InsufficientBalance` | Policy vault does not hold enough TUSD |
+| 15 | `NotPolicyOwner` | Only the owner can perform this action |
+| 16 | `TokenMismatch` | Plan and policy use different tokens |
+| 17 | `SubscriptionInactive` | Cancelled subscription cannot be charged |
+| 18 | `SubscriptionPaused` | Resume before charging |
+| 19 | `NotDue` | Next charge date has not arrived |
+| 20 | `PlanInactive` | Merchant disabled this plan |
+| 21 | `AlreadyRevoked` | Policy was already revoked |
+| 22 | `NotSubscriber` | Only subscriber or policy owner can change subscription |
+| 23 | `ContractPaused` | Admin emergency pause is engaged (withdraw/revoke still work) |
+| 24 | `AlreadySubscribed` | Active subscription already exists for this policy and plan |
+
+TUSD token error namespace (shared 1-based numbers, remapped by the SDK for token transfer paths): 1 `NotAdmin`, 2 `TokenInvalidAmount`, 3 `TokenInsufficientBalance`, 4 `InsufficientAllowance`, 5 `FaucetCooldown` (60 s per address), 6 `NegativeNotAllowed`. Human-readable names and hints for all codes are in `sdk/src/errors.ts` and shown by the app.
+
+---
+
+## Contract API features
+
+- **Policies**: `create_policy`, `update_policy`, `pause_policy`, `resume_policy`, `revoke_policy` (refunds vault, terminal), `fund_policy` (anyone can fund), `withdraw`, `spend`, views `can_spend`, `policy_status` (remaining period/tx, reset/expiry, counts, status), `get_policy`, `list_policies`, `list_subject_policies`.
+- **Subscriptions**: `create_plan`, `update_plan`, `subscribe`, `charge` (due check + policy check + transfer, atomic), `pause_subscription`, `resume_subscription`, `cancel_subscription`, views `get_plan`, `list_plans`, `get_subscription`, `list_subscriptions`, `list_plan_subs`, `is_due`.
+- **Admin/metadata**: `__constructor(admin)`, `version`, `admin`, `set_paused(admin, paused)` emergency stop for spends/charges (never blocks withdraw/refund; admin-only, no app UI), `stats` (policies, plans, subscriptions, volume, paused).
+- **Storage**: persistent policy/plan/subscription entries with TTL threshold 30 days / extend 120 days; instance TTL bumped on entrypoints; typed events emitted for spends, charges, policy/subscription lifecycle, admin pause.
+- **SDK**: `GuardrailClient` has typed prepare/read/submit helpers for every entrypoint and view; `TokenClient` handles TUSD balance/decimals/symbol/faucet/transfer; `ContractRejection`/`CONTRACT_ERRORS`/`TOKEN_ERRORS`/`explainError` provide human-readable errors with Guardrail vs token namespace separation; `toStroops`/`formatMoney`/`formatPeriod`/`formatRelative` helpers; `ensureFunded` (Friendbot with retry).
+- **Server REST API**: `GET /api/health`, `GET /api/stats?source=`, `GET /api/policies?owner=`, `GET /api/plans?merchant=`, `GET /api/subscriptions?subscriber=`, `GET /api/activity?contract=&startLedger=&limit=`, `POST /api/faucet` (`{to}` → prepared tx XDR, 60 s per-address cooldown, HTTP 429 with `remainingMs`), `POST /api/relay` (`{innerTxXdr, feePayerSeed?, maxFee?}` fee-bump or fee-repriced submission preserving inner signatures). Validation errors HTTP 400, missing config 503, upstream failures 502. The frontend does not call this API.
+- **Scripts**: `scripts/smoke.mjs` (create/fund/spend allowed/pause/withdraw/resume/plan/subscribe/charge + simulation rejects, writes `deployments/smoke-result.json`), `scripts/e2e-demo.mjs` (fresh ephemeral actors, 9-beat story, 17 confirmed txs + 7 simulation rejects, writes `deployments/e2e-result.json`). `scripts/env.ps1` sets repo-local Rust env on Windows.
+
+---
+
+## Dead, disabled, or unverified controls (explicit list)
+
+- Landing decorative "v1.0.0" link is inert (`preventDefault`); the footer's social/GitHub link is not present.
+- `npm run deploy` and `npm run verify` in root `package.json` target `scripts/deploy.mjs` and `scripts/verify.mjs`, which do not exist. Do not run them expecting deployment or clean-clone verification.
+- `server/src/index.ts` has no `/api/seed` endpoint (the original queue spec mentioned one, but it was not implemented). The app never calls the server; `config.apiUrl`/`VITE_API_URL` is defined but unused.
+- No in-app control for admin `set_paused` (contract-level emergency pause); admin is the deployer key not held by the browser demo.
+- No UI to edit/deactivate a plan (`update_plan` exists in contract + SDK only).
+- No withdraw text label (icon-only button with confirmation); no per-policy action on compact Allowance cards.
+- No mobile About nav item (use `#/about`). Desktop sidebar link works.
+- No wallet-extension/hardware/passkey adapter; embedded demo keys only.
+- No hosted live URL verified; `SUBMISSION.md` states it is not published.
+- CI `.github/workflows/ci.yml` is written with 4 jobs but YAML validation and first GitHub Actions run are unverified. Job names contain a mojibake dash from file encoding, cosmetic only.
+- Pipelined Judge Mode cold-seed <60 s is not yet verified; earlier runs were 61 s and 90 s. Reset and idempotent resume are verified.
+- Contract tests (47/47) were recorded earlier; this docs pass re-ran typecheck, unit tests (115 + 27), and the production build — see README verification table.
