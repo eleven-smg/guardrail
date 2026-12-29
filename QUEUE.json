@@ -180,7 +180,7 @@
     "depends_on": [
       "P3-T2"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
       "server/src/relayer.ts",
       "server/src/faucet.ts"
