@@ -141,7 +141,7 @@
     "depends_on": [
       "P2-T3"
     ],
-    "status": "todo",
+    "status": "done",
     "files": [
       "sdk/src/index.ts"
     ]
