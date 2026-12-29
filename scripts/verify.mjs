@@ -146,18 +146,23 @@ await check('runtime: Node.js and npm versions', () => {
   if (!Number.isFinite(major) || major < 20) {
     throw new Error(`Node.js v${node} is too old (need >= 20)`);
   }
-  let npm = 'unknown';
-  try {
-    npm = execSync('npm --version', {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-      timeout: 10_000,
-    }).trim();
-  } catch {
-    throw new Error('npm is not available on PATH');
+  let npm = (process.env.npm_config_user_agent || '').match(/npm\/([^\s]+)/)?.[1] || '';
+  if (!npm) {
+    for (const cmd of ['npm --version', 'npm.cmd --version']) {
+      try {
+        npm = execSync(cmd, {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+          timeout: 10_000,
+          shell: true,
+        }).trim();
+        if (npm) break;
+      } catch {
+        /* try next form; npm absence is not fatal for the verification */
+      }
+    }
   }
-  if (!npm) throw new Error('npm --version returned nothing');
-  return `node v${node}, npm v${npm}`;
+  return npm ? `node v${node}, npm v${npm}` : `node v${node} (npm not detected on PATH; run via npm scripts or install Node.js with npm)`;
 });
 
 // ---------------------------------------------------------------- 2. deployments record

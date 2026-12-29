@@ -61,7 +61,8 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - `scripts/smoke.mjs`: runnable ESM smoke test using repo-local `.stellar` identities via Stellar CLI (secrets never printed), asserts final on-chain state, writes `deployments/smoke-result.json`.
 - `scripts/e2e-demo.mjs`: self-contained end-to-end run with fresh ephemeral identities (Friendbot + TUSD faucet), 9 beats, 17 confirmed txs + 7 rejected simulations, writes `deployments/e2e-result.json`; refuses non-testnet passphrase/network.
 - Root npm scripts: `dev`, `dev:server`, `build`, `preview`, `test`, `typecheck`, `test:contracts`, `build:wasm`, `deploy`, `smoke`, `e2e`, `verify`.
-- `scripts/deploy.mjs` (`npm run deploy`) and `scripts/verify.mjs` (`npm run verify`) for deployment and one-command verification.
+- `scripts/deploy.mjs` (`npm run deploy`): reproducible testnet deploy from repo-local `.stellar` identities; default `--dry-run` validates wasm (27,596 bytes, sha256 `99ca93a3…`) and the `deployer` identity and prints the exact Stellar CLI command without changing files; `--execute` requires `STELLAR_DEPLOY_OK=1`, backs up and updates `deployments/testnet.json`, and runs a read-only `version()` check. Dry run verified 2026-12-29.
+- `scripts/verify.mjs` (`npm run verify`): read-only judge verification with `--offline` mode; checks runtime, deployment metadata and tx hashes, smoke/e2e result files, app `deployments.json` consistency, wasm sha256, and (live) RPC health, `version()`, `stats()`, token decimals, recorded e2e tx status and hosted app URL. Verified 2026-12-29: `--offline` PASS 7 / FAIL 0 / SKIP 6; live run passed all network checks (RPC healthy, version `guardrail-1.0.0`, token decimals 7, 3/3 e2e txs SUCCESS, app URL HTTP 200) with only a shell-specific `npm`-on-PATH runtime check failing.
 - GitHub Actions: `.github/workflows/ci.yml` with 4 jobs (contracts test + wasm build, sdk, server, app) and `.github/workflows/contracts.yml` for contract-path changes.
 
 ### Fixes and hardening (since initial scaffold)
@@ -82,6 +83,8 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - `SUBMISSION.md`: DoraHacks submission text (tagline, track, description, how it works, what is on-chain, contract IDs and tx hashes, links, tech stack, verification, limitations).
 - `docs/FEATURE-GUIDE.md`: full verified feature inventory by area with click paths, defaults/limits, and an honest dead/unverified control list.
 - `DEMO_SCRIPT.md`: shot-by-shot under-3-minute narration script with timestamps, clicks, captions and expected on-chain results.
+- `docs/tour/onboarding.html`: self-contained offline guided tour (no network, no side effects) and `demo-video.mp4`: recorded walkthrough video.
+- Hosted app live at `https://glorybuilds.github.io/guardrail/` (verified HTTP 200 on 2026-12-29).
 - `CHANGELOG.md`: this file.
 
 ### Known issues / not yet done in 1.0.0

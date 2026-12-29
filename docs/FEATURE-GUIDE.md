@@ -39,7 +39,7 @@ This guide lists every feature that exists in the shipped code, what it means, a
   - **Scout — API budget**: $2 max per purchase, $20 per month, any merchant (no allowlist), $20 vault, expires in 60 days.
 - Two plans on DemoShop: **DemoShop Pro** ($5/month) and **DemoShop Plus** ($9/month).
 - Two subscriptions: DemoShop Pro on the weekly policy (signed by parent) and DemoShop Plus on the book policy (signed by Maya/`kid`). Subscribing does not charge immediately.
-- Vault funding total: $85 (40 + 25 + 20) in TUSD; parent and Maya each mint test TUSD from the TUSD faucet as needed (100,000 TUSD per faucet call).
+- Vault funding total: $85 (40 + 25 + 20) in TUSD; parent and Maya each mint test TUSD from the TUSD faucet as needed (10,000 TUSD per faucet call, 60 s cooldown per address).
 
 **Behavior and limits:**
 - Seeding is idempotent: existing local actors are reused, and existing matching on-chain plans, policies, funds and subscriptions are detected and reused instead of duplicated.
@@ -79,7 +79,7 @@ This guide lists every feature that exists in the shipped code, what it means, a
 **Route:** `#/dashboard` — default app view after seeding.
 
 **Summary cards (top):**
-- **Protected** — total TUSD balance across all non-revoked/revoked? (sum of all parent-owned policy balances, including revoked showing 0).
+- **Protected** — total TUSD vault balance across all parent-owned policies (revoked policies hold 0).
 - **Active policies** — count of parent-owned policies that are not paused and not revoked, with total count hint.
 - **Budget left** — sum of `remainingPeriod` across all non-revoked parent-owned policies ("across all periods" hint).
 - **Blocked attempts** — count of rejected session activity entries, with "rejected on-chain" hint.
@@ -106,6 +106,7 @@ This guide lists every feature that exists in the shipped code, what it means, a
 **Edit policy modal (gear button):**
 - Same fields pre-filled from the policy (label, subject select, period derived from seconds, caps, expiry days rounded from `expiresAt`, allowlist); initial funding field is hidden.
 - Saves with `update_policy` signed by parent. Rules apply to the next payment immediately. Cannot un-revoke or edit a revoked policy (controls hidden).
+- **Inert control:** the **Spender** dropdown can be changed in edit mode, but `update_policy` does not accept a subject and the SDK's update args omit it, so changing it has no effect on-chain.
 
 **Top up modal:**
 - Quick amount buttons `$10`, `$25`, `$50`, `$100`; free-text amount input default `25`; hint shows parent wallet TUSD balance.
@@ -166,8 +167,8 @@ This guide lists every feature that exists in the shipped code, what it means, a
 **Expected outcomes with seeded data (Maya + DemoShop):**
 - $8 to DemoShop from weekly allowance: allowed, vault decreases, period remaining decreases.
 - $75: `OverPerTxCap (#11)`.
-- $5 to Corner Store: `MerchantNotAllowed (#13)`.
-- $5 to DemoShop from weekly allowance when period budget is low: could return `OverPeriodCap (#12)`; $999 could hit `OverPerTxCap (#11)` first because per-tx cap is checked before balance — the exact code shown comes from the contract simulation order.
+- $8 to Corner Store: `MerchantNotAllowed (#13)`.
+- $8 to DemoShop from weekly allowance when period budget is low: could return `OverPeriodCap (#12)`; $999 could hit `OverPerTxCap (#11)` first because per-tx cap is checked before balance — the exact code shown comes from the contract simulation order.
 - Scout API budget with DemoShop: $2 per purchase allowed at any merchant; above $2 returns `OverPerTxCap (#11)`.
 
 **Limits:** blocked attempts are rejected during simulation before signing/submitting, so they have an error code and no tx hash (this is how Soroban enforces rules). The checkout uses TUSD only. Merchant cards are demo addresses; any merchant can be the transfer recipient, but only DemoShop signs plans/charges.
@@ -291,21 +292,24 @@ TUSD token error namespace (shared 1-based numbers, remapped by the SDK for toke
 - **Storage**: persistent policy/plan/subscription entries with TTL threshold 30 days / extend 120 days; instance TTL bumped on entrypoints; typed events emitted for spends, charges, policy/subscription lifecycle, admin pause.
 - **SDK**: `GuardrailClient` has typed prepare/read/submit helpers for every entrypoint and view; `TokenClient` handles TUSD balance/decimals/symbol/faucet/transfer; `ContractRejection`/`CONTRACT_ERRORS`/`TOKEN_ERRORS`/`explainError` provide human-readable errors with Guardrail vs token namespace separation; `toStroops`/`formatMoney`/`formatPeriod`/`formatRelative` helpers; `ensureFunded` (Friendbot with retry).
 - **Server REST API**: `GET /api/health`, `GET /api/stats?source=`, `GET /api/policies?owner=`, `GET /api/plans?merchant=`, `GET /api/subscriptions?subscriber=`, `GET /api/activity?contract=&startLedger=&limit=`, `POST /api/faucet` (`{to}` → prepared tx XDR, 60 s per-address cooldown, HTTP 429 with `remainingMs`), `POST /api/relay` (`{innerTxXdr, feePayerSeed?, maxFee?}` fee-bump or fee-repriced submission preserving inner signatures). Validation errors HTTP 400, missing config 503, upstream failures 502. The frontend does not call this API.
-- **Scripts**: `scripts/smoke.mjs` (create/fund/spend allowed/pause/withdraw/resume/plan/subscribe/charge + simulation rejects, writes `deployments/smoke-result.json`), `scripts/e2e-demo.mjs` (fresh ephemeral actors, 9-beat story, 17 confirmed txs + 7 simulation rejects, writes `deployments/e2e-result.json`). `scripts/env.ps1` sets repo-local Rust env on Windows.
+- `scripts/smoke.mjs` (create/fund/spend allowed/pause/withdraw/resume/plan/subscribe/charge + simulation rejects, writes `deployments/smoke-result.json`), `scripts/e2e-demo.mjs` (fresh ephemeral actors, 9-beat story, 17 confirmed txs + 7 simulation rejects, writes `deployments/e2e-result.json`), `scripts/env.ps1` (sets repo-local Rust env on Windows).
+- **`scripts/deploy.mjs`** (`npm run deploy`): reproducible testnet deploy using only repo-local `.stellar` identities. Default `--dry-run` validates the wasm and `deployer` identity, prints the exact `stellar contract deploy` command and post-deploy `version()` check, and changes nothing (verified 2026-12-29: 27,596-byte wasm sha256 matches recorded deployment). `--execute` requires `STELLAR_DEPLOY_OK=1`, backs up `deployments/testnet.json`, deploys, updates `testnet.json`, and runs the read-only `version()` check. Env: `STELLAR_BIN`.
+- **`scripts/verify.mjs`** (`npm run verify`): read-only judge verification, no signing or secrets. Checks runtime, deployment metadata and 64-hex deploy hashes, smoke/e2e result files, app `deployments.json` consistency, and wasm sha256; in live mode also checks RPC health, `version()`, `stats()`, token `decimals()`, recorded e2e tx SUCCESS status, and app URL reachability (warning only). `--offline` skips live checks; `GUARDRAIL_RPC_URL` overrides RPC; exit 0 when no check FAILs. Verified 2026-12-29: `--offline` PASS 7 / FAIL 0 / SKIP 6; live run passed all network checks with only a shell-specific `npm`-on-PATH runtime check failing.
 
 ---
 
 ## Dead, disabled, or unverified controls (explicit list)
 
 - Landing decorative "v1.0.0" link is inert (`preventDefault`); the footer's social/GitHub link is not present.
-- `npm run deploy` and `npm run verify` in root `package.json` target `scripts/deploy.mjs` and `scripts/verify.mjs`, which do not exist. Do not run them expecting deployment or clean-clone verification.
+- Edit-policy **Spender** dropdown is changeable but inert (`update_policy` cannot change the subject).
 - `server/src/index.ts` has no `/api/seed` endpoint (the original queue spec mentioned one, but it was not implemented). The app never calls the server; `config.apiUrl`/`VITE_API_URL` is defined but unused.
 - No in-app control for admin `set_paused` (contract-level emergency pause); admin is the deployer key not held by the browser demo.
 - No UI to edit/deactivate a plan (`update_plan` exists in contract + SDK only).
-- No withdraw text label (icon-only button with confirmation); no per-policy action on compact Allowance cards.
+- Activity kind label `Faucet` exists, but no app code path creates a `faucet` activity entry; there is also no standalone TUSD faucet button in the UI (the faucet runs during Judge Mode seeding only).
+- No withdraw text label (icon-only button with confirmation; withdraw is all-or-nothing in the UI); no per-policy action on compact Allowance cards.
 - No mobile About nav item (use `#/about`). Desktop sidebar link works.
 - No wallet-extension/hardware/passkey adapter; embedded demo keys only.
-- No hosted live URL verified; `SUBMISSION.md` states it is not published.
+- Subscribe always signs as the parent actor; Dashboard and subscription pause/resume/cancel actions also always sign as parent and do not show a signer hint.
 - CI `.github/workflows/ci.yml` is written with 4 jobs but YAML validation and first GitHub Actions run are unverified. Job names contain a mojibake dash from file encoding, cosmetic only.
 - Pipelined Judge Mode cold-seed <60 s is not yet verified; earlier runs were 61 s and 90 s. Reset and idempotent resume are verified.
-- Contract tests (47/47) were recorded earlier; this docs pass re-ran typecheck, unit tests (115 + 27), and the production build — see README verification table.
+- Contract tests (47/47) were recorded earlier; this docs pass re-ran typecheck, unit tests (115 + 27), the production build, `verify --offline` and `deploy --dry-run` — see README verification table.

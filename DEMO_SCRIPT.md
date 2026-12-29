@@ -135,6 +135,6 @@ Full evidence: `deployments/e2e-result.json` and `deployments/smoke-result.json`
 - [ ] Contract IDs and repo URL readable in the end card
 - [ ] Audio levels checked; narration matches what is on screen (no invented hashes or under-60s claims)
 - [ ] Captions/subtitles burned in or uploaded (include fallback captions for any cut)
-- [ ] Video length under 3:00; export 1080p MP4; filename `guardrail-demo.mp4`
-- [ ] Upload to DoraHacks BUIDL and update `SUBMISSION.md` "Demo video" link (currently not recorded)
-- [ ] Store final video/link in repo `docs/` or release assets if size permits; do not commit huge binaries if avoidable
+- [ ] Video length under 3:00; export 1080p MP4; filename `demo-video.mp4` (repo root)
+- [ ] Upload to DoraHacks BUIDL and confirm the `demo-video.mp4` link in `SUBMISSION.md`
+- [ ] Keep `demo-video.mp4` at repo root (already present, ~4.8 MB) or attach it to the release; do not add more large binaries
