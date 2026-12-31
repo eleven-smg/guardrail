@@ -277,17 +277,17 @@
     "depends_on": [
       "P4-T4"
     ],
-    "status": "todo",
+    "status": "partial",
     "files": [
       "app/src/lib/seed.ts",
       "app/src/pages/Landing.tsx"
     ],
-    "evidence": "PARTIAL: cold seed verified on live app (deployments/cold-seed-result.json): 10 confirmed txs, 11 activity entries, 0 page errors, reload idempotent (same seededAt, no re-launch), reset returns to landing. Measured cold-seed time 92.3s (85.2s click->seededAt) under parallel load; <60s acceptance target NOT yet met."
+    "evidence": "Cold seed on live GitHub Pages app https://glorybuilds.github.io/guardrail/: measured 92.27s (85.19s click-to-seededAt) - target <60s NOT MET. Reload/idempotent resume verified; Reset demo returns to landing. 2026-12-31 fresh-browser spot check from local preview reached seededAt in 52.35s from click with 8 steps; single run. Landing copy says 'about 30 seconds' - target unmet. Verified cold-seed-result.json clean (shots array removed due to contamination)."
   },
   {
     "id": "P5-T1",
     "phase": "P5",
-    "version": "v0.8",
+    "version": "v1.0",
     "title": "End-to-end integration pass",
     "spec": "run full demo story against testnet with seeded identities, fix issues",
     "acceptance": [
@@ -307,7 +307,7 @@
   {
     "id": "P5-T2",
     "phase": "P5",
-    "version": "v0.8",
+    "version": "v1.0",
     "title": "Bug bash + UX hardening",
     "spec": "mobile viewport check, loading/empty/error states, offline API fallback, copy polish",
     "acceptance": [
@@ -322,7 +322,7 @@
       "app/src"
     ],
     "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "UX hardening committed a21821c: faucet button (real TUSD faucet tx + activity), per-policy busy states, spender select disabled in edit mode (contract update_policy has no subject), plan pause/activate via update_plan, checkout verdict reset + sequence guard + dynamic quick attacks, mobile bottom nav includes About, human-readable network/contract errors, mobile layout hardening. app typecheck clean, vite build 678 modules."
+    "evidence": "UX hardening committed a21821c: faucet button (real TUSD faucet tx + activity, kind:'faucet'), per-policy busy states, spender select disabled in edit mode (contract update_policy has no subject), plan pause/activate via update_plan, checkout verdict reset + sequence guard + dynamic quick attacks, mobile bottom nav includes About (label 'Subs'), human-readable network/contract errors, mobile layout hardening. app typecheck clean, vite build 678 modules."
   },
   {
     "id": "P6-T1",
@@ -351,17 +351,19 @@
     "title": "CI workflow",
     "spec": "GitHub Actions: rust fmt/clippy-free test+wasm build, sdk build, server test, app build",
     "acceptance": [
-      ".github/workflows/ci.yml valid YAML with 4 jobs"
+      ".github/workflows/ci.yml valid YAML with 4 jobs",
+      "all 4 jobs pass on GitHub Actions (contracts, sdk, server, app)"
     ],
     "depends_on": [
       "P6-T1"
     ],
     "status": "done",
     "files": [
-      ".github/workflows/ci.yml"
+      ".github/workflows/ci.yml",
+      "package.json"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": ".github/workflows/ci.yml written with 4 jobs (contracts: cargo test + wasm32v1-none release build; sdk; server; app). YAML parsed locally: jobs [contracts, sdk, server, app]. Not yet run on GitHub (active token has pull-only access to eleven-smg/guardrail)."
+    "completed_at": "2026-12-31T21:00:00Z",
+    "evidence": "CI fix committed e375937: stellar-cli 30.1.0 installed via curl/tar in CI step, npm run build:wasm sets STELLAR_CLI_VERSION=30.1.0, wasm 27596 bytes sha256 99ca93a3... matches deployed bytecode. GitHub Actions runs on orbit/guardrail-v1: all 4 jobs (contracts/sdk/server/app) passing. Contract tests 47/47, SDK tests 115/115, server tests 27/27, app build 678 modules."
   },
   {
     "id": "P6-T3",
