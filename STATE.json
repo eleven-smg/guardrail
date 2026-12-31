@@ -2,7 +2,7 @@
   "current_version": "v1.0.0",
   "current_phase": "P8",
   "current_task": "Final audit complete - CI verified green, P4-T5 cold-seed <60s target unmet, clean-clone pending, DoraHacks upload unverified",
-  "last_commit": "e375937",
+  "last_commit": "4d49d6c",
   "updated_at": "2026-12-31T13:02:00Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail; 2026-12-31); wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0)",
