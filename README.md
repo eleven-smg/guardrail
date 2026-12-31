@@ -221,7 +221,7 @@ node scripts/verify.mjs             # local + live testnet checks
 - Local checks: Node/npm runtime, `deployments/testnet.json` fields and 64-hex deploy hashes, recorded smoke (9 txs/4 rejections) and e2e (9 beats/17 txs/7 rejections) result files, `app/src/deployments.json` matches `testnet.json`, wasm artifact sha256 matches recorded deployment.
 - Live checks (unless `--offline`): RPC `getHealth`, contract `version()` = `guardrail-1.0.0`, `stats()`, token `decimals()` = 7, recorded e2e tx hashes are SUCCESS, and the hosted app URL is reachable (warning only if unreachable).
 - Flags: `--offline`, `--help`; env `GUARDRAIL_RPC_URL` overrides RPC; exit code 0 if no check FAILed (WARN/SKIP allowed), 1 otherwise.
-- Recorded 2026-12-31 in this workspace: `--offline` → **PASS 7, FAIL 0, WARN 0, SKIP 6** (20.0 s); live run → **PASS 13, FAIL 0, WARN 0, SKIP 0** (25.0 s): RPC healthy (ledger 6538890), version `guardrail-1.0.0`, `stats()` policies 46 / plans 34 / subscriptions 30 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, app URL HTTP 200.
+- Recorded 2026-12-31 in this workspace: `--offline` → **PASS 7, FAIL 0, WARN 0, SKIP 6** (21.0 s); live run → **PASS 13, FAIL 0, WARN 0, SKIP 0** (31.0 s): RPC healthy (ledger 6538012), version `guardrail-1.0.0`, `stats()` policies 37 / plans 28 / subscriptions 24 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, app URL HTTP 200.
 
 ---
 
@@ -282,10 +282,10 @@ TUSD token errors are a separate namespace in the SDK: `1 NotAdmin`, `2 TokenInv
 | On-chain smoke | 9 confirmed txs + 4 rejected simulations | `deployments/smoke-result.json` (recorded 2026-12-29) |
 | End-to-end demo | 9/9 beats, 17 confirmed txs + 7 rejected simulations | `deployments/e2e-result.json` (recorded 2026-12-29) |
 | `verify --offline` | PASS 7, FAIL 0, WARN 0, SKIP 6 (21.0 s) | run 2026-12-31 in this workspace |
-| `verify` live | PASS 13, FAIL 0, WARN 0, SKIP 0 (25.0 s) | run 2026-12-31; ledger 6538890, stats 46 policies, 34 plans, 30 subscriptions, 25 TUSD volume, hosted app HTTP 200 |
+| `verify` live | PASS 13, FAIL 0, WARN 0, SKIP 0 (31.0 s) | run 2026-12-31; ledger 6538012, stats 37/28/24, 25 TUSD volume, wasm sha256 match, hosted app HTTP 200 |
 | Browser flows | Owner dashboard, Allowance, Checkout, Subscriptions, Activity, Judge Mode seed/resume/reset verified in Chrome against testnet | `PROGRESS.md` |
 
-CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build via Stellar CLI + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. Three GitHub Actions runs on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`) passed `sdk`, `server` and `app`; the `contracts` job failed at **Build release wasm** because `soroban-sdk 30.1` requires Stellar CLI v30. The workflow fix in the working tree installs Stellar CLI 30.1.0 and builds via `stellar contract build` (via `npm run build:wasm`); it is pending a green run on GitHub Actions (P6-T2 pending verification).
+CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build via Stellar CLI + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. GitHub Actions run **52959824845** on commit **85867ea** (workflow fix) passed all jobs. Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed `sdk`, `server`, `app` and failed the `contracts` job at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30).
 
 ---
 
@@ -301,7 +301,7 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 - **Session history is browser-local.** Confirmed/rejected counters, Blocked attempts, On-chain proof, and Activity rows are `localStorage` (newest 200 entries); rejected attempts are simulation-only reverts with no tx hash. Chain volume and on-chain totals are read live from the contract.
 - **UI conveniences with caveats.** Checkout "Empty the vault" ($999) hits `OverPerTxCap #11` first with default caps (per-tx check precedes balance); Withdraw is all-or-nothing in the UI (contract supports partial); "Charge now" is clickable when not due to demonstrate `NotDue #19`.
 - **Reset demo is local only.** It clears browser keys, activity, and cached chain data; on-chain policies/subscriptions remain on testnet but become orphaned.
-- **CI status.** The workflow exists and has run on GitHub Actions; all three runs on `orbit/guardrail-v1` failed at the contracts wasm-build step while the sdk/server/app jobs passed. A local workflow fix is in the working tree but has not been pushed or verified by a green run (see Tests and CI).
+- **CI status.** GitHub Actions run [#52959824845](https://github.com/eleven-smg/guardrail/actions/runs/52959824845) on commit `85867ea` passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed sdk/server/app and failed only contracts at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30).
 - **Submission upload.** `SUBMISSION.md` and `demo-video.mp4` are ready in the repository; uploading them to the DoraHacks BUIDL page is an external action that has not been verified from this workspace.
 - **Docs cross-links.** `docs/tour/onboarding.html` is a self-contained offline tour; `demo-video.mp4` is the recorded walkthrough (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the shot list). `npm run deploy` defaults to dry-run; real deployment requires `STELLAR_DEPLOY_OK=1` and the repo-local `deployer` identity.
 
@@ -312,7 +312,7 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 See [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) for the living checklist and evidence. Summary at v1.0.0:
 
 - **Done:** contract policy + subscription engine, 47 tests, wasm build matching deployed bytecode, testnet deployment, SDK (115 tests), optional server (27 tests), app (typecheck/build), on-chain smoke (9 txs + 4 rejections), 9-beat E2E (17 txs + 7 rejections), browser-verified UI flows, Judge Mode seed/resume/reset, deploy/verify scripts, docs set, hosted app URL reachable (HTTP 200), tour + demo video present in repo (release `4d49d6c`, tag `v1.0.0`), UX hardening (faucet, mobile About, plan Pause/Activate, human-readable errors, stale verdict reset).
-- **Partial / pending:** cold-seed `<60 s` target not met (recorded 92.27 s; 57.3 s single spot check is not a full acceptance run, P4-T5), CI workflow fix in working tree not yet green on GitHub Actions (P6-T2), clean-clone cold verification not recorded in the 2026-12-31 audit (P8-T1), DoraHacks BUIDL/video upload not verified, no UI for plan price/period edit or admin pause, server API not consumed by app.
+- **Partial / pending:** cold-seed `<60 s` target not met (recorded 92.27 s; 57.3 s single spot check is not a full acceptance run, P4-T5), CI workflow verified green, clean-clone cold verification not recorded in the 2026-12-31 audit (P8-T1 residual), DoraHacks BUIDL/video upload not verified, no UI for plan price/period edit or admin pause, server API not consumed by app.
 
 ## License
 
