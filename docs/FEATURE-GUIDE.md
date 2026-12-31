@@ -1,6 +1,6 @@
 # Guardrail — Feature Guide
 
-Shipped: v1.0.0 source on branch `orbit/guardrail-v1` (commit `fc83d9c` at time of writing) plus the documentation set finalized 2026-12-29.
+Shipped: v1.0.0 on branch `orbit/guardrail-v1` (release commit `4d49d6c`, tagged `v1.0.0`), with this documentation set audited against the shipped source on 2026-12-31.
 Offline guided tour: [`docs/tour/onboarding.html`](tour/onboarding.html) (open by double-click; no network, no side effects).
 Interactive app: run `npm run dev` and open the printed local URL (default `http://localhost:5173`).
 
@@ -45,10 +45,10 @@ This guide lists every feature that exists in the shipped code, what it means, a
 - Seeding is idempotent: existing local actors are reused, and existing matching on-chain plans, policies, funds and subscriptions are detected and reused instead of duplicated.
 - Seeding resumes from partial state (existing policy IDs/plan IDs/sub IDs are reconciled with chain state).
 - Funding calls to Friendbot run in parallel; policy creation (parent) pipelines with vault funding (Maya), plans run in parallel, and the two subscriptions are submitted sequentially on purpose.
-- Previous measured cold seeds were 61 s and 90 s before pipelining; the pipelined cold-seed under-60 s re-verification is still pending (ROADMAP P4-T5 PARTIAL). The landing copy says "about 30 seconds" — treat that as a target, not verified evidence.
+- Previous measured cold seeds were 61 s and 90 s before pipelining. The recorded post-pipelining cold-seed run (`deployments/cold-seed-result.json`, 2026-12-29T18:33:10Z–18:35:35Z) took **92.27 s** (85.2 s from click to `seededAt`), still above the `<60 s` acceptance target, so ROADMAP P4-T5 remains open. A fresh-browser spot check on 2026-12-31 reached `seededAt` in 57.3 s from click (local preview build, headless Chrome), but it was not a full repeated acceptance run. The landing copy says "about 30 seconds" — treat that as a target, not verified evidence.
 - Friendbot is rate-limited: if an account cannot be funded, seeding stops with an error toast ("Judge Mode hit a snag") and names the actor. Wait a few seconds and retry.
 - Seed requires contract IDs in `app/src/deployments.json` or `VITE_CONTRACT_ID` / `VITE_TOKEN_ID`; otherwise the app shows **Guardrail needs contract addresses** with the local deploy hint.
-- The header shows a decorative "v1.0.0" link (`href="https://github.com"`, `preventDefault`, `aria-hidden`) that cannot be clicked to navigate. It is cosmetic only.
+- The header's `v1.0.0` text is a real external link to `https://github.com/eleven-smg/guardrail` (new tab); it is hidden on the smallest screens (`sm` and up only). It is not a version switcher.
 - Landing footer states testnet only, MIT license, Built for Stellar Hacks: Full Orbit.
 
 ---
@@ -59,13 +59,13 @@ This guide lists every feature that exists in the shipped code, what it means, a
 
 **How to use:**
 - Desktop sidebar nav: **Policies** (`#/dashboard`), **Allowance** (`#/allowance`), **Checkout** (`#/checkout`), **Subscriptions** (`#/subscriptions`), **Activity** (`#/activity`). Click the Guardrail logo to return to Policies. A bottom link **About & contracts** opens `#/about`.
-- Mobile top bar: logo + active signer switcher. Mobile bottom nav: the same five items (Policies, Allowance, Checkout, Subscriptions, Activity). There is no mobile About link; open `#/about` directly in the address bar.
+- Mobile top bar: logo + active signer switcher. Mobile bottom nav: six items — Policies, Allowance, Checkout, **Subs** (short label for Subscriptions), Activity, **About** — so every view is reachable without a sidebar. The active item is highlighted and marked `aria-current="page"`.
 - **Testnet live** card shows a green pulse, a **Contract** link to Stellar Expert (`explorerContract(config.contractId)`), and a static **TUSD** label for the token.
 - **Active signer** switcher (sidebar bottom on desktop, top right on mobile): opens a "Sign as" menu with all four actors, their name/role/address, and a check mark on the current actor. Clicking an actor sets `activeActor`; it also shows a copyable "This address" row.
 - URL hash routing: `#/dashboard`, `#/allowance`, `#/checkout`, `#/subscriptions`, `#/activity`, `#/about`. Unknown hashes fall back to `dashboard`. Hash changes are synced with browser navigation.
 
 **What the active signer actually controls:**
-- It selects which actor is displayed in the switcher and controls the subject view on Allowance (Scout if active signer is Scout, otherwise Maya) and the default payer on Checkout (Maya or Scout; parent/merchant active signer falls back to Maya).
+- It selects which actor is displayed in the switcher and controls the subject view on Allowance (Scout if active signer is Scout, otherwise Maya), the default payer on Checkout (Maya or Scout; parent/merchant active signer falls back to Maya), and the wallet that receives **Get test USDC** faucet mints on Policies (signed by that active actor).
 - It does not change who signs owner/merchant-only actions: policy actions are always signed by the parent actor, plan creation and charges by the merchant actor, subscribe/pause/resume/cancel subscription by the parent actor (with explanatory signer hints where relevant). The UI labels the signing role; there is no hidden privilege escalation.
 
 **Chain refresh:**
@@ -84,7 +84,9 @@ This guide lists every feature that exists in the shipped code, what it means, a
 - **Budget left** — sum of `remainingPeriod` across all non-revoked parent-owned policies ("across all periods" hint).
 - **Blocked attempts** — count of rejected session activity entries, with "rejected on-chain" hint.
 
-**Header actions:** **Activity** (navigates to `#/activity`), **New policy** (opens create modal).
+**Header actions:** **Get test USDC** (faucet), **Activity** (navigates to `#/activity`), **New policy** (opens create modal).
+
+**Get test USDC faucet:** mints 10,000 TUSD to the **active signer's** wallet via the token's `faucet(to)` (signed by that actor). Records a `faucet` activity entry ("Test USDC claimed · <actor> · TUSD faucet", 10,000 USDC) and shows toast "Test USDC claimed". Disabled while any dashboard action is busy. The token enforces a 60 s per-address cooldown (`FaucetCooldown` token error #5); switch actor or wait to claim again. Works for any of the four seeded actors, not only the parent.
 
 **Policy cards:** One card per parent-owned policy, showing:
 - Subject avatar, policy label (or `Policy #id`), "for <subject> · #id"
@@ -106,7 +108,7 @@ This guide lists every feature that exists in the shipped code, what it means, a
 **Edit policy modal (gear button):**
 - Same fields pre-filled from the policy (label, subject select, period derived from seconds, caps, expiry days rounded from `expiresAt`, allowlist); initial funding field is hidden.
 - Saves with `update_policy` signed by parent. Rules apply to the next payment immediately. Cannot un-revoke or edit a revoked policy (controls hidden).
-- **Inert control:** the **Spender** dropdown can be changed in edit mode, but `update_policy` does not accept a subject and the SDK's update args omit it, so changing it has no effect on-chain.
+- **Fixed in edit mode:** the **Spender** dropdown is disabled (`disabled` + `aria-disabled`) with the hint "Spender cannot be changed after creation."; `update_policy` cannot change the subject. The footer note also states "The spender is fixed at creation."
 
 **Top up modal:**
 - Quick amount buttons `$10`, `$25`, `$50`, `$100`; free-text amount input default `25`; hint shows parent wallet TUSD balance.
@@ -159,8 +161,9 @@ This guide lists every feature that exists in the shipped code, what it means, a
 - **Buy from** grid: click a merchant card (DemoShop, BookNook, WeatherAPI, Corner Store). Each shows the note and a green/red dot indicating whether the selected policy allows that merchant.
 - **Amount (test USDC)** input with hint "Max per purchase: ..." and quick buttons `$2`, `$5`, `$8`, `$15`, `$25`, `$60`. Default amount `8`.
 - **Pay from policy** select: lists non-revoked policies for the chosen spender (defaults to the first policy). Default spender/merchant/amount: Maya, DemoShop, `8`.
-- **Check against the contract** (ghost button): simulates only, submits nothing. Calls `can_spend` + `policy_status`; if `can_spend` is false, it also simulates the real `spend` to obtain the exact contract error code. Renders a verdict panel: **Allowed by the contract** (with remaining period amount) or **Blocked by the contract** (error `#code`, name, hint). Shows "Simulating against testnet…" while running.
+- **Check against the contract** (ghost button): simulates only, submits nothing. Calls `can_spend` + `policy_status`; if `can_spend` is false, it also simulates the real `spend` to obtain the exact contract error code. Renders a verdict panel: **Allowed by the contract** (with remaining period amount) or **Blocked by the contract** (Error `#code` badge, name, human-readable message, hint). Shows "Simulating against testnet…" while running. **Stale verdict reset:** changing spender, merchant, policy, or amount (typing or preset; Quick attack buttons) immediately resets the verdict to the idle prompt, so an old result is never shown for new inputs.
 - **Pay <amount>** (primary button): submits a real signed transaction as the chosen spender. If allowed, vault → merchant transfer confirms, success toast includes tx hash, and UI refreshes. If a rule blocks it, the prepare simulation throws, no transaction is submitted, a toast explains the contract error, and Activity records the rejection with code/name/hint.
+- **Human-readable errors:** error toasts and verdicts come from `explainTxError` — typed contract errors keep their name, message and hint, while network/timeout failures show "Network error - check your connection and try again" with the hint "Nothing was signed or submitted. Check your internet connection and try again." Unknown failures fall back to the SDK `explainError`. Raw RPC noise is not shown as the primary error.
 - Right-hand **Paying as** card shows actor name/role, copyable address, and (when a policy is selected) Policy #, Vault balance, Period left, Merchant allowed/not on allowlist.
 - **Quick attacks** card: buttons **Over the per-purchase cap** (sets amount `75`), **Merchant not on allowlist** (selects Corner Store), **Empty the vault** (sets amount `999`). Each only changes the form; click Check or Pay to run it. **See every blocked attempt** goes to Activity.
 
@@ -180,15 +183,16 @@ This guide lists every feature that exists in the shipped code, what it means, a
 **Route:** `#/subscriptions` — nav item **Subscriptions**. Badge "Pull payments".
 
 **Merchant plans card:**
-- Lists plans published by the merchant actor from chain (`listPlans`) with name, active/paused badge, price per period, and count of active non-paused subscribers.
-- Each plan has a **Subscribe** button opening the subscribe modal.
+- Lists all plans from chain (`listPlans`) with name, active/paused badge, price per period, and count of active non-paused subscribers (header badge shows total plan count).
+- Each active plan has two buttons: **Pause** and **Subscribe**. A paused plan shows **Activate**; its **Subscribe** button is disabled with title "Activate the plan before subscribing".
+- **Pause / Activate** (merchant-signed): calls `guardrail.prepareUpdatePlan(merchant, planId, plan.price, plan.periodSeconds, !plan.active)` — i.e. toggles only the active flag with the current price/period. Pausing blocks subscription charges (`PlanInactive #20`) and new sign-ups; activating restores both. Toasts: "Plan paused" / "Plan activated"; records an activity entry of kind `plan` titled "Plan paused" / "Plan activated".
 - Empty state: "No plans yet".
 - **New plan** button in the header opens **Publish a plan** modal:
   - Plan name default `DemoShop Premium`, max length 40
   - Price (USDC) default `7`, must parse positive
   - Billed select: Weekly (`604800` s), Monthly default (`2592000` s), Yearly (`31536000` s)
   - **Publish plan** signs `create_plan` as the merchant actor and refreshes.
-- There is no UI to edit or deactivate a published plan, although the contract and SDK expose `update_plan`. This is a known UI gap.
+- **Limits:** Pause/Activate is the only plan management control in the UI. There is no UI to edit a plan's name, price, or billing period (the contract/SDK `update_plan` accepts price/period; price changes affect future charges only) and no delete-plan action.
 
 **Your subscriptions card:**
 - Lists subscriptions for parent and Maya (merged by id from chain). Each row shows plan name, status badge (**due now** if next charge time <= now, **active**, **paused**, **cancelled**), amount/period, next charge relative time, charged count, and "via <policy label>".
@@ -236,13 +240,13 @@ This guide lists every feature that exists in the shipped code, what it means, a
 
 ## 8. About & contracts
 
-**Route:** `#/about` — desktop sidebar link **About & contracts**; on mobile open the hash directly. No nav item in the bottom bar.
+**Route:** `#/about` — desktop sidebar link **About & contracts**; on mobile the sixth bottom-nav item **About**.
 
 **Cards:**
 - **Deployed on Stellar testnet**: shows the Guardrail policy engine contract ID (copy button + explorer link), Test USDC (TUSD) contract ID with note that it is purpose-built for the demo and not real USDC, network name/passphrase, deployed date, and "contract version guardrail-1.0.0". Explains the app talks directly to Soroban RPC.
-- **Session state**: lists the four actors with emoji/name/role, live TUSD balance if loaded, Stellar Expert account link, and an editable note. Warning that TUSD is a demo token and secret keys live in localStorage for this browser. **Reset demo / clear browser keys** button (danger):
+- **Session state**: lists the four actors with emoji/name/role, live TUSD balance when loaded, and Stellar Expert account link. Warning that TUSD is a demo token and secret keys live in localStorage for this browser. **Reset demo / clear browser keys** button (danger):
   - Opens a confirmation modal: "Reset demo and clear browser keys? This clears the local keys and session history stored in this browser. On-chain policies and subscriptions remain on testnet but become orphaned because nobody has their keys anymore." Confirm **Reset demo**.
-  - Calls `resetDemo()`: aborts any in-flight seed, clears chain cache, resets store (keys, merchants, IDs, activity, seededAt) in localStorage, sets hash to `#/`, and emits toast "Demo reset".
+  - Calls `resetDemo()`: aborts any in-flight seed, clears chain cache, resets store (keys, merchants, IDs, activity, seededAt) in localStorage, sets hash to `#/`, and emits toast "Demo reset" with body "Browser keys and session history cleared."
   - Does not revoke or refund on-chain policies; they remain but keys are gone.
   - Quick links **Policies** and **Activity**.
 - **How enforcement works**: three cards describing vault per policy, ordered checks (revoked → paused → expiry → allowlist → per-tx cap → period cap → vault balance), pull subscriptions with the same policy validation.
@@ -293,23 +297,23 @@ TUSD token error namespace (shared 1-based numbers, remapped by the SDK for toke
 - **SDK**: `GuardrailClient` has typed prepare/read/submit helpers for every entrypoint and view; `TokenClient` handles TUSD balance/decimals/symbol/faucet/transfer; `ContractRejection`/`CONTRACT_ERRORS`/`TOKEN_ERRORS`/`explainError` provide human-readable errors with Guardrail vs token namespace separation; `toStroops`/`formatMoney`/`formatPeriod`/`formatRelative` helpers; `ensureFunded` (Friendbot with retry).
 - **Server REST API**: `GET /api/health`, `GET /api/stats?source=`, `GET /api/policies?owner=`, `GET /api/plans?merchant=`, `GET /api/subscriptions?subscriber=`, `GET /api/activity?contract=&startLedger=&limit=`, `POST /api/faucet` (`{to}` → prepared tx XDR, 60 s per-address cooldown, HTTP 429 with `remainingMs`), `POST /api/relay` (`{innerTxXdr, feePayerSeed?, maxFee?}` fee-bump or fee-repriced submission preserving inner signatures). Validation errors HTTP 400, missing config 503, upstream failures 502. The frontend does not call this API.
 - `scripts/smoke.mjs` (create/fund/spend allowed/pause/withdraw/resume/plan/subscribe/charge + simulation rejects, writes `deployments/smoke-result.json`), `scripts/e2e-demo.mjs` (fresh ephemeral actors, 9-beat story, 17 confirmed txs + 7 simulation rejects, writes `deployments/e2e-result.json`), `scripts/env.ps1` (sets repo-local Rust env on Windows).
-- **`scripts/deploy.mjs`** (`npm run deploy`): reproducible testnet deploy using only repo-local `.stellar` identities. Default `--dry-run` validates the wasm and `deployer` identity, prints the exact `stellar contract deploy` command and post-deploy `version()` check, and changes nothing (verified 2026-12-29: 27,596-byte wasm sha256 matches recorded deployment). `--execute` requires `STELLAR_DEPLOY_OK=1`, backs up `deployments/testnet.json`, deploys, updates `testnet.json`, and runs the read-only `version()` check. Env: `STELLAR_BIN`.
-- **`scripts/verify.mjs`** (`npm run verify`): read-only judge verification, no signing or secrets. Checks runtime, deployment metadata and 64-hex deploy hashes, smoke/e2e result files, app `deployments.json` consistency, and wasm sha256; in live mode also checks RPC health, `version()`, `stats()`, token `decimals()`, recorded e2e tx SUCCESS status, and app URL reachability (warning only). `--offline` skips live checks; `GUARDRAIL_RPC_URL` overrides RPC; exit 0 when no check FAILs. Verified 2026-12-29: `--offline` PASS 7 / FAIL 0 / SKIP 6; live run passed all network checks with only a shell-specific `npm`-on-PATH runtime check failing.
+- **`scripts/deploy.mjs`** (`npm run deploy`): reproducible testnet deploy using only repo-local `.stellar` identities. Default `--dry-run` validates the wasm and `deployer` identity, prints the exact `stellar contract deploy` command and post-deploy `version()` check, and changes nothing (verified 2026-12-31: 27,596-byte wasm sha256 matches recorded deployment; no files changed). `--execute` requires `STELLAR_DEPLOY_OK=1`, backs up `deployments/testnet.json`, deploys, updates `testnet.json`, and runs the read-only `version()` check. Env: `STELLAR_BIN`.
+- **`scripts/verify.mjs`** (`npm run verify`): read-only judge verification, no signing or secrets. Checks runtime, deployment metadata and 64-hex deploy hashes, smoke/e2e result files, app `deployments.json` consistency, and wasm sha256; in live mode also checks RPC health, `version()`, `stats()`, token `decimals()`, recorded e2e tx SUCCESS status, and app URL reachability (warning only). `--offline` skips live checks; `GUARDRAIL_RPC_URL` overrides RPC; exit 0 when no check FAILs. Verified 2026-12-31: `--offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s); live PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s; ledger 6538012, stats 37/28/24, 25 TUSD volume, hosted app HTTP 200).
 
 ---
 
 ## Dead, disabled, or unverified controls (explicit list)
 
-- Landing decorative "v1.0.0" link is inert (`preventDefault`); the footer's social/GitHub link is not present.
-- Edit-policy **Spender** dropdown is changeable but inert (`update_policy` cannot change the subject).
-- `server/src/index.ts` has no `/api/seed` endpoint (the original queue spec mentioned one, but it was not implemented). The app never calls the server; `config.apiUrl`/`VITE_API_URL` is defined but unused.
-- No in-app control for admin `set_paused` (contract-level emergency pause); admin is the deployer key not held by the browser demo.
-- No UI to edit/deactivate a plan (`update_plan` exists in contract + SDK only).
-- Activity kind label `Faucet` exists, but no app code path creates a `faucet` activity entry; there is also no standalone TUSD faucet button in the UI (the faucet runs during Judge Mode seeding only).
-- No withdraw text label (icon-only button with confirmation; withdraw is all-or-nothing in the UI); no per-policy action on compact Allowance cards.
-- No mobile About nav item (use `#/about`). Desktop sidebar link works.
-- No wallet-extension/hardware/passkey adapter; embedded demo keys only.
-- Subscribe always signs as the parent actor; Dashboard and subscription pause/resume/cancel actions also always sign as parent and do not show a signer hint.
-- CI `.github/workflows/ci.yml` is written with 4 jobs but YAML validation and first GitHub Actions run are unverified. Job names contain a mojibake dash from file encoding, cosmetic only.
-- Pipelined Judge Mode cold-seed <60 s is not yet verified; earlier runs were 61 s and 90 s. Reset and idempotent resume are verified.
-- Contract tests (47/47) were recorded earlier; this docs pass re-ran typecheck, unit tests (115 + 27), the production build, `verify --offline` and `deploy --dry-run` — see README verification table.
+- `server/src/index.ts` has no `/api/seed` endpoint (the original queue spec mentioned one, but it was not implemented). The app never calls the server; `config.apiUrl` / `VITE_API_URL` is loaded but unused.
+- No in-app control for admin `set_paused` (contract-level emergency pause); the admin is the deployer key and is not held by the browser demo.
+- No UI to edit a plan's name, price, or billing period (only Pause/Activate toggles `active`); `update_plan` exists in the contract + SDK. No plan delete action.
+- No wallet-extension, hardware, or passkey adapter; embedded `localStorage` demo keys only.
+- Subscribe always signs as the parent actor (with a signer hint when the active signer differs); plan Pause/Activate and **Charge now** sign as the merchant actor; Dashboard policy actions (create/edit/pause/resume/top up/withdraw/revoke) sign as the parent. Dashboard actions have no signer hints.
+- Withdraw is an icon-only button with confirmation and is all-or-nothing in the UI (contract supports partial withdraw); compact Allowance policy cards have no per-policy actions.
+- "Reset demo / clear browser keys" is local only — it does not revoke or refund on-chain policies.
+- "Charge now" remains clickable when a subscription is not due so the rejection `NotDue (#19)` can be demonstrated.
+- The landing header `v1.0.0` link is a real GitHub link on `sm` and wider screens; it is hidden on the narrowest screens (no version switcher).
+- Edit-policy **Spender** dropdown is disabled (cannot change subject after creation).
+- CI `.github/workflows/ci.yml` has 4 jobs; three GitHub Actions runs on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`) all failed in the `contracts` job at **Build release wasm** (soroban-sdk 30.1 needs Stellar CLI v30), while `sdk`, `server` and `app` passed. The workflow fix committed with this docs pass installs Stellar CLI 30.1.0 and builds via `npm run build:wasm` (`stellar contract build`); check the latest Actions run for the result.
+- Judge Mode cold-seed `<60 s` is not established by recorded evidence: `deployments/cold-seed-result.json` measured **92.27 s** total on 2026-12-29; a single 2026-12-31 spot check reached `seededAt` in 57.3 s but is not a full repeated acceptance run. Reset and idempotent resume are verified. P4-T5 remains open.
+- This 2026-12-31 docs audit re-ran: contract host tests 47/47, SDK tests 115/115, server tests 27/27 on an isolated re-run (one combined `npm test` run hit a 5 s `/api/health` timeout under parallel load), typecheck clean across sdk/server/app, production build 678 modules, `verify --offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s), live `verify` PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s, ledger 6538012, stats 37/28/24), and `deploy --dry-run` with no file changes.

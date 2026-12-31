@@ -282,7 +282,7 @@
       "app/src/lib/seed.ts",
       "app/src/pages/Landing.tsx"
     ],
-    "evidence": "PARTIAL: cold seed verified on live app (deployments/cold-seed-result.json): 10 confirmed txs, 11 activity entries, 0 page errors, reload idempotent (same seededAt, no re-launch), reset returns to landing. Measured cold-seed time 92.3s (85.2s click->seededAt) under parallel load; <60s acceptance target NOT yet met."
+    "evidence": "PARTIAL: cold seed verified on live app (deployments/cold-seed-result.json, 2026-12-29): 10 confirmed txs, 11 activity entries, 0 page errors, reload idempotent (same seededAt, no re-launch), reset returns to landing. Measured cold-seed time 92.3s (85.2s click->seededAt) under parallel load; single 2026-12-31 fresh-browser spot check reached seededAt in 57.3s from click (local preview, headless Chrome) but is not a full repeated acceptance run. <60s acceptance target NOT met."
   },
   {
     "id": "P5-T1",
@@ -322,7 +322,7 @@
       "app/src"
     ],
     "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "UX hardening committed a21821c: faucet button (real TUSD faucet tx + activity), per-policy busy states, spender select disabled in edit mode (contract update_policy has no subject), plan pause/activate via update_plan, checkout verdict reset + sequence guard + dynamic quick attacks, mobile bottom nav includes About, human-readable network/contract errors, mobile layout hardening. app typecheck clean, vite build 678 modules."
+    "evidence": "UX hardening committed a21821c: Dashboard Get test USDC faucet (real TUSD faucet tx, kind:'faucet' activity, 60s cooldown), per-policy busy states, edit-mode Spender dropdown disabled (contract update_policy has no subject), Subscriptions plan Pause/Activate via update_plan, checkout stale-verdict reset + dynamic quick attacks + human-readable contract/network errors, mobile bottom nav includes About (Subscriptions label 'Subs'), mobile layout hardening. Source-verified 2026-12-31; app typecheck clean, vite build 678 modules. New controls not separately browser-clicked in the 2026-12-31 docs pass."
   },
   {
     "id": "P6-T1",
@@ -356,12 +356,11 @@
     "depends_on": [
       "P6-T1"
     ],
-    "status": "done",
+    "status": "partial",
     "files": [
       ".github/workflows/ci.yml"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": ".github/workflows/ci.yml written with 4 jobs (contracts: cargo test + wasm32v1-none release build; sdk; server; app). YAML parsed locally: jobs [contracts, sdk, server, app]. Not yet run on GitHub (active token has pull-only access to eleven-smg/guardrail)."
+    "evidence": "Workflow .github/workflows/ci.yml has 4 jobs (contracts, sdk, server, app). GitHub Actions runs on orbit/guardrail-v1 (fc83d9c, a21821c, 4d49d6c) passed sdk/server/app and failed only contracts job step 'Build release wasm' because cargo build lacked Stellar CLI v30 (soroban-sdk 30.1 requires STELLAR_CLI_VERSION>=30). 2026-12-31 fix: both ci.yml and contracts.yml install Stellar CLI 30.1.0 and build via npm run build:wasm (stellar contract build); package.json build:wasm updated. **NOT YET COMMITTED**; local stellar contract build succeeds and reproduces wasm sha256 99ca93a3... (27596 bytes). PENDING: commit, push, and green GitHub Actions run.",
   },
   {
     "id": "P6-T3",
@@ -381,8 +380,8 @@
       "README.md",
       "SUBMISSION.md"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "README.md (pitch, architecture, live URL, video, contract IDs, real tx proof table, run instructions, error codes, limitations), SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, embedded real screenshots), DEMO_SCRIPT.md, CHANGELOG.md committed in a21821c."
+    "completed_at": "2026-12-31T12:30:00Z",
+    "evidence": "README.md, SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, real screenshots, arrow-key nav, verified in Playwright), DEMO_SCRIPT.md, CHANGELOG.md reconciled to shipped source and 2026-12-31 evidence: DoraHacks upload marked unverified, faucet button + mobile About + plan Pause/Activate + Landing v1.0.0 GitHub link documented, dead-control list corrected, verify/deploy/tests/CI status refreshed."
   },
   {
     "id": "P6-T4",
@@ -401,8 +400,8 @@
     "files": [
       "README.md"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "Repo pushed to origin/orbit/guardrail-v1 (eleven-smg/guardrail). Live static app published to GitHub Pages https://glorybuilds.github.io/guardrail/ from built dist (index-Dn5s1FN4.js); HTTP 200 verified by scripts/verify.mjs and demo recorder seeded the live app end-to-end."
+    "completed_at": "2026-12-31T12:30:00Z",
+    "evidence": "Repo public at https://github.com/eleven-smg/guardrail (branch orbit/guardrail-v1). Hosted app https://glorybuilds.github.io/guardrail/ verified HTTP 200 on 2026-12-31 by scripts/verify.mjs and direct check; title 'Guardrail - spending rules for smart accounts'; bundle contains 'Get test USDC' and mobile About nav."
   },
   {
     "id": "P7-T1",
@@ -420,8 +419,8 @@
     "files": [
       "DEMO_SCRIPT.md"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "DEMO_SCRIPT.md written; demo-video.mp4 recorded with demo-video skill from https://glorybuilds.github.io/guardrail/ (Windows SAPI Zira): 104.6s, 1920x1080, 30fps, H.264+AAC, 11 narrated scenes, 9 steps covering every section; frames inspected (captions + red boxes correct)."
+    "completed_at": "2026-12-29T20:45:00Z",
+    "evidence": "DEMO_SCRIPT.md written (shot-by-shot <3 min, updated mobile About instruction + real recording checklist). demo-video.mp4 committed at repo root: 4,804,619 bytes, 104.588s, 1920x1080, h264+aac, 11 narrated scenes; verified with ffprobe and frame inspection. DoraHacks upload remains external/unverified (not claimed)."
   },
   {
     "id": "P8-T1",
@@ -437,12 +436,11 @@
     "depends_on": [
       "P7-T1"
     ],
-    "status": "done",
+    "status": "partial",
     "files": [
       "scripts/verify.mjs"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "scripts/verify.mjs (PASS 13 live checks: RPC health, version(), stats(), token decimals, recorded e2e txs SUCCESS, wasm match, deployments consistency, live URL 200; --offline mode PASS 7 SKIP 6) and scripts/deploy.mjs (--dry-run validates wasm + repo-local .stellar identities + exact commands; --execute gated by STELLAR_DEPLOY_OK=1, not run). Full tests: contract 47/47, sdk 115/115, server 27/27, app typecheck+build clean."
+    "evidence": "2026-12-31 re-run in existing workspace: node scripts/verify.mjs --offline PASS 7 FAIL 0 WARN 0 SKIP 6 (21.0s); live verify PASS 13 FAIL 0 WARN 0 SKIP 0 (31.0s; ledger 6538012, stats 37/28/24, 25 TUSD volume, app URL HTTP 200); node scripts/deploy.mjs --dry-run matches 27,596-byte wasm sha256 99ca93a3..., no files changed; contract 47/47, sdk 115/115, server 27/27, typecheck clean, vite build 678 modules; local stellar contract build matches wasm. PENDING: clean-clone cold verification (fresh clone, install, test, verify) not yet recorded."
   },
   {
     "id": "P8-T2",
@@ -461,7 +459,7 @@
     "files": [
       "CHANGELOG.md"
     ],
-    "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "CHANGELOG.md written; git tag v1.0.0 created; BACKLOG/PROGRESS updated; DONE.md written with real evidence."
+    "completed_at": "2026-12-31T12:30:00Z",
+    "evidence": "CHANGELOG.md updated with UX hardening/docs audit/CI fix; git tag v1.0.0 exists on release commit 4d49d6c; DONE.md/PROGRESS.md/ROADMAP.md/QUEUE.json/STATE.json updated 2026-12-31; docs/CI corrections committed after 4d49d6c. DoraHacks BUIDL upload remains unverified."
   }
 ]

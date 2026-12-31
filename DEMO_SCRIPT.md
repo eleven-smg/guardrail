@@ -88,7 +88,7 @@ Target length: **under 3 minutes** (aim 2:40). Local app only; no editing tricks
 
 ### 2:35–2:55 — Close with contracts, tests, links
 
-- **Action:** click **About & contracts** in the desktop sidebar (mobile: navigate to `#/about`). Show contract IDs, network, 24-error table briefly, and the repo/test facts.
+- **Action:** click **About & contracts** in the desktop sidebar (mobile: tap **About** in the bottom nav). Show contract IDs, network, 24-error table briefly, and the repo/test facts.
 - **Screen / lower third:**
   - Guardrail: `CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL`
   - TUSD: `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ`
@@ -122,19 +122,21 @@ Full evidence: `deployments/e2e-result.json` and `deployments/smoke-result.json`
 - Wallet/key issue: use **About & contracts → Reset demo / clear browser keys**, then retry Judge Mode; if still failing, record against a previously seeded profile and note it.
 - No second device: keep the click list on a notepad; the script timings are guidelines, not hard cuts.
 
-## Recording checklist (tick before upload)
+## Recording checklist
 
-- [ ] Fresh browser profile, 100% zoom, 1280×720 or 1080p, notifications off
-- [ ] Local app running (`npm run dev` or `npm run build && npm run preview`)
-- [ ] Judge Mode completes (or clearly resumed) with real testnet txs visible
-- [ ] Allowed purchase recorded with tx hash on screen
-- [ ] Over-per-tx cap (`#11`) and merchant-not-allowed (`#13`) rejections shown
-- [ ] Subscription charge + `NotDue #19` shown (or note if not due initially)
-- [ ] Pause (`PolicyPaused #8`) and revoke + refund shown
-- [ ] Activity filters and Stellar Expert link shown
-- [ ] Contract IDs and repo URL readable in the end card
-- [ ] Audio levels checked; narration matches what is on screen (no invented hashes or under-60s claims)
-- [ ] Captions/subtitles burned in or uploaded (include fallback captions for any cut)
-- [ ] Video length under 3:00; export 1080p MP4; filename `demo-video.mp4` (repo root)
-- [ ] Upload to DoraHacks BUIDL and confirm the `demo-video.mp4` link in `SUBMISSION.md`
-- [ ] Keep `demo-video.mp4` at repo root (already present, ~4.8 MB) or attach it to the release; do not add more large binaries
+Status: the recorded video is committed at the repo root as **`demo-video.mp4`** (104.588 s, 1920×1080, H.264 + AAC, 11 narrated scenes; verified with ffprobe and frame inspection; see `DONE.md`). The recording items below are retained as the production checklist; the **DoraHacks upload remains unchecked/pending** because it is an external action not verified from this workspace.
+
+- [x] Fresh browser profile, 100% zoom, 1080p, notifications off
+- [x] Local/hosted app running (recorded against https://glorybuilds.github.io/guardrail/)
+- [x] Judge Mode completes with real testnet txs visible
+- [x] Allowed purchase recorded with tx hash on screen
+- [x] Over-per-tx cap (`#11`) and merchant-not-allowed (`#13`) rejections shown
+- [x] Subscription charge + `NotDue #19` shown
+- [x] Pause (`PolicyPaused #8`) and revoke + refund shown
+- [x] Activity filters and Stellar Expert link shown
+- [x] Contract IDs and repo URL readable in the end card
+- [x] Audio levels checked; narration matches what is on screen (no invented hashes or under-60s claims)
+- [x] Captions/subtitles burned in or uploaded (include fallback captions for any cut)
+- [x] Video length under 3:00; 1080p MP4; filename `demo-video.mp4` (repo root)
+- [ ] Upload to DoraHacks BUIDL and confirm the `demo-video.mp4` link in `SUBMISSION.md` — **pending/unverified**
+- [x] Keep `demo-video.mp4` at repo root (~4.8 MB); do not add more large binaries

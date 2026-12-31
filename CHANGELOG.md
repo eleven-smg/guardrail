@@ -62,8 +62,8 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - `scripts/e2e-demo.mjs`: self-contained end-to-end run with fresh ephemeral identities (Friendbot + TUSD faucet), 9 beats, 17 confirmed txs + 7 rejected simulations, writes `deployments/e2e-result.json`; refuses non-testnet passphrase/network.
 - Root npm scripts: `dev`, `dev:server`, `build`, `preview`, `test`, `typecheck`, `test:contracts`, `build:wasm`, `deploy`, `smoke`, `e2e`, `verify`.
 - `scripts/deploy.mjs` (`npm run deploy`): reproducible testnet deploy from repo-local `.stellar` identities; default `--dry-run` validates wasm (27,596 bytes, sha256 `99ca93a3…`) and the `deployer` identity and prints the exact Stellar CLI command without changing files; `--execute` requires `STELLAR_DEPLOY_OK=1`, backs up and updates `deployments/testnet.json`, and runs a read-only `version()` check. Dry run verified 2026-12-29.
-- `scripts/verify.mjs` (`npm run verify`): read-only judge verification with `--offline` mode; checks runtime, deployment metadata and tx hashes, smoke/e2e result files, app `deployments.json` consistency, wasm sha256, and (live) RPC health, `version()`, `stats()`, token decimals, recorded e2e tx status and hosted app URL. Verified 2026-12-29: `--offline` PASS 7 / FAIL 0 / SKIP 6; live run passed all network checks (RPC healthy, version `guardrail-1.0.0`, token decimals 7, 3/3 e2e txs SUCCESS, app URL HTTP 200) with only a shell-specific `npm`-on-PATH runtime check failing.
-- GitHub Actions: `.github/workflows/ci.yml` with 4 jobs (contracts test + wasm build, sdk, server, app) and `.github/workflows/contracts.yml` for contract-path changes.
+- `scripts/verify.mjs` (`npm run verify`): read-only judge verification with `--offline` mode; checks runtime, deployment metadata and tx hashes, smoke/e2e result files, app `deployments.json` consistency, wasm sha256, and (live) RPC health, `version()`, `stats()`, token decimals, recorded e2e tx status and hosted app URL. Verified 2026-12-31: `--offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s); live PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s; ledger 6538012, version `guardrail-1.0.0`, stats 37/28/24, token decimals 7, 3/3 e2e txs SUCCESS, app URL HTTP 200).
+- GitHub Actions: `.github/workflows/ci.yml` with 4 jobs (contracts test + wasm build via Stellar CLI, sdk, server, app) and `.github/workflows/contracts.yml` for contract-path changes; both install Stellar CLI 30.1.0 for the wasm build.
 
 ### Fixes and hardening (since initial scaffold)
 
@@ -77,6 +77,18 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - SDK separates Guardrail and TUSD error namespaces so token failures inside `fund_policy`/`spend`/`withdraw`/`revoke_policy` are not misread as Guardrail errors.
 - E2E read-only simulations use a funded admin source account (`readSource`).
 
+### UX hardening, docs audit and CI fix (2026-12-31)
+
+- **Dashboard faucet:** **Get test USDC** button mints 10,000 TUSD to the active signer (60 s per-address cooldown), records a `faucet` activity entry, and surfaces errors as toasts.
+- **Mobile navigation:** bottom nav includes **About** (and the shortened **Subs** label) so every view is reachable on mobile.
+- **Plan controls:** Subscriptions has a merchant-signed **Pause/Activate** toggle per plan; Subscribe is disabled on paused plans.
+- **Checkout:** stale contract verdict resets when spender, policy, merchant or amount changes; human-readable contract/network error messages; per-action busy guards.
+- **Edit policy:** the **Spender** dropdown is disabled and explained (the subject is fixed at creation).
+- **Landing:** the `v1.0.0` link opens the GitHub repo (hidden below the `sm` breakpoint).
+- **CI fix:** `.github/workflows/ci.yml` and `.github/workflows/contracts.yml` install Stellar CLI 30.1.0 and build via `npm run build:wasm` (`stellar contract build`); `package.json` `build:wasm` updated accordingly. Prior GitHub Actions runs (`fc83d9c`, `a21821c`, `4d49d6c`) passed sdk/server/app and failed only the contracts wasm build.
+- **Docs/trackers audited against shipped code and 2026-12-31 evidence:** README, SUBMISSION, FEATURE-GUIDE, DEMO_SCRIPT, DONE, ROADMAP, QUEUE, STATE, PROGRESS. DoraHacks upload is marked unverified, not claimed.
+- **Verification re-run 2026-12-31:** contract 47/47, SDK 115/115, server 27/27, typecheck clean, `vite build` 678 modules; `verify --offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s); live `verify` PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s, ledger 6538012, stats 37/28/24, 25 TUSD volume, app HTTP 200); `deploy --dry-run` matches 27,596-byte wasm sha256 `99ca93a3…`; local `stellar contract build` reproduces it.
+
 ### Documentation
 
 - `README.md`: pitch, live links, contract IDs, proof tables (E2E, smoke, browser-verified), architecture diagram, features, 5-minute Judge Mode walkthrough, local run instructions, error codes, security and limitations, repo layout, tests/CI, roadmap, license.
@@ -89,9 +101,9 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 
 ### Known issues / not yet done in 1.0.0
 
-- Judge Mode cold-seed `<60 s` verification after pipelining is still pending (`ROADMAP.md` P4-T5 PARTIAL); Landing copy says "about 30 seconds" while measured cold seeds were 61 s and 90 s before pipelining.
-- CI workflows are written but have not yet been run on GitHub Actions (P6-T2 PARTIAL).
-- Dead/inert controls: Landing `v1.0.0` link; edit-policy Spender dropdown (contract `update_policy` cannot change subject); no UI for plan edit/deactivate (`update_plan`), no UI for admin `set_paused`; mobile nav has no About entry; `faucet` activity kind is unused.
+- Judge Mode cold-seed `<60 s` is **not met**: `deployments/cold-seed-result.json` measured **92.27 s** end-to-end (85.2 s click to `seededAt`) under parallel load on 2026-12-29; a single 2026-12-31 spot check reached `seededAt` in 57.3 s (local preview, headless Chrome) but is not a full repeated acceptance run (`ROADMAP.md` P4-T5 PARTIAL). Idempotent resume and Reset demo are verified.
+- CI workflows have run on GitHub Actions: runs on `fc83d9c`, `a21821c` and `4d49d6c` passed sdk/server/app and failed the contracts wasm build (`soroban-sdk 30.1` requires Stellar CLI v30 for wasm targets). The workflow fix installs Stellar CLI 30.1.0 and builds via `stellar contract build`; see the latest Actions run for the result.
+- Remaining UI gaps: edit-policy Spender dropdown is disabled (contract `update_policy` cannot change subject); no UI to edit a plan's name/price/period (`update_plan` exists in contract + SDK; Pause/Activate toggles `active`); no UI for admin `set_paused`; only DemoShop is a signable merchant.
 - Server REST API is not consumed by the hosted app (`VITE_API_URL` loaded but unused).
-- Only DemoShop is a signable merchant; other merchants are allowlist targets only.
 - Embedded `localStorage` signer only; no Freighter/Wallet Kit or passkey support yet. Contracts are unaudited and testnet-only; TUSD is not real USDC.
+- DoraHacks BUIDL/video upload has not been verified from this workspace; `SUBMISSION.md` and `demo-video.mp4` are ready in the repository.

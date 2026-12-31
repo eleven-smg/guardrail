@@ -2,38 +2,39 @@
 
 Status legend: **DONE** (real evidence exists), **PARTIAL** (code/artifact exists, verification incomplete), **NOT DONE**, **BROKEN**.
 
-Last audited: 2026-12-29T14:34Z (before P4-T5 cold-seed re-verification).
+Last audited: 2026-12-31 (docs and trackers reconciled against shipped source, local test/build runs, live `verify`, and GitHub Actions history).
 
 | Phase | Task | Status | Artifact(s) | Verification evidence |
 | --- | --- | --- | --- | --- |
-| P0 | P0-T1 Bootstrap repo + planning files | DONE | MAP.md, QUEUE.json, STATE.json, PROGRESS.md, DECISIONS.md, BACKLOG.md, SUBMISSION.md | Repo initialized, trackers maintained each task |
-| P1 | P1-T1 Rust workspace + wasm build | DONE | contracts/guardrail, contracts/dusdc | wasm32v1-none release build; 27596-byte guardrail.wasm |
-| P1 | P1-T2 Testnet deploy TUSD + guardrail | DONE | deployments/testnet.json | guardrail `CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL` deploy tx `983f456b...`; TUSD `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ` deploy tx `7fa73471...` |
-| P2 | P2-T1 Policy module + tests | DONE | contracts/guardrail/src/policy.rs, errors.rs, storage.rs, test.rs | 47/47 host tests pass |
-| P2 | P2-T2 Subscription module + tests | DONE | contracts/guardrail/src/subscription.rs | 47/47 host tests pass incl. NotDue, pause/cancel, price hike, token mismatch |
-| P2 | P2-T3 Redeploy + on-chain smoke | DONE | scripts/smoke.mjs, deployments/smoke-result.json | 9 real SUCCESS txs + 4 rejected simulations (#11/#13/#23/#19) on testnet |
-| P3 | P3-T1 TypeScript SDK | DONE | sdk/src/*, sdk/test/* | 115/115 vitest tests; tsc clean; error namespace remap |
-| P3 | P3-T2 Backend indexer + REST API | DONE | server/src/indexer.ts, index.ts, routes.ts | 27/27 server vitest tests; GET /api/health verified |
+| P0 | P0-T1 Bootstrap repo + planning files | DONE | MAP.md, QUEUE.json, STATE.json, PROGRESS.md, DECISIONS.md, BACKLOG.md, SUBMISSION.md | Repo initialized; trackers maintained through v1.0.0 and 2026-12-31 audit |
+| P1 | P1-T1 Rust workspace + wasm build | DONE | contracts/guardrail, contracts/dusdc | `stellar contract build` succeeds for both crates; guardrail.wasm 27,596 bytes sha256 `99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2` |
+| P1 | P1-T2 Testnet deploy TUSD + guardrail | DONE | deployments/testnet.json | guardrail `CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL` deploy tx `983f456b...`; TUSD `CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ` deploy tx `7fa73471...`; `version()` = `guardrail-1.0.0` verified live 2026-12-31 |
+| P2 | P2-T1 Policy module + tests | DONE | contracts/guardrail/src/policy.rs, errors.rs, storage.rs, test.rs | 47/47 host tests passed (re-run 2026-12-31) |
+| P2 | P2-T2 Subscription module + tests | DONE | contracts/guardrail/src/subscription.rs | 47/47 host tests passed incl. NotDue, pause/cancel, price hike, token mismatch |
+| P2 | P2-T3 Redeploy + on-chain smoke | DONE | scripts/smoke.mjs, deployments/smoke-result.json | 9 real SUCCESS txs + 4 rejected simulations (#11/#13/#23/#19) on testnet (recorded 2026-12-29) |
+| P3 | P3-T1 TypeScript SDK | DONE | sdk/src/*, sdk/test/* | 115/115 vitest tests (re-run 2026-12-31); tsc clean; error namespace remap |
+| P3 | P3-T2 Backend indexer + REST API | DONE | server/src/indexer.ts, index.ts, routes.ts | 27/27 server vitest tests (re-run 2026-12-31); GET /api/health covered |
 | P3 | P3-T3 Backend faucet + relayer | DONE | server/src/faucet.ts, relayer.ts | 27/27 tests incl. signature-preserving fee-bump relayer |
-| P4 | P4-T1 Frontend shell + signer + chain layer | DONE | app/src/App.tsx, lib/store.ts, lib/chain.ts, components/* | Fresh vite build 678 modules; tsc clean; live testnet reads in browser |
-| P4 | P4-T2 Owner dashboard | DONE | app/src/pages/Dashboard.tsx, components/PolicyCard.tsx, PolicyFormModal.tsx | Pause/resume/create/edit/top-up/withdraw/revoke verified in browser with real testnet tx hashes (PROGRESS 2026-12-29) |
+| P4 | P4-T1 Frontend shell + signer + chain layer | DONE | app/src/App.tsx, lib/store.ts, lib/chain.ts, components/* | Typecheck clean; `vite build` 678 modules (re-run 2026-12-31); live testnet reads in browser |
+| P4 | P4-T2 Owner dashboard | DONE | app/src/pages/Dashboard.tsx, components/PolicyCard.tsx, components/ui.tsx | Pause/resume/create/edit/top-up/withdraw/revoke + Get test USDC source verified; prior browser tx evidence in PROGRESS (2026-12-29) |
 | P4 | P4-T3 Subject view + spend log | DONE | app/src/pages/Allowance.tsx, Activity.tsx | Remaining shown from chain; Stellar Expert testnet tx links verified in browser |
-| P4 | P4-T4 Merchant checkout + subscriptions | DONE | app/src/pages/Checkout.tsx, Subscriptions.tsx | Allowed spend tx, over-cap #11 reject, non-allowlisted #13 reject, charge tx, NotDue #19 reject, pause/resume/cancel, plan publish+subscribe verified |
-| P4 | P4-T5 Judge Mode one-click seed | PARTIAL | app/src/lib/seed.ts, app/src/pages/Landing.tsx | Reset + idempotent resume verified; cold seed succeeded (61s/90s) before pipelining; pipelined parent-create/kid-funded code built, <60s cold run verification pending |
+| P4 | P4-T4 Merchant checkout + subscriptions | DONE | app/src/pages/Checkout.tsx, Subscriptions.tsx | Allowed spend tx, over-cap #11 reject, non-allowlisted #13 reject, charge tx, NotDue #19 reject, pause/resume/cancel, plan publish+subscribe verified; plan Pause/Activate added in a21821c and source-verified 2026-12-31 |
+| P4 | P4-T5 Judge Mode one-click seed | PARTIAL | app/src/lib/seed.ts, app/src/pages/Landing.tsx | Cold seed on live app verified (`deployments/cold-seed-result.json`, 2026-12-29): 10 confirmed txs, 11 activity entries, 0 page errors, idempotent reload, working Reset. Recorded time **92.27 s** end-to-end (85.2 s click→seededAt) under parallel load, above `<60 s`; a single 2026-12-31 fresh-browser spot check reached `seededAt` in 57.3 s (local preview, headless Chrome) but is not a full repeated acceptance run. Acceptance `<60 s` NOT met yet. |
 | P5 | P5-T1 End-to-end integration pass | DONE | scripts/e2e-demo.mjs, deployments/e2e-result.json | `node scripts/e2e-demo.mjs` passed 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed txs, 7 rejected simulations (#11/#13/#8/#19/#18/#17/#9); policies #19/#20/#21, plan #14, subscription #14 |
-| P5 | P5-T2 Bug bash + UX hardening | NOT DONE | app/src | Need mobile check, dead-control fixes, human-readable error copy review |
-| P6 | P6-T1 Contract test coverage expansion | DONE | contracts/guardrail/src/test.rs | 47/47 tests (>=30); wasm 27596 bytes sha256 `99ca93a3...` matches deployed bytecode |
-| P6 | P6-T2 CI workflow | PARTIAL | .github/workflows/ci.yml | 4 jobs written (contracts/sdk/server/app); YAML validation + first GitHub Actions run pending |
-| P6 | P6-T3 README, SUBMISSION, docs | NOT DONE | README.md, SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html | README stub, SUBMISSION has TBDs, docs/tour missing |
-| P6 | P6-T4 Publish repo + live link | PARTIAL | GitHub repo eleven-smg/guardrail | Branch pushed to origin; live link not yet published/verified |
-| P7 | P7-T1 Demo video script + recording | NOT DONE | DEMO_SCRIPT.md (missing), docs/ video (missing) | Must write script, record real demo, upload to DoraHacks |
-| P8 | P8-T1 Judge verification | NOT DONE | scripts/verify.mjs (missing), scripts/deploy.mjs (missing) | Need clean-clone verification and one-command verify |
-| P8 | P8-T2 Release tag + backlog triage | NOT DONE | CHANGELOG.md, git tag v1.0.0 | Tag/CHANGELOG missing |
-| P8 | DONE.md + DoraHacks BUIDL | NOT DONE | DONE.md (do not create until all tasks done), DoraHacks submission | Submit/edit BUIDL with repo, live URL, video, contract IDs/tx hashes |
+| P5 | P5-T2 Bug bash + UX hardening | DONE | app/src | Committed a21821c: Dashboard **Get test USDC** faucet (`kind:'faucet'`), per-policy busy states, edit-mode Spender disabled, plan Pause/Activate, Checkout stale-verdict reset + human-readable errors, mobile bottom nav includes About, Subscriptions short label "Subs". Source-verified 2026-12-31; typecheck/build clean. (New controls not separately browser-clicked in the 2026-12-31 docs pass.) |
+| P6 | P6-T1 Contract test coverage expansion | DONE | contracts/guardrail/src/test.rs | 47/47 tests (>=30) re-run 2026-12-31; wasm 27,596 bytes sha256 `99ca93a3...` matches deployed bytecode |
+| P6 | P6-T2 CI workflow | PARTIAL | .github/workflows/ci.yml, .github/workflows/contracts.yml, package.json | 4 jobs (contracts/sdk/server/app). GitHub Actions runs on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`) passed sdk/server/app and failed only contracts at **Build release wasm** (`soroban-sdk 30.1` needs Stellar CLI v30). Fix on working tree; NOT YET COMMITTED. Local `stellar contract build` succeeds and matches 27,596-byte wasm. **Pending**: commit and push for green GitHub Actions run. |
+| P6 | P6-T3 README, SUBMISSION, docs | DONE | README.md, SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html, DEMO_SCRIPT.md, CHANGELOG.md | All written and reconciled to shipped source + 2026-12-31 evidence; stale claims removed (DoraHacks upload marked unverified, dead-control list corrected, verify/CI status updated). Tour verified in Playwright earlier: 9 slides, arrow-key nav, no external requests/errors. |
+| P6 | P6-T4 Publish repo + live link | DONE | README.md, GitHub repo eleven-smg/guardrail, GitHub Pages | Repo public on `orbit/guardrail-v1`; hosted app https://glorybuilds.github.io/guardrail/ HTTP 200 verified 2026-12-31 via `scripts/verify.mjs` and direct check; bundle contains Get test USDC + mobile About nav |
+| P7 | P7-T1 Demo video script + recording | DONE | DEMO_SCRIPT.md, demo-video.mp4 | `demo-video.mp4` committed (4,804,619 bytes; 104.588 s; 1920x1080; H.264+AAC; 11 narrated scenes), verified with ffprobe/frame inspection. DoraHacks upload tracked separately below and remains unverified. |
+| P8 | P8-T1 Judge verification | PARTIAL | scripts/verify.mjs, scripts/deploy.mjs, README.md | 2026-12-31: `verify --offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s); live `verify` PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s; ledger 6538012, stats 37/28/24); `deploy --dry-run` matches 27,596-byte wasm, no files changed; contract 47/47, sdk 115/115, server 27/27, typecheck + build pass. **Pending**: clean-clone cold verification (fresh clone, install, test, verify) not yet recorded. |
+| P8 | P8-T2 Release tag + backlog triage | DONE | CHANGELOG.md, git tag v1.0.0, DONE.md, BACKLOG.md | `v1.0.0` tag exists (release commit `4d49d6c`); CHANGELOG/DONE/PROGRESS updated; working tree docs/CI corrections pending final commit |
+| P8 | DONE.md + DoraHacks BUIDL | PARTIAL | DONE.md, SUBMISSION.md, demo-video.mp4 | DONE.md written and audited 2026-12-31; SUBMISSION.md and video ready in repo. **DoraHacks BUIDL/video upload is external and NOT verified from this workspace — do not claim uploaded.** |
 
-## Remaining gaps (audit 2026-12-29, updated 16:05Z)
-- P4-T5 cold-seed <60s verification with pipelined seed.
-- P5-T2 UX hardening (dead controls, mobile nav, error copy).
-- P6-T2 CI workflow; P6-T3 docs/FEATURE-GUIDE/tour; P6-T4 Pages live link.
-- P7 DEMO_SCRIPT.md + real recorded demo video.
-- P8 scripts/verify.mjs, scripts/deploy.mjs, clean-clone verification, CHANGELOG, tag, DONE.md, DoraHacks submission.
+## Remaining gaps (audit 2026-12-31)
+
+- **P4-T5** cold-seed `<60 s` acceptance not met in recorded evidence (92.27 s; single 57.3 s spot check not a full repeated run). Idempotent resume + Reset verified.
+- **P6-T2** CI workflow fix committed; need a green GitHub Actions run (prior runs failed only at the contracts wasm build step).
+- **P8-T1 residual** clean-clone cold verification not recorded (all checks passed in the existing workspace 2026-12-31).
+- **DoraHacks upload** BUIDL/video not verified — external manual action required.
+- Product gaps (intentional/roadmap): no Freighter/Wallet Kit/passkey signer; no UI for plan name/price/period edit, admin `set_paused`, or policy subject change; server API not consumed by hosted app; only DemoShop is a signable merchant; testnet only / unaudited / TUSD not real USDC.

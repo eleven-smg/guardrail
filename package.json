@@ -17,7 +17,7 @@
     "test": "npm run test -w @guardrail/sdk && npm run test -w @guardrail/server",
     "typecheck": "npm run typecheck -w @guardrail/sdk && npm run typecheck -w @guardrail/server && npm run typecheck -w @guardrail/app",
     "test:contracts": "cargo test --workspace",
-    "build:wasm": "cargo build --workspace --target wasm32v1-none --release",
+    "build:wasm": "stellar contract build --manifest-path contracts/guardrail/Cargo.toml --package guardrail --profile release && stellar contract build --manifest-path contracts/dusdc/Cargo.toml --package dusdc --profile release",
     "deploy": "node scripts/deploy.mjs",
     "smoke": "node scripts/smoke.mjs",
     "e2e": "node scripts/e2e-demo.mjs",

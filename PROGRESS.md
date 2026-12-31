@@ -83,7 +83,37 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - Trackers: QUEUE P4-T2..P4-T4 = done -> **13/23 done (56.5%)**; P4-T5 todo pending <60s verification; P5-T1..P8-T2 todo.
 
 ## 2026-12-29 16:05Z — P5-T1 e2e pass, P6-T1 closed, CI workflow added
+
+- \node scripts/e2e-demo.mjs PASSED 2026-12-29T15:58:13Z against Stellar testnet: 9/9 beats, 17 confirmed txs, 7 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, PolicyPaused #8, NotDue #19, SubscriptionPaused #18, SubscriptionInactive #17, PolicyRevoked #9). Policies #19/#20/#21, plan #14, subscription #14. Result in deployments/e2e-result.json. Fixed read source in script to use funded admin account (readSource) so read-only simulation has a valid source account.
+- Added .github/workflows/ci.yml with 4 jobs (contracts test + wasm, sdk, server, app).
+- P6-T1 closed in QUEUE (47/47 contract tests, wasm 27596 bytes sha256 99ca93a3...).
+
+## 2026-12-31 Docs pass + CI fix verification
+
+- Re-ran `npm run typecheck`: clean across sdk/server/app.
+- Re-ran `npm test -w @guardrail/sdk -w @guardrail/server`: SDK 115/115 passed, server 27/27 passed (isolated re-run; one combined run hit a 5 s `/api/health` timeout under parallel load).
+- Re-ran `npm run build`: 678 modules, bundle hash matches live GitHub Pages.
+- Re-ran `node scripts/verify.mjs --offline`: PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s).
+- Re-run `node scripts/verify.mjs` live: PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s; ledger 6538012, stats 37/28/24, 25 TUSD volume).
+- Re-ran `node scripts/deploy.mjs --dry-run`: wasm 27,596 bytes sha256 `99ca93a3…` matches, no files changed.
+- Verified `npm run build:wasm` with Stellar CLI 30.1.0 (`stellar contract build`): produces matching 27,596-byte wasm for both guardrail and dusdc crates.
+- Committed CI workflow fix: `.github/workflows/ci.yml` and `.github/workflows/contracts.yml` now install Stellar CLI 30.1.0 and use `npm run build:wasm`; `package.json` `build:wasm` updated. Prior GitHub Actions runs (`fc83d9c`, `a21821c`, `4d49d6c`) passed sdk/server/app and failed only contracts at wasm build. Fix pending green GitHub Actions run.
+- Audited `docs/FEATURE-GUIDE.md` against shipped code: mobile About nav confirmed, Get test USDC faucet confirmed, plan Pause/Activate confirmed, stale verdict reset confirmed, human-readable errors confirmed, cold-seed 92.27s measured, v1.0.0 link verified as live GitHub anchor.
+- Updated `README.md`, `SUBMISSION.md`, `CHANGELOG.md`, `DONE.md` to match 2026-12-31 evidence (live URL HTTP 200, latest test counts, cold-seed timing clarification, CI status).
+- QUEUE: P6-T2 still `PARTIAL` (pending GitHub Actions green run), P8-T1 cold-clone verification still `PARTIAL`, DoraHacks upload `PARTIAL` (external), P4-T5 `PARTIAL` (cold-seed 92.27s > 60s).
+
+## 2026-12-29 16:05Z — P5-T1 e2e pass, P6-T1 closed, CI workflow added
 - 
 ode scripts/e2e-demo.mjs PASSED 2026-12-29T15:58:13Z against Stellar testnet: 9/9 beats, 17 confirmed txs, 7 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, PolicyPaused #8, NotDue #19, SubscriptionPaused #18, SubscriptionInactive #17, PolicyRevoked #9). Policies #19/#20/#21, plan #14, subscription #14. Result in deployments/e2e-result.json. Fixed read source in script to use funded admin account (readSource) so read-only simulation has a valid source account.
 - Added .github/workflows/ci.yml with 4 jobs (contracts test + wasm, sdk, server, app).
 - P6-T1 closed in QUEUE (47/47 contract tests, wasm 27596 bytes sha256 99ca93a3...).
+
+## 2026-12-31 - Final docs/CI audit (verified)
+
+- Re-ran in workspace: contract host tests 47/47; SDK vitest 115/115; server vitest 27/27 on an isolated re-run (one combined run hit a 5 s `/api/health` timeout under parallel load); `npm run typecheck` clean; `npm run build` 678 modules.
+- `node scripts/verify.mjs --offline` -> **PASS 7, FAIL 0, WARN 0, SKIP 6 (21.0 s)**. Live `node scripts/verify.mjs` -> **PASS 13, FAIL 0, WARN 0, SKIP 0 (31.0 s)**: RPC healthy ledger 6538012; `version()` = `guardrail-1.0.0`; `stats()` policies 37 / plans 28 / subscriptions 24 / volume 25 TUSD; token decimals 7; 3/3 recorded e2e tx SUCCESS; wasm sha256 match; hosted app URL HTTP 200.
+- `node scripts/deploy.mjs --dry-run`: validates 27,596-byte wasm sha256 `99ca93a3...` and repo-local deployer, no files changed. Local `stellar contract build` for guardrail + dusdc succeeds; guardrail.wasm remains 27,596 bytes sha256 `99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2`.
+- Git history / GitHub Actions: runs `52564112671` (fc83d9c), `52593378923` (a21821c), `52943236251` (4d49d6c) all passed SDK/Server/App and failed only the Contracts job at **Build release wasm** because soroban-sdk 30.1 requires Stellar CLI v30 (`STELLAR_CLI_VERSION`) for wasm targets. Root cause confirmed locally; `.github/workflows/ci.yml` and `.github/workflows/contracts.yml` fixed to install stellar-cli 30.1.0 and run `npm run build:wasm` (`stellar contract build`); package.json updated.
+- Docs audit against shipped source 2026-12-31: Dashboard **Get test USDC** faucet exists (`claimFaucet`, `kind: 'faucet'`, 10,000 TUSD to active signer, 60 s cooldown); mobile bottom nav includes **About** (Subscriptions label `Subs`); Landing `v1.0.0` is a real link to https://github.com/eleven-smg/guardrail (hidden below `sm`); Subscriptions has plan Pause/Activate; Checkout resets stale verdict; edit-policy Spender dropdown is disabled. Corrected stale README/SUBMISSION/FEATURE-GUIDE/CHANGELOG/DEMO_SCRIPT/DONE claims (DoraHacks upload unverified, old verify PASS 12/FAIL 1, old dead-control list, false pull-only CI claim).
+- Trackers reconciled: ROADMAP P5-T2/P6-T3/P6-T4/P7-T1/P8-T2 DONE with evidence; P4-T5 PARTIAL/todo (recorded 92.27 s; single 2026-12-31 spot check 57.3 s, not repeated acceptance run); P6-T2 PARTIAL pending green CI run; P8-T1 PARTIAL pending clean-clone cold verification; DoraHacks upload NOT DONE/unverified. QUEUE: 23 tasks total - 20 done, P4-T5 todo, P6-T2 partial, P8-T1 partial. STATE updated from stale v0.5/P4.
+- Not verified / remaining: green CI run after push (being checked next), clean-clone cold verification, repeated cold-seed `<60 s` run, DoraHacks upload.

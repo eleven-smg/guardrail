@@ -10,7 +10,7 @@ Deployed and tested on **Stellar Testnet** only. The demo token is **Test USDC (
 
 - **Live app (Stellar Testnet):** <https://glorybuilds.github.io/guardrail/> (verified HTTP 200, title "Guardrail - spending rules for smart accounts")
 - **Repository:** <https://github.com/eleven-smg/guardrail> (branch `orbit/guardrail-v1`)
-- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; also uploaded to DoraHacks)
+- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; DoraHacks upload not verified from this workspace)
 - **Hackathon submission:** [`SUBMISSION.md`](SUBMISSION.md)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour (self-contained, opens by double-click):** [`docs/tour/onboarding.html`](docs/tour/onboarding.html)
@@ -135,12 +135,13 @@ Recorded in [`PROGRESS.md`](PROGRESS.md):
 - **24 typed error codes** — stable numbering, part of the public API, mirrored in SDK and UI.
 - **SDK** — `GuardrailClient` / `TokenClient`, scval codec, amount helpers, Guardrail vs TUSD error namespaces, sequence-safe account cache.
 - **Judge Mode app** — zero-install, four browser-generated testnet identities (Ada/parent, Maya/teen, DemoShop/merchant, Scout/AI agent), Friendbot funding, TUSD mint, 3 policies, $85 of vaults, 2 plans, 2 subscriptions, 8-step progress, idempotent resume.
-- **Owner Dashboard** — summary stats, policy cards with spend progress and vault balance, Top up, Withdraw all, Pause/Resume, Edit rules, Revoke & refund, New policy, Blocked attempts, On-chain proof.
+- **Owner Dashboard** — summary stats, policy cards with spend progress and vault balance, **Get test USDC** faucet button (mints 10,000 TUSD to the active signer, 60 s per-address cooldown, records a `faucet` activity entry), Top up, Withdraw all, Pause/Resume, Edit rules, Revoke & refund, New policy, Blocked attempts, On-chain proof.
 - **Allowance view** — remaining budget ring, vault/per-purchase/spent stats, allowlist and expiry chips, additional policies, recent purchases, plain-language "what you can do".
-- **Checkout** — pay as Maya or Scout, 4 merchant tiles with allowlist indicators, amount presets, **Check against the contract** (simulation-only, exact error code), Pay (real tx), Quick attacks ($75 over cap, Corner Store, $999), paying-as info card.
-- **Subscriptions page** — merchant plans with subscriber counts, publish plan, subscribe modal filtered to eligible policies, subscriptions list with due/active/paused/cancelled status, Charge now, pause/resume/cancel, recent charges.
+- **Checkout** — pay as Maya or Scout, 4 merchant tiles with allowlist indicators, amount presets, **Check against the contract** (simulation-only, exact error code + hint), stale verdict reset when spender/policy/merchant/amount changes, Pay (real tx), Quick attacks ($75 over cap, Corner Store, $999), human-readable contract/network errors, paying-as info card.
+- **Subscriptions page** — merchant plans with subscriber counts, publish plan, **Pause/Activate** plan toggle (merchant-signed `update_plan`; Subscribe disabled on paused plans), subscribe modal filtered to eligible policies, subscriptions list with due/active/paused/cancelled status, Charge now, pause/resume/cancel, recent charges.
 - **Activity** — session list with confirmed/rejected filters, kind chips, simulation chips, error badges, Stellar Expert links, live chain volume and totals.
-- **About & contracts** — contract IDs with copy/explorer links, network + version, session actors with balances, Reset demo, enforcement explainer, all 24 error codes.
+- **About & contracts** — contract IDs with copy/explorer links, network + version, session actors with balances, Reset demo, enforcement explainer, all 24 error codes. Reachable from the desktop sidebar and the mobile bottom nav (`About`).
+- **Responsive shell** — desktop sidebar and mobile bottom nav with Policies, Allowance, Checkout, Subs (Subscriptions), Activity and About; Landing `v1.0.0` links to the GitHub repository.
 - **Optional backend** — Fastify REST API, contract event decoder, prepared-XDR faucet with 60 s cooldown, signature-preserving fee-bump relayer.
 
 For every control with click paths, defaults, limits, and the honest list of dead/unwired controls, see [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md).
@@ -150,13 +151,13 @@ For every control with click paths, defaults, limits, and the honest list of dea
 ## Five-minute Judge Mode walkthrough
 
 1. **Landing** (`/`) — read what gets created; click **Launch Judge Mode** (or **Continue with Judge Mode** if demo keys exist). Watch the eight setup steps finish, then the app opens **Policies**.
-2. **Policies** (`#/dashboard`) — three seeded policies: *Maya — weekly allowance* ($10/purchase, $20/week, DemoShop only, $40 vault), *Maya — book budget* ($15/purchase, $25/month, DemoShop + BookNook, $25 vault), *Scout — API budget* ($2/purchase, $20/month, any merchant, $20 vault). Try **New policy**, **Top up**, withdraw (icon), pause/resume, edit (gear), or revoke (trash → confirm). Each confirmed action gives a Stellar Expert link; rejected attempts appear under **Blocked attempts**.
+2. **Policies** (`#/dashboard`) — three seeded policies: *Maya — weekly allowance* ($10/purchase, $20/week, DemoShop only, $40 vault), *Maya — book budget* ($15/purchase, $25/month, DemoShop + BookNook, $25 vault), *Scout — API budget* ($2/purchase, $20/month, any merchant, $20 vault). Try **Get test USDC** (mints to the active signer; 60 s cooldown), **New policy**, **Top up**, withdraw (icon), pause/resume, edit (gear), or revoke (trash → confirm). Each confirmed action gives a Stellar Expert link; rejected attempts appear under **Blocked attempts**.
 3. **Allowance** (`#/allowance`) — remaining period budget ring read live from chain, per-purchase limit, vault balance, allowlist, expiry, recent purchases. Switch the active signer to Scout to see the agent's view.
 4. **Checkout** (`#/checkout`) — as Maya buy from **DemoShop**, amount **$8**, click **Check against the contract** (green Allowed), then **Pay 8 USDC** (real tx; vault drops). Use **Quick attacks** → **Over the per-purchase cap** ($75) → Check → red `Error #11 · OverPerTxCap`; **Merchant not on allowlist** (Corner Store) → `Error #13 · MerchantNotAllowed`.
-5. **Subscriptions** (`#/subscriptions`) — seeded plans *DemoShop Pro* ($5/month) and *DemoShop Plus* ($9/month); subscriptions both "due now". **Charge now** on DemoShop Pro succeeds once; a second immediate **Charge now** rejects `NotDue #19`. Pause → charge rejects `SubscriptionPaused #18`; resume; cancel → future charges `SubscriptionInactive #17`. Publish a **New plan** and subscribe from an eligible policy.
+5. **Subscriptions** (`#/subscriptions`) — seeded plans *DemoShop Pro* ($5/month) and *DemoShop Plus* ($9/month); subscriptions both "due now". Pause/Activate a plan, **Charge now** on DemoShop Pro succeeds once; a second immediate **Charge now** rejects `NotDue #19`. Pause → charge rejects `SubscriptionPaused #18`; resume; cancel → future charges `SubscriptionInactive #17`. Publish a **New plan** and subscribe from an eligible policy.
 6. **Pause / revoke** (back on **Policies**) — pause a policy, try a purchase → `PolicyPaused #8`; resume restores it. **Revoke** refunds the remaining vault and is terminal; future spends reject `PolicyRevoked #9`.
 7. **Activity** (`#/activity`) — filter **All / Confirmed / Rejected / Purchases / Subscriptions**. Confirmed rows link to Stellar Expert; rejected rows show the contract error code and a "simulation" chip.
-8. **About & contracts** (`#/about`) — contract IDs, network, version, session actors and balances, all 24 error codes, and **Reset demo / clear browser keys**.
+8. **About & contracts** (`#/about`) — reachable from the desktop sidebar or the mobile bottom-nav **About** item: contract IDs, network, version, session actors and balances, all 24 error codes, and **Reset demo / clear browser keys**.
 
 ---
 
@@ -180,8 +181,10 @@ Contracts:
 . .\scripts\env.ps1                                    # Windows: repo-local Rust toolchain
 cargo test -p guardrail --target x86_64-pc-windows-gnu --lib   # 47/47 host tests
 npm run test:contracts                                 # cargo test --workspace
-npm run build:wasm                                     # cargo build --workspace --target wasm32v1-none --release
+npm run build:wasm                                     # stellar contract build (requires Stellar CLI v30.0.0+)
 ```
+
+`npm run build:wasm` requires Stellar CLI v30.0.0+; the repo-local Rust toolchain alone is not enough because soroban-sdk 30.1 refuses a bare `cargo build` for wasm without `STELLAR_CLI_VERSION`.
 
 Live testnet scripts:
 
@@ -218,7 +221,7 @@ node scripts/verify.mjs             # local + live testnet checks
 - Local checks: Node/npm runtime, `deployments/testnet.json` fields and 64-hex deploy hashes, recorded smoke (9 txs/4 rejections) and e2e (9 beats/17 txs/7 rejections) result files, `app/src/deployments.json` matches `testnet.json`, wasm artifact sha256 matches recorded deployment.
 - Live checks (unless `--offline`): RPC `getHealth`, contract `version()` = `guardrail-1.0.0`, `stats()`, token `decimals()` = 7, recorded e2e tx hashes are SUCCESS, and the hosted app URL is reachable (warning only if unreachable).
 - Flags: `--offline`, `--help`; env `GUARDRAIL_RPC_URL` overrides RPC; exit code 0 if no check FAILed (WARN/SKIP allowed), 1 otherwise.
-- Recorded 2026-12-29 in this workspace: `--offline` → **PASS 7, FAIL 0, SKIP 6** (4.0 s); live run passed all network checks (RPC healthy ledger 6509584, version `guardrail-1.0.0`, `stats()` policies 34 / plans 26 / subscriptions 22 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, app URL HTTP 200), with only the runtime `npm on PATH` check failing in that particular shell (PASS 12, FAIL 1).
+- Recorded 2026-12-31 in this workspace: `--offline` → **PASS 7, FAIL 0, WARN 0, SKIP 6** (21.0 s); live run → **PASS 13, FAIL 0, WARN 0, SKIP 0** (31.0 s): RPC healthy (ledger 6538012), version `guardrail-1.0.0`, `stats()` policies 37 / plans 28 / subscriptions 24 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, app URL HTTP 200.
 
 ---
 
@@ -270,18 +273,19 @@ TUSD token errors are a separate namespace in the SDK: `1 NotAdmin`, `2 TokenInv
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Contract host tests | **47/47 passed** | `cargo test -p guardrail ... --lib`, recorded 2026-12-29 |
-| SDK tests (vitest) | **115/115 passed** (3 files) | `npm test`, re-run 2026-12-29 |
-| Server tests (vitest) | **27/27 passed** (2 files) | `npm test`, re-run 2026-12-29 |
-| Typecheck | Clean across sdk/server/app | `npm run typecheck` |
-| App production build | Passed, **678 modules** | `npm run build` |
+| Contract host tests | **47/47 passed** | `cargo test -p guardrail --target x86_64-pc-windows-gnu --lib`, re-run 2026-12-31 |
+| SDK tests (vitest) | **115/115 passed** (3 files) | `npm test`, re-run 2026-12-31 |
+| Server tests (vitest) | **27/27 passed** (2 files) | `npm test`, re-run 2026-12-31 (one combined run hit a 5 s timeout on `/api/health` under parallel load; isolated re-run passed 27/27) |
+| Typecheck | Clean across sdk/server/app | `npm run typecheck`, re-run 2026-12-31 |
+| App production build | Passed, **678 modules** | `npm run build`, re-run 2026-12-31 (same bundle hash as live Pages) |
 | Deployed bytecode | 27,596 bytes, sha256 `99ca93a3…` matches on-chain and HEAD build | `deployments/testnet.json`, `scripts/verify.mjs` |
-| On-chain smoke | 9 confirmed txs + 4 rejected simulations | `deployments/smoke-result.json` |
-| End-to-end demo | 9/9 beats, 17 confirmed txs + 7 rejected simulations | `deployments/e2e-result.json` |
-| `verify --offline` | PASS 7, FAIL 0, SKIP 6 | run 2026-12-29 in this workspace |
+| On-chain smoke | 9 confirmed txs + 4 rejected simulations | `deployments/smoke-result.json` (recorded 2026-12-29) |
+| End-to-end demo | 9/9 beats, 17 confirmed txs + 7 rejected simulations | `deployments/e2e-result.json` (recorded 2026-12-29) |
+| `verify --offline` | PASS 7, FAIL 0, WARN 0, SKIP 6 (21.0 s) | run 2026-12-31 in this workspace |
+| `verify` live | PASS 13, FAIL 0, WARN 0, SKIP 0 (31.0 s) | run 2026-12-31; ledger 6538012, stats 37/28/24, 25 TUSD volume, hosted app HTTP 200 |
 | Browser flows | Owner dashboard, Allowance, Checkout, Subscriptions, Activity, Judge Mode seed/resume/reset verified in Chrome against testnet | `PROGRESS.md` |
 
-CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. The workflow file is written, but its first GitHub Actions run and YAML validation had not been confirmed from this workspace at the time of writing.
+CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build via Stellar CLI + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. Three GitHub Actions runs exist on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`): the `sdk`, `server` and `app` jobs passed in all runs; the `contracts` job failed at **Build release wasm** because `soroban-sdk 30.1` requires Stellar CLI v30 for wasm targets. The workflow fix in the working tree installs Stellar CLI 30.1.0 and builds via `stellar contract build` (via `npm run build:wasm`); it is pending a green run on GitHub Actions (P6-T2).
 
 ---
 
@@ -290,14 +294,15 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 - **Testnet only.** No mainnet deployment, no audit, no real-money use. TUSD is a demo token with an open faucet.
 - **Embedded demo signer.** v1.0 generates ed25519 keys in the browser and stores them in `localStorage` (`guardrail.demo.v1`) — clearly labelled testnet-only. There is no Freighter/Wallet Kit adapter or WebAuthn passkey signer yet (roadmap).
 - **Hosted app has no backend in the path.** The app reads/writes Soroban RPC directly, so an unavailable server cannot break the demo. The Fastify API is tested independently and is **not** wired into the hosted app.
-- **Judge Mode cold-seed timing.** Landing copy says "about 30 seconds"; measured cold seeds were 61 s and 90 s before the pipelined seed rework, and a `<60 s` cold-run re-verification is still pending (`ROADMAP.md` P4-T5 PARTIAL). Reload/resume of an existing seed is fast and idempotent.
+- **Judge Mode cold-seed timing.** Landing copy says "about 30 seconds"; the recorded cold-seed run in `deployments/cold-seed-result.json` (2026-12-29, under parallel load) measured **92.27 s** end-to-end (85.2 s click to `seededAt`) with 10 confirmed txs, 11 activity entries, 0 page errors, idempotent reload, and working Reset demo. A single 2026-12-31 fresh-browser spot check on the local preview build reached `seededAt` in 57.3 s (headless Chrome), but that is not a full repeated acceptance run. The `<60 s` acceptance target remains **not met** (`ROADMAP.md` P4-T5 PARTIAL); reload/resume of an existing seed is fast and idempotent.
 - **Judge Mode depends on Friendbot.** If Friendbot rate-limits, seeding stops with an explicit error toast; wait a few seconds and retry — existing objects are reused.
-- **Dead / unwired UI controls.** Landing `v1.0.0` link is decorative (inert anchor); the edit-policy **Spender** dropdown does nothing because `update_policy` cannot change the subject; there is no UI to edit/deactivate a plan (`update_plan` exists on-chain/SDK) and no UI for admin `set_paused` (exercised by `smoke.mjs`); About has no mobile bottom-nav item (reachable via `#/about`); the Activity `faucet` kind label is unused; no standalone TUSD faucet button in the app; only DemoShop is a signable merchant (BookNook, WeatherAPI, Corner Store are allowlist targets only).
+- **Dead / unwired UI controls.** The edit-policy **Spender** dropdown is disabled (the subject is fixed at creation; `update_policy` cannot change it); there is no UI to edit a plan's name, price or billing period (Pause/Activate toggles `active`; `update_plan` accepts price/period in contract/SDK only) and no UI for admin `set_paused` (exercised by `smoke.mjs`); only DemoShop is a signable merchant (BookNook, WeatherAPI, Corner Store are allowlist targets only). The Landing `v1.0.0` link opens the GitHub repo; About is in the mobile bottom nav; the Dashboard **Get test USDC** button mints to the active signer and records a `faucet` activity entry.
 - **Signer behaviour.** Dashboard policy actions, vault top-up, subscription subscribe/pause/resume/cancel, and Reset always sign as Ada (parent); **Charge now** signs as DemoShop; Checkout signs as the chosen payer (Maya or Scout). The Subscribe modal shows a signer hint; other parent-signed actions do not.
 - **Session history is browser-local.** Confirmed/rejected counters, Blocked attempts, On-chain proof, and Activity rows are `localStorage` (newest 200 entries); rejected attempts are simulation-only reverts with no tx hash. Chain volume and on-chain totals are read live from the contract.
 - **UI conveniences with caveats.** Checkout "Empty the vault" ($999) hits `OverPerTxCap #11` first with default caps (per-tx check precedes balance); Withdraw is all-or-nothing in the UI (contract supports partial); "Charge now" is clickable when not due to demonstrate `NotDue #19`.
 - **Reset demo is local only.** It clears browser keys, activity, and cached chain data; on-chain policies/subscriptions remain on testnet but become orphaned.
-- **CI first run pending.** The 4-job workflow exists; a green GitHub Actions run was not verified from this workspace.
+- **CI status.** The workflow exists and has run on GitHub Actions; all three runs on `orbit/guardrail-v1` failed at the contracts wasm-build step while the sdk/server/app jobs passed. A local workflow fix is in the working tree but has not been pushed or verified by a green run (see Tests and CI).
+- **Submission upload.** `SUBMISSION.md` and `demo-video.mp4` are ready in the repository; uploading them to the DoraHacks BUIDL page is an external action that has not been verified from this workspace.
 - **Docs cross-links.** `docs/tour/onboarding.html` is a self-contained offline tour; `demo-video.mp4` is the recorded walkthrough (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the shot list). `npm run deploy` defaults to dry-run; real deployment requires `STELLAR_DEPLOY_OK=1` and the repo-local `deployer` identity.
 
 ---
@@ -306,8 +311,8 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 
 See [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) for the living checklist and evidence. Summary at v1.0.0:
 
-- **Done:** contract policy + subscription engine, 47 tests, wasm build matching deployed bytecode, testnet deployment, SDK (115 tests), optional server (27 tests), app (typecheck/build), on-chain smoke (9 txs + 4 rejections), 9-beat E2E (17 txs + 7 rejections), browser-verified UI flows, Judge Mode seed/resume/reset, deploy/verify scripts, docs set, hosted app URL reachable (HTTP 200), tour + demo video present in repo.
-- **Partial / pending:** pipelined cold-seed `<60 s` re-verification (P4-T5), CI first GitHub Actions run (P6-T2), no Freighter/Wallet Kit or passkey signer yet, no UI for plan edit/deactivate or admin pause, server API not consumed by app.
+- **Done:** contract policy + subscription engine, 47 tests, wasm build matching deployed bytecode, testnet deployment, SDK (115 tests), optional server (27 tests), app (typecheck/build), on-chain smoke (9 txs + 4 rejections), 9-beat E2E (17 txs + 7 rejections), browser-verified UI flows, Judge Mode seed/resume/reset, deploy/verify scripts, docs set, hosted app URL reachable (HTTP 200), tour + demo video present in repo (release `4d49d6c`, tag `v1.0.0`), UX hardening (faucet, mobile About, plan Pause/Activate, human-readable errors, stale verdict reset).
+- **Partial / pending:** cold-seed `<60 s` target not met (recorded 92.27 s; 57.3 s single spot check is not a full acceptance run, P4-T5), CI workflow fix in working tree not yet green on GitHub Actions (P6-T2), clean-clone cold verification not recorded in the 2026-12-31 audit (P8-T1), DoraHacks BUIDL/video upload not verified, no UI for plan price/period edit or admin pause, server API not consumed by app.
 
 ## License
 

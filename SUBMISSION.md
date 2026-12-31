@@ -32,7 +32,7 @@ Guardrail is aimed at three real audiences: **families** (a teen's weekly allowa
 5. **Owner controls**: `pause_policy` / `resume_policy` stop and restore spending instantly; `update_policy` changes rules; `withdraw` returns unspent funds; `revoke_policy` is terminal and refunds the remaining vault to the owner. Subscriber or policy owner can `pause_subscription`, `resume_subscription`, `cancel_subscription`.
 6. **Admin kill-switch**: `set_paused` stops all spends and charges but never blocks withdrawals, revokes, or cancels.
 
-In the app, **Judge Mode** generates four throwaway testnet identities in the browser (Ada/parent, Maya/teen, DemoShop/merchant, Scout/AI agent), funds them from Friendbot, mints TUSD from the token faucet (10,000 TUSD per call, 60 s cooldown per address), publishes three policies + two plans, funds $85 of policy vaults, and opts into two subscriptions, so every rule path is clickable without installing a wallet.
+In the app, **Judge Mode** generates four throwaway testnet identities in the browser (Ada/parent, Maya/teen, DemoShop/merchant, Scout/AI agent), funds them from Friendbot, mints TUSD from the token faucet (10,000 TUSD per call, 60 s cooldown per address), publishes three policies + two plans, funds $85 of policy vaults, and opts into two subscriptions, so every rule path is clickable without installing a wallet. The app also provides a **Get test USDC** faucet button for the active signer (10,000 TUSD, 60 s cooldown, records a `faucet` activity entry), merchant plan **Pause/Activate**, a Checkout verdict that resets when inputs change, human-readable contract/network error messages, and a mobile bottom-nav **About** item.
 
 ## What is on-chain
 
@@ -91,7 +91,7 @@ Other beat-1 txs: faucet `19b9cbd8a668f310e1492178968e5af226979f5f5b52d1e6c73cdc
 
 - **Live app:** <https://glorybuilds.github.io/guardrail/> (verified HTTP 200, title "Guardrail - spending rules for smart accounts")
 - **Repository:** <https://github.com/eleven-smg/guardrail> (branch `orbit/guardrail-v1`)
-- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; also uploaded on DoraHacks)
+- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; 11:51:48Z recorded 2026-12-31 on local dev build; **DoraHacks BUIDL upload not verified** from this workspace)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour:** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) (single self-contained file, opens by double-click)
 - **Demo script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
@@ -105,7 +105,7 @@ Other beat-1 txs: faucet `19b9cbd8a668f310e1492178968e5af226979f5f5b52d1e6c73cdc
 - **App:** React 19, Vite 8, Tailwind CSS 4, static SPA on GitHub Pages, direct Soroban RPC, embedded ed25519 signer, localStorage session, hash routing.
 - **Backend (optional, additive):** Fastify 5 + TypeScript — REST indexer routes, TUSD faucet preparation (60 s cooldown), signature-preserving fee-bump relayer; 27 vitest tests.
 - **Scripts:** Node ESM — `smoke.mjs`, `e2e-demo.mjs`, `deploy.mjs` (dry-run by default; `--execute` requires `STELLAR_DEPLOY_OK=1`), `verify.mjs` (read-only judge verification; `--offline` supported).
-- **CI:** GitHub Actions workflow with 4 jobs (contracts test + wasm build, sdk, server, app).
+- **CI:** GitHub Actions workflow with 4 jobs (contracts test + wasm build via Stellar CLI, sdk, server, app).
 
 ## Team
 
@@ -115,25 +115,27 @@ Built for Stellar Hacks: Full Orbit by the Guardrail team (GitHub `eleven-smg`).
 
 | Check | Result |
 | --- | --- |
-| Contract host tests (`cargo test --workspace`) | **47/47 passed** |
-| SDK tests (vitest) | **115/115 passed** |
-| Server tests (vitest) | **27/27 passed** |
-| App typecheck + production build | clean; vite build **678 modules** |
+| Contract host tests (`cargo test --workspace`) | **47/47 passed** (re-run 2026-12-31) |
+| SDK tests (vitest) | **115/115 passed** (re-run 2026-12-31) |
+| Server tests (vitest) | **27/27 passed** (re-run 2026-12-31; one combined run hit a 5 s `/api/health` timeout under parallel load, isolated re-run passed 27/27) |
+| App typecheck + production build | clean across sdk/server/app; vite build **678 modules** (re-run 2026-12-31) |
 | Deployed bytecode vs HEAD build | 27,596 bytes, sha256 `99ca93a3…` matches on-chain byte-for-byte; `version()` = `guardrail-1.0.0` |
 | On-chain smoke (`npm run smoke`) | 9 confirmed txs + 4 rejected simulations (#11, #13, #23, #19) |
 | End-to-end (`npm run e2e`) | 9/9 beats, 17 confirmed txs + 7 rejected simulations (#11, #13, #8, #19, #18, #17, #9) |
-| `node scripts/verify.mjs --offline` | **PASS 7, FAIL 0, SKIP 6** (4.0 s) |
-| `node scripts/verify.mjs` live | All network checks passed: RPC healthy, `version()` = `guardrail-1.0.0`, `stats()` policies 34 / plans 26 / subscriptions 22 / 25 TUSD volume, token decimals 7, 3/3 recorded e2e txs SUCCESS, hosted app URL HTTP 200; the runtime npm-on-PATH check failed in that shell (PASS 12, FAIL 1) |
-| `node scripts/deploy.mjs --dry-run` | Passed: wasm 27,596 bytes sha256 `99ca93a3…` matches recorded deployment; repo-local deployer `GBRRRRJB…`; no files changed |
-| Browser flows | Pause/resume/create/edit/top-up/withdraw/revoke; allowed spend; over-cap and non-allowlisted rejections; subscription charge / NotDue / pause / resume / cancel; plan publish + subscribe; Activity page; Judge Mode seed, idempotent resume and Reset demo (recorded in `PROGRESS.md`) |
+| `node scripts/verify.mjs --offline` | **PASS 7, FAIL 0, WARN 0, SKIP 6** (21.0 s, run 2026-12-31) |
+| `node scripts/verify.mjs` live | **PASS 13, FAIL 0, WARN 0, SKIP 0** (31.0 s, run 2026-12-31): RPC healthy ledger 6538012, `version()` = `guardrail-1.0.0`, `stats()` policies 37 / plans 28 / subscriptions 24 / 25 TUSD volume, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, hosted app URL HTTP 200 |
+| `node scripts/deploy.mjs --dry-run` | Passed (re-run 2026-12-31): wasm 27,596 bytes sha256 `99ca93a3…` matches recorded deployment; repo-local deployer `GBRRRRJB…`; no files changed |
+| Browser flows | Pause/resume/create/edit/top-up/withdraw/revoke; allowed spend; over-cap and non-allowlisted rejections; plan Pause/Activate; subscription charge / NotDue / pause / resume / cancel; plan publish + subscribe; Get test USDC faucet; Activity page; Judge Mode seed, idempotent resume and Reset demo (recorded in `PROGRESS.md`) |
 
 ## Limitations (honest notes)
 
 - **Testnet only.** TUSD is a test token with an open faucet (10,000 TUSD per call, 60 s per-address cooldown), not real USDC; contracts are unaudited — no real funds.
 - **Embedded browser signer.** v1.0 generates ed25519 keys in the browser and stores them in `localStorage` (clearly labelled testnet-only). Freighter/Wallet Kit adapters and WebAuthn passkey smart accounts are roadmap items.
-- **Judge Mode cold-seed time.** Landing copy says "about 30 seconds"; measured cold runs were 61 s and 90 s before the pipelined seed rework, and `<60 s` cold-run verification is still pending (`ROADMAP.md` P4-T5 PARTIAL). Reload/resume of an existing seed is fast and idempotent.
-- **Not yet wired in UI:** plan editing/deactivation (`update_plan` exists on-chain/SDK), admin emergency pause (`set_paused` used by smoke script only), and the edit-policy "Spender" dropdown is inert because `update_policy` does not change the subject. The Landing `v1.0.0` link is decorative. On mobile, About (`#/about`) is not in the bottom nav.
+- **Judge Mode cold-seed time.** Landing copy says "about 30 seconds"; the recorded cold-seed run in `deployments/cold-seed-result.json` measured **92.27 s** end-to-end under parallel load (10 confirmed txs, 11 activity entries, 0 page errors, idempotent reload, working Reset demo). A single 2026-12-31 fresh-browser spot check reached `seededAt` in 57.3 s (local preview, headless Chrome), not a full repeated acceptance run. The `<60 s` acceptance target is not met (`ROADMAP.md` P4-T5 PARTIAL). Reload/resume of an existing seed is fast and idempotent.
+- **Not yet wired in UI:** editing a plan's name, price or billing period (`update_plan` exists on-chain/SDK; Pause/Activate toggles `active`), admin emergency pause (`set_paused` used by smoke script only), and changing a policy's spender (the edit-policy Spender dropdown is disabled because `update_policy` does not change the subject). The Landing `v1.0.0` link opens the GitHub repo, the Dashboard **Get test USDC** button mints 10,000 TUSD to the active signer (60 s cooldown) and records a `faucet` activity entry, and About is in the mobile bottom nav.
 - **Session history is browser-local.** Rejected attempts are simulation-only (no tx hash, only the error code); confirmed/rejected counters reflect the current browser session, while volume and totals are read live from the contract.
 - **Signer behaviour:** Subscribe always signs as the parent actor (valid as policy owner); "Charge now" is clickable when not due to demonstrate `NotDue (#19)`; Dashboard and subscription pause/resume/cancel actions always sign as parent.
 - **Only DemoShop is a signable merchant**; BookNook, WeatherAPI and Corner Store are allowlist target addresses only.
-- **CI workflow is written but the first GitHub Actions run is still pending** (ROADMAP P6-T2 PARTIAL). The server REST API is tested independently and not consumed by the hosted app.
+- **CI workflow:** 4 jobs (contracts test + wasm build, sdk, server, app). All three GitHub Actions runs on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`) failed in the contracts job at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30 for wasm targets); the sdk/server/app jobs passed. A local, uncommitted workflow fix installs Stellar CLI 30.1.0 and builds via `npm run build:wasm` (`stellar contract build`), not yet pushed or verified on GitHub Actions.
+- **DoraHacks upload:** `SUBMISSION.md` and `demo-video.mp4` are ready in the repo; the BUIDL page upload is an external action not verified from this workspace.
+- **Server REST API** is tested independently and not consumed by the hosted app.

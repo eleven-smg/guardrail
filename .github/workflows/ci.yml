@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   contracts:
-    name: Contracts — test + wasm build
+    name: Contracts - test + wasm build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,10 +23,15 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: '. -> target'
+      - name: Install Stellar CLI 30.1.0
+        run: |
+          curl -sSL https://github.com/stellar/stellar-cli/releases/download/v30.1.0/stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+          sudo mv stellar /usr/local/bin/stellar
+          stellar --version
       - name: Run contract tests
         run: cargo test --workspace -- --nocapture
       - name: Build release wasm
-        run: cargo build --workspace --target wasm32v1-none --release
+        run: npm run build:wasm
       - name: Upload wasm artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -37,7 +42,7 @@ jobs:
           if-no-files-found: error
 
   sdk:
-    name: SDK — typecheck + unit tests
+    name: SDK - typecheck + unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +55,7 @@ jobs:
       - run: npm test -w @guardrail/sdk
 
   server:
-    name: Server — typecheck + unit tests
+    name: Server - typecheck + unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +68,7 @@ jobs:
       - run: npm test -w @guardrail/server
 
   app:
-    name: App — typecheck + production build
+    name: App - typecheck + production build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

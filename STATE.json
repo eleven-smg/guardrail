@@ -1,16 +1,23 @@
 {
-  "current_version": "v0.5",
-  "current_phase": "P4",
-  "current_task": "P4-T5: Judge Mode one-click seed",
-  "last_commit": "e39c13a",
-  "updated_at": "2026-12-29T16:05:00Z",
+  "current_version": "v1.0.0",
+  "current_phase": "P8",
+  "current_task": "Final audit and release verification: P4-T5 cold-seed <60s open, P6-T2 CI fix pending green run, P8-T1 clean-clone pending, DoraHacks upload unverified",
+  "last_commit": "4d49d6c",
+  "updated_at": "2026-12-31T11:35:00Z",
   "test_status": {
-    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib). Fresh rebuild 2026-12-29: guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). node scripts/smoke.mjs PASSED 2026-12-29T00:59:02Z: 9 real testnet txs and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19).",
-    "sdk": "115/115 vitest tests pass (3 test files) including Guardrail/TUSD error namespace separation and GuardrailClient token-error remap test; tsc --noEmit clean.",
-    "server": "27/27 vitest tests pass (2 test files: api.test.ts, indexer.test.ts); Fastify server typecheck clean. Server relayer preserves inner tx signatures when re-wrapping (TransactionBuilder.cloneFrom drops them). Live /api/health checked earlier.",
-    "app_build": "npm run typecheck clean across sdk/server/app; fresh vite build passes (678 modules). Browser P4-T2..P4-T4 verified on real testnet in connected Chrome extension: pause/resume/edit/topup/withdraw/revoke, allowance from chain, allowed spend + rejected over-cap #11 + rejected non-allowlisted #13, subscription charge + NotDue #19 reject, pause/resume/cancel, plan publish + subscribe; Activity shows real tx hashes/expert links.",
-    "e2e": "node scripts/e2e-demo.mjs PASSED 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed testnet txs, 7 rejected simulations (#11/#13/#8/#19/#18/#17/#9); deployments/e2e-result.json written. P4-T5 pipelined cold-seed <60s browser re-verification still pending."
+    "contract": "47/47 host tests pass (cargo test -p guardrail --target x86_64-pc-windows-gnu --lib, re-run 2026-12-31). Local stellar contract build succeeds for guardrail + dusdc; guardrail.wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain bytecode of CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0). Smoke recorded 2026-12-29T00:59:02Z: 9 real testnet txs and 4 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, ContractPaused #23, NotDue #19).",
+    "sdk": "115/115 vitest tests pass (3 test files, re-run 2026-12-31); tsc --noEmit clean.",
+    "server": "27/27 vitest tests pass (2 test files, re-run 2026-12-31 on isolated re-run; one combined run hit a 5 s /api/health timeout under parallel load); Fastify typecheck clean. Relayer preserves inner tx signatures.",
+    "app_build": "npm run typecheck clean across sdk/server/app; vite build passes 678 modules (re-run 2026-12-31, same bundle hash as live Pages). Source audit 2026-12-31 confirmed Get test USDC faucet, mobile bottom nav About, plan Pause/Activate, disabled edit Spender, stale verdict reset, Landing v1.0.0 GitHub link. Browser flows P4-T2..T4 verified on real testnet 2026-12-29; new controls not separately browser-clicked in the 2026-12-31 docs pass.",
+    "verify": "2026-12-31: node scripts/verify.mjs --offline PASS 7 FAIL 0 WARN 0 SKIP 6 (21.0 s); live PASS 13 FAIL 0 WARN 0 SKIP 0 (31.0 s; RPC healthy ledger 6538012, version guardrail-1.0.0, stats policies 37 / plans 28 / subscriptions 24 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, hosted app URL HTTP 200). node scripts/deploy.mjs --dry-run matches 27596-byte wasm, no files changed.",
+    "e2e": "node scripts/e2e-demo.mjs passed 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed testnet txs, 7 rejected simulations (#11/#13/#8/#19/#18/#17/#9); deployments/e2e-result.json written. Judge Mode cold seed: recorded 92.27 s end-to-end (85.2 s click->seededAt) in deployments/cold-seed-result.json on 2026-12-29; single 2026-12-31 spot check 57.3 s (not a full repeated acceptance run).",
+    "ci": "GitHub Actions runs on orbit/guardrail-v1 (fc83d9c, a21821c, 4d49d6c) passed sdk/server/app and failed contracts at 'Build release wasm' (missing Stellar CLI v30). 2026-12-31 workflow fix installs Stellar CLI 30.1.0 and builds via npm run build:wasm; NOT YET COMMITTED; pending green run after push.",
   },
-  "next_up": "Verify P4-T5 cold seed with pipelined seed (<60s, idempotent, resettable); P5-T2 UX hardening; P6-T2 CI validation, P6-T3 docs/tour, P6-T4 live URL; P7 demo video; P8 verify/release; DONE.md and DoraHacks BUIDL.",
-  "blockers": []
+  "next_up": "Verify new CI run after pushing workflow fix; record clean-clone cold verification (P8-T1); retest P4-T5 cold seed with repeated <60s evidence; external DoraHacks BUIDL/video upload (not verified from workspace).",
+  "blockers": [
+    "P4-T5 cold-seed <60s acceptance not met in recorded evidence (92.27 s; single 57.3 s spot check)",
+    "P6-T2 CI fix needs a green GitHub Actions run",
+    "P8-T1 clean-clone cold verification not recorded",
+    "DoraHacks BUIDL/video upload external and unverified"
+  ]
 }
