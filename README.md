@@ -221,7 +221,7 @@ node scripts/verify.mjs             # local + live testnet checks
 - Local checks: Node/npm runtime, `deployments/testnet.json` fields and 64-hex deploy hashes, recorded smoke (9 txs/4 rejections) and e2e (9 beats/17 txs/7 rejections) result files, `app/src/deployments.json` matches `testnet.json`, wasm artifact sha256 matches recorded deployment.
 - Live checks (unless `--offline`): RPC `getHealth`, contract `version()` = `guardrail-1.0.0`, `stats()`, token `decimals()` = 7, recorded e2e tx hashes are SUCCESS, and the hosted app URL is reachable (warning only if unreachable).
 - Flags: `--offline`, `--help`; env `GUARDRAIL_RPC_URL` overrides RPC; exit code 0 if no check FAILed (WARN/SKIP allowed), 1 otherwise.
-- Recorded 2026-12-31 in this workspace: `--offline` → **PASS 7, FAIL 0, WARN 0, SKIP 6** (21.0 s); live run → **PASS 13, FAIL 0, WARN 0, SKIP 0** (31.0 s): RPC healthy (ledger 6538012), version `guardrail-1.0.0`, `stats()` policies 37 / plans 28 / subscriptions 24 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, app URL HTTP 200.
+- Recorded 2026-12-31 in this workspace: `--offline` → **PASS 7, FAIL 0, WARN 0, SKIP 6** (20.0 s); live run → **PASS 13, FAIL 0, WARN 0, SKIP 0** (25.0 s): RPC healthy (ledger 6538890), version `guardrail-1.0.0`, `stats()` policies 46 / plans 34 / subscriptions 30 / volume 25 TUSD, token decimals 7, 3/3 recorded e2e txs SUCCESS, app URL HTTP 200.
 
 ---
 
@@ -282,10 +282,10 @@ TUSD token errors are a separate namespace in the SDK: `1 NotAdmin`, `2 TokenInv
 | On-chain smoke | 9 confirmed txs + 4 rejected simulations | `deployments/smoke-result.json` (recorded 2026-12-29) |
 | End-to-end demo | 9/9 beats, 17 confirmed txs + 7 rejected simulations | `deployments/e2e-result.json` (recorded 2026-12-29) |
 | `verify --offline` | PASS 7, FAIL 0, WARN 0, SKIP 6 (21.0 s) | run 2026-12-31 in this workspace |
-| `verify` live | PASS 13, FAIL 0, WARN 0, SKIP 0 (31.0 s) | run 2026-12-31; ledger 6538012, stats 37/28/24, 25 TUSD volume, hosted app HTTP 200 |
+| `verify` live | PASS 13, FAIL 0, WARN 0, SKIP 0 (25.0 s) | run 2026-12-31; ledger 6538890, stats 46 policies, 34 plans, 30 subscriptions, 25 TUSD volume, hosted app HTTP 200 |
 | Browser flows | Owner dashboard, Allowance, Checkout, Subscriptions, Activity, Judge Mode seed/resume/reset verified in Chrome against testnet | `PROGRESS.md` |
 
-CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build via Stellar CLI + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. Three GitHub Actions runs exist on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`): the `sdk`, `server` and `app` jobs passed in all runs; the `contracts` job failed at **Build release wasm** because `soroban-sdk 30.1` requires Stellar CLI v30 for wasm targets. The workflow fix in the working tree installs Stellar CLI 30.1.0 and builds via `stellar contract build` (via `npm run build:wasm`); it is pending a green run on GitHub Actions (P6-T2).
+CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests + `wasm32v1-none` release build via Stellar CLI + artifact), `sdk`, `server`, `app` (typecheck + tests + build); `.github/workflows/contracts.yml` runs on contract-path changes. Three GitHub Actions runs on `orbit/guardrail-v1` (`fc83d9c`, `a21821c`, `4d49d6c`) passed `sdk`, `server` and `app`; the `contracts` job failed at **Build release wasm** because `soroban-sdk 30.1` requires Stellar CLI v30. The workflow fix in the working tree installs Stellar CLI 30.1.0 and builds via `stellar contract build` (via `npm run build:wasm`); it is pending a green run on GitHub Actions (P6-T2 pending verification).
 
 ---
 

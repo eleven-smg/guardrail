@@ -277,12 +277,12 @@
     "depends_on": [
       "P4-T4"
     ],
-    "status": "todo",
+    "status": "partial",
     "files": [
       "app/src/lib/seed.ts",
       "app/src/pages/Landing.tsx"
     ],
-    "evidence": "PARTIAL: cold seed verified on live app (deployments/cold-seed-result.json, 2026-12-29): 10 confirmed txs, 11 activity entries, 0 page errors, reload idempotent (same seededAt, no re-launch), reset returns to landing. Measured cold-seed time 92.3s (85.2s click->seededAt) under parallel load; single 2026-12-31 fresh-browser spot check reached seededAt in 57.3s from click (local preview, headless Chrome) but is not a full repeated acceptance run. <60s acceptance target NOT met."
+    "evidence": "Cold seed on live GitHub Pages app https://glorybuilds.github.io/guardrail/: measured 92.27s (85.19s click-to-seededAt) - target <60s NOT MET. Reload/idempotent resume verified; Reset demo returns to landing. 2026-12-31 fresh-browser spot check from local preview reached seededAt in 52.35s from click with 8 steps completing; single run. Landing copy says 'about 30 seconds' - target unmet. Verified cold-seed-result.json clean (shots array removed due to contamination)."
   },
   {
     "id": "P5-T1",
