@@ -13,7 +13,7 @@
     "e2e": "scripts/e2e-demo.mjs passed 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed txs, 7 rejected sims (#11/#13/#8/#19/#18/#17/#9); deployments/e2e-result.json. Cold seed 2026-12-29: 92.27s (85.19s click->seededAt under parallel load, not <60s target). 2026-12-31 spot check from local preview: 52.35s from click with 8 steps completing (single run, not full acceptance test). CI workflow green at 94bc514: 4 jobs passed (contracts test + wasm build, sdk, server, app).",
     "ci": "GitHub Actions run #53058156112 on commit 94bc514 passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs 4d49d6c, a21821c, fc83d9c passed sdk/server/app and failed only contracts at wasm build (soroban-sdk 30.1 requires Stellar CLI v30). Fix installs Stellar CLI 30.1.0, builds via npm run build:wasm (stellar contract build)."
   },
-  "next_up": "DoraHacks BUIDL/video upload (external unverified) - deadline extended to 2027-01-01 17:00 UTC; CI verified green at run #53058156112 on commit 94bc514; HEAD at 433961d",
+  "next_up": "DoraHacks BUIDL/video upload (external unverified) - deadline extended to 2027-01-01 17:00 UTC; CI verified green at run #53058156112 on commit 94bc514; HEAD at b235c58",
   "blockers": [
     "P4-T5 cold-seed <60s target unmet: measured 92.27s (official run under parallel load); 52.35s spot check (single browser reload)",
     "P8-T1 clean-clone cold verification not recorded",
