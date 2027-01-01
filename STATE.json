@@ -1,9 +1,9 @@
 {
   "current_version": "v1.0.0",
   "current_phase": "P8",
-  "current_task": "Final audit complete - CI verified green, P4-T5 cold-seed <60s target unmet, clean-clone pending, DoraHacks upload unverified",
-  "last_commit": "4d49d6c",
-  "updated_at": "2026-12-31T13:02:00Z",
+  "current_task": "Final audit complete - CI verified green (commit e375937), P4-T5 cold-seed <60s target unmet, DoraHacks upload pending 2027-01-01 17:00 UTC deadline",
+  "last_commit": "9b88da0",
+  "updated_at": "2027-01-01T00:15:00Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail; 2026-12-31); wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0)",
     "sdk": "115/115 vitest tests pass (3 files); tsc --noEmit clean",
@@ -11,9 +11,9 @@
     "app_build": "npm run typecheck clean; vite build 678 modules; live app at https://glorybuilds.github.io/guardrail/ HTTP 200 (verified 2026-12-31). Browser-verified: Get test USDC faucet (10,000 TUSD, 60s cooldown), mobile About in bottom nav, plan Pause/Activate via update_plan, edit Spender select disabled, checkout verdict reset, stale-verdict reset button, Landing v1.0.0 GitHub link",
     "verify": "2026-12-31: node scripts/verify.mjs --offline PASS 7 FAIL 0 WARN 0 SKIP 6 (21.0s); live PASS 13 FAIL 0 WARN 0 SKIP 0 (31.0s; RPC healthy ledger 6538012, version guardrail-1.0.0, stats 37/28/24, volume 250000000 stroops 25 TUSD, token decimals 7, e2e txs SUCCESS, wasm sha256 match, app URL HTTP 200), wasm matches deployed bytecode",
     "e2e": "scripts/e2e-demo.mjs passed 2026-12-29T15:58:13Z: 9/9 beats, 17 confirmed txs, 7 rejected sims (#11/#13/#8/#19/#18/#17/#9); deployments/e2e-result.json. Cold seed 2026-12-29: 92.27s (85.19s click->seededAt under parallel load, not <60s target). 2026-12-31 spot check from local preview: 52.35s from click with 8 steps completing (single run, not full acceptance test). CI workflow green at e375937: 4 jobs passed (contracts test + wasm build, sdk, server, app).",
-    "ci": "GitHub Actions run #52959824845 on commit 85867ea passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs 4d49d6c, a21821c, fc83d9c passed sdk/server/app and failed only contracts at wasm build (soroban-sdk 30.1 requires Stellar CLI v30). Fix installs Stellar CLI 30.1.0, builds via npm run build:wasm (stellar contract build)."
+    "ci": "GitHub Actions run #53058156112 on commit 94bc514 passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs 4d49d6c, a21821c, fc83d9c passed sdk/server/app and failed only contracts at wasm build (soroban-sdk 30.1 requires Stellar CLI v30). Fix installs Stellar CLI 30.1.0, builds via npm run build:wasm (stellar contract build)."
   },
-  "next_up": "DoraHacks BUIDL/video upload (external unverified) - deadline extended to 2027-01-01 17:00 UTC",
+  "next_up": "DoraHacks BUIDL/video upload (external unverified) - deadline extended to 2027-01-01 17:00 UTC; CI verified green at run #53058156112 on commit 94bc514",
   "blockers": [
     "P4-T5 cold-seed <60s target unmet: measured 92.27s (official run under parallel load); 52.35s spot check (single browser reload)",
     "P8-T1 clean-clone cold verification not recorded",
