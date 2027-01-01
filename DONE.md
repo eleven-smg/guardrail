@@ -5,8 +5,8 @@ Date: 2026-12-29, audited and re-verified 2026-12-31 (Stellar Hacks: Full Orbit)
 ## Live links
 
 - **Live app (GitHub Pages):** https://glorybuilds.github.io/guardrail/ — verified HTTP 200, seeded end-to-end by the demo recorder on 2026-12-29.
-- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, release commit `4d49d6c`, tag `v1.0.0`)
-- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 30 fps, H.264 + AAC, 11 narrated scenes, Windows SAPI Zira voice; DoraHacks upload not verified)
+- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, latest commit `81a654d`, tag `v1.0.0`)
+- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 30 fps, H.264 + AAC, 11 narrated scenes, Windows SAPI Zira voice)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour:** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) (offline, 9 real screenshots, arrow-key navigation; slide 9 callout verified pointing at active-signer box)
 - **Demo script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
@@ -38,15 +38,15 @@ Date: 2026-12-29, audited and re-verified 2026-12-31 (Stellar Hacks: Full Orbit)
 - **Browser-verified flows (P4-T2..T4, real testnet txs):** pause/resume, create/edit/top-up/withdraw/revoke, allowed spend, over-cap #11, non-allowlisted #13, plan publish/subscribe, charge/NotDue #19, subscription pause/resume/cancel, Activity log with explorer links.
 - **One-command verification (`node scripts/verify.mjs`), re-run 2026-12-31:** `--offline` PASS 7 / FAIL 0 / WARN 0 / SKIP 6 (21.0 s); live PASS 13 / FAIL 0 / WARN 0 / SKIP 0 (31.0 s; RPC healthy ledger 6538012, `version()` = `guardrail-1.0.0`, `stats()` policies 37 / plans 28 / subscriptions 24 / 25 TUSD volume, token decimals 7, 3/3 recorded e2e txs SUCCESS, wasm sha256 match, hosted app URL HTTP 200).
 - **Deploy reproducibility (`node scripts/deploy.mjs --dry-run`, re-run 2026-12-31):** validates 27,596-byte wasm sha256 `99ca93a3…` matches recorded deployment, repo-local `.stellar` identities, prints exact commands; no files changed. `--execute` gated by `STELLAR_DEPLOY_OK=1` (not run — existing deploy reused).
-- **CI GitHub Actions:** GitHub Actions run [#52959824845](https://github.com/eleven-smg/guardrail/actions/runs/52959824845) on commit `e375937` passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed sdk/server/app and failed only contracts at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30). The workflow fix installed Stellar CLI 30.1.0, builds via `npm run build:wasm` (`stellar contract build`), and was pushed with this docs update.
+- **CI GitHub Actions:** GitHub Actions run [#53058156112](https://github.com/eleven-smg/guardrail/actions/runs/53058156112) passed all 4 jobs on commit `94bc514`. Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed sdk/server/app and failed only contracts at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30). The workflow fix installed Stellar CLI 30.1.0, builds via `npm run build:wasm` (`stellar contract build`), and was pushed with this docs update.
 - **Demo video:** recorded with the demo-video skill against https://glorybuilds.github.io/guardrail/ — 9 steps covering landing, Judge Mode seed, policies dashboard, allowance, checkout, subscriptions, activity, about/reset, signer switching; verified with ffprobe (h264 1920x1080, aac, 104.588 s) and frame inspection (captions + red box/arrow on the correct controls).
 
 ## Task status (22/23 done, 1 partial)
 
-All P0–P3, P4-T1..T4, P5-T1..T2, P6-T1, P6-T3..T4, P7-T1 and P8-T1..T2 are DONE with evidence above. P4-T5 is PARTIAL (below). P6-T2 CI workflow was pushed at commit `e375937` with Stellar CLI 30.1.0 fix and verified with a successful GitHub Actions run; prior runs on GitHub Actions failed only at the contracts wasm build. DoraHacks BUIDL submission pending.
+All P0–P3, P4-T1..T4, P5-T1..T2, P6-T1, P6-T3..T4, P7-T1 and P8-T1..T2 are DONE with evidence above. P4-T5 is PARTIAL (below). P6-T2 CI workflow was pushed at commit `e375937` with Stellar CLI 30.1.0 fix and verified with a successful GitHub Actions run (#53058156112); prior runs on GitHub Actions failed only at the contracts wasm build. DoraHacks BUIDL submission pending.
 
 **Remaining gap — P4-T5 (PARTIAL):** Judge Mode one-click seed works on a cold browser and creates 4 wallets, 3 policies, 2 plans, 2 subscriptions (10 confirmed txs, 11 activity entries, 0 page errors), reload is idempotent (same `seededAt`, no re-seed, no launch button), and Reset demo returns to landing and clears storage. Measured cold-seed time in `deployments/cold-seed-result.json` was **92.27 s** (85.19 s from click to `seededAt`) while three subagents and local builds were running — above the **< 60 s** acceptance target, so it is not marked done. A single 2026-12-31 fresh-browser spot check reached `seededAt` in **52.35 s** from click (local preview, headless Chrome), but that is not a full repeated acceptance run.
 
 **Remaining gap — DoraHacks upload (external, unverified):** Deadline extended to 2027-01-01 17:00 UTC. BUIDL data prepared in `docs/submission/dorahacks-submission.json` with repo URL, live app URL, and demo video info. Submission pending via signed-in Chrome browser.
 
-**Last updated:** 2027-01-01T00:54:00Z UTC
+**Last updated:** 2027-01-01T01:30:00Z UTC
