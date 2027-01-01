@@ -2,7 +2,7 @@
   "current_version": "v1.0.0",
   "current_phase": "P8",
   "current_task": "P4-T5 Judge Mode cold-seed <60s acceptance PASSED on 2027-01-01: two consecutive live-app cold-browser runs seeded in 47.33s and 48.97s (dashboard 51.1s / 52.05s), idempotent reload, Reset demo verified. DoraHacks BUIDL 57891 submitted and verified. Queue 23/23 done; remaining residual: P8-T1 clean-clone cold verification not recorded.",
-  "last_commit": "684370d",
+  "last_commit": "2c82ec4",
   "updated_at": "2027-01-01T13:25:00Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail; 2026-12-31); wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0)",
