@@ -2,7 +2,7 @@
   "current_version": "v1.0.0",
   "current_phase": "P8",
   "current_task": "DoraHacks BUIDL 57891 submitted and verified 2027-01-01 (application 63648, Stellar Hacks: Full Orbit track 4848, status 4, video + live + repo links set); release complete except P4-T5 cold-seed <60s gap",
-  "last_commit": "55d17a8",
+  "last_commit": "eb7865d",
   "updated_at": "2027-01-01T13:15:00Z",
   "test_status": {
     "contract": "47/47 host tests pass (cargo test -p guardrail; 2026-12-31); wasm 27596 bytes sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matches on-chain CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL (deploy tx 983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3, version() guardrail-1.0.0)",
