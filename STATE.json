@@ -17,6 +17,6 @@
   "blockers": [
     "P4-T5 cold-seed <60s target unmet: measured 92.27s (official run under parallel load); 52.35s spot check (single browser reload)",
     "P8-T1 clean-clone cold verification not recorded",
-    "DoraHacks BUIDL/video upload external and unverified"
+    "DoraHacks BUIDL/video upload - requires signed-in Chrome browser, deadline 2027-01-01T17:00Z"
   ]
 }

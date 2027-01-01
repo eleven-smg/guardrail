@@ -1,0 +1,43 @@
+{
+  "submission_time_utc": "2027-01-01T00:00:00Z",
+  "deadline_utc": "2027-01-01T17:00:00Z",
+  "buidl_info": {
+    "name": "Guardrail",
+    "vision": "Programmable on-chain spending rules for smart accounts and AI agents on Stellar Soroban",
+    "description": "Guardrail is a Soroban smart contract that enforces programmable spending rules for smart accounts and AI agents. It provides per-transaction caps, rolling window budgets, merchant allowlists, policy pause/resume, subscription management with charge scheduling, and emergency revoke with refund. Built for Stellar Hacks: Full Orbit with real testnet evidence, 47/47 contract tests, 115/115 SDK tests, 27/27 server tests, and a live GitHub Pages demo app.",
+    "github_url": "https://github.com/eleven-smg/guardrail",
+    "demo_url": "https://glorybuilds.github.io/guardrail/",
+    "demo_video_url": "repo: demo-video.mp4 (104.6s, 1920x1080, 11 narrated scenes, H.264+AAC)",
+    "links": [
+      {"type": "repo", "url": "https://github.com/eleven-smg/guardrail"},
+      {"type": "live", "url": "https://glorybuilds.github.io/guardrail/"},
+      {"type": "video", "url": "repo: demo-video.mp4"},
+      {"type": "contract", "url": "https://stellar.expert/explorer/testnet/contract/CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL"},
+      {"type": "docs", "url": "https://github.com/eleven-smg/guardrail/blob/orbit/guardrail-v1/README.md"}
+    ],
+    "team_description": "Built by Devine for Stellar Hacks: Full Orbit. Guardrail is a Soroban smart contract wallet with programmable spending rules: per-tx caps, rolling daily budgets, allowlists, policy/subscription management, and emergency revoke. All 47 contract tests pass, 115 SDK tests pass, 27 server tests pass. Live demo at https://glorybuilds.github.io/guardrail/ with real testnet transactions recorded in deployments/e2e-result.json."
+  },
+  "hackathon_requirements": {
+    "track_ids": [4848],
+    "built_for": "Stellar Hacks: Full Orbit",
+    "network": "Stellar Testnet"
+  },
+  "evidence": {
+    "contract_tests": "47/47 pass",
+    "sdk_tests": "115/115 pass",
+    "server_tests": "27/27 pass",
+    "e2e_beats": "9/9 passed, 17 confirmed txs, 7 rejected sims",
+    "live_tx_hashes": [
+      "7d894715a575c4d10f4e92788676a2fc6a6401ce4b2c7148979bf5cb0e0eeb65",
+      "0e57a0e5b62c462d952ced1368ce7d7c87750ad20d154317561d0a0beb801faa",
+      "5abdd8879c34303c8f0ce25a3e22b40d6c547b321dbd367bce7ced0f25901486"
+    ],
+    "wasm_sha256": "99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2",
+    "wasm_size_bytes": 27596,
+    "deploy_tx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3"
+  },
+  "gaps": {
+    "P4-T5_cold_seed": "92.27s measured (target <60s), idempotent resume verified",
+    "dora_hacks_upload": "Pending external upload"
+  }
+}
