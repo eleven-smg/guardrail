@@ -277,12 +277,13 @@
     "depends_on": [
       "P4-T4"
     ],
-    "status": "partial",
+    "status": "done",
+    "completed_at": "2027-01-01T13:15:53Z",
     "files": [
       "app/src/lib/seed.ts",
       "app/src/pages/Landing.tsx"
     ],
-    "evidence": "Cold seed on live GitHub Pages app https://glorybuilds.github.io/guardrail/: measured 92.27s (85.19s click-to-seededAt) - target <60s NOT MET. Reload/idempotent resume verified; Reset demo returns to landing. 2026-12-31 fresh-browser spot check from local preview reached seededAt in 52.35s from click with 8 steps; single run. Landing copy says 'about 30 seconds' - target unmet. Verified cold-seed-result.json clean (shots array removed due to contamination)."
+    "evidence": "Cold-browser acceptance runs on the live GitHub Pages app https://glorybuilds.github.io/guardrail/ (headless Chrome, fresh context, 0 localStorage keys) on 2027-01-01: run A started 13:13:06.600Z, seededAt in 47.33s (47.44s poll, dashboard 51.1s), 8/8 steps, 10 confirmed txs (policies #47/#48/#49, plans #35/#36, subs #31/#32), 11 activity entries, 0 page errors, reload idempotent (650ms, same seededAt, no launch button); run B started 13:15:04.816Z, seededAt in 48.97s (dashboard 52.05s), 10 txs (policies #50/#51/#52, plans #37/#38, subs #33/#34), 11 activity entries, 0 page errors, reload idempotent (706ms), Reset demo from About page returned to landing #/ with Launch Judge Mode visible and demo state cleared. Both runs <60s target. Evidence: deployments/cold-seed-result.json (runs A/B + previous 2026-12-29 92.27s run history), deployments/cold-seed-dashboard.png. Landing copy still says 'about 30 seconds'; measured ~50s."
   },
   {
     "id": "P5-T1",

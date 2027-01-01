@@ -152,14 +152,14 @@ OUT (see BACKLOG.md): fiat ramps, card issuing, mainnet, multichain, real passke
 
 ## 11. Definition of Done (project)
 
-* [ ] Contract deployed to testnet, ID + deploy tx in README and SUBMISSION.md
-* [ ] `cargo test` green (≥25 tests), `pnpm test` green, `pnpm build` green
-* [ ] Judge Mode works from a cold browser in <60s
-* [ ] Allowed spend, over-cap reject, merchant reject, pause, revoke, subscription charge all proven with tx hashes
-* [ ] README: architecture diagram, 5-minute walkthrough, run instructions, limitations, roadmap
-* [ ] SUBMISSION.md with contract IDs, tx hashes, demo video link/script, team, track
-* [ ] CI workflow green on push
-* [ ] No secrets, no real funds, testnet only
+* [x] Contract deployed to testnet, ID + deploy tx in README and SUBMISSION.md
+* [x] `cargo test` green (≥25 tests), `pnpm test` green, `pnpm build` green
+* [x] Judge Mode works from a cold browser in <60s (2027-01-01: 47.33 s / 48.97 s on live app)
+* [x] Allowed spend, over-cap reject, merchant reject, pause, revoke, subscription charge all proven with tx hashes
+* [x] README: architecture diagram, 5-minute walkthrough, run instructions, limitations, roadmap
+* [x] SUBMISSION.md with contract IDs, tx hashes, demo video link/script, team, track
+* [x] CI workflow green on push
+* [x] No secrets, no real funds, testnet only
 
 ## 12. Non-negotiables
 

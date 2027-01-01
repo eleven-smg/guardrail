@@ -101,7 +101,7 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 
 ### Known issues / not yet done in 1.0.0
 
-- Judge Mode cold-seed `<60 s` is **not met**: `deployments/cold-seed-result.json` measured **92.27 s** end-to-end (85.2 s click to `seededAt`) under parallel load on 2026-12-29; a single 2026-12-31 spot check reached `seededAt` in 57.3 s (local preview, headless Chrome) but is not a full repeated acceptance run (`ROADMAP.md` P4-T5 PARTIAL). Idempotent resume and Reset demo are verified.
+- Judge Mode cold-seed `<60 s` is **not met** (in 1.0.0; resolved in 1.0.2 below): `deployments/cold-seed-result.json` measured **92.27 s** end-to-end (85.2 s click to `seededAt`) under parallel load on 2026-12-29; a single 2026-12-31 spot check reached `seededAt` in 57.3 s (local preview, headless Chrome) but is not a full repeated acceptance run (`ROADMAP.md` P4-T5 PARTIAL). Idempotent resume and Reset demo are verified.
 - CI workflows have run on GitHub Actions: runs on `fc83d9c`, `a21821c` and `4d49d6c` passed sdk/server/app and failed the contracts wasm build (`soroban-sdk 30.1` requires Stellar CLI v30 for wasm targets). The workflow fix installs Stellar CLI 30.1.0 and builds via `stellar contract build`; see the latest Actions run for the result.
 - Remaining UI gaps: edit-policy Spender dropdown is disabled (contract `update_policy` cannot change subject); no UI to edit a plan's name/price/period (`update_plan` exists in contract + SDK; Pause/Activate toggles `active`); no UI for admin `set_paused`; only DemoShop is a signable merchant.
 - Server REST API is not consumed by the hosted app (`VITE_API_URL` loaded but unused).
@@ -116,4 +116,11 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - BUIDL links: live app https://glorybuilds.github.io/guardrail/, repo https://github.com/eleven-smg/guardrail, demo video https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4 (HTTP 200 `video/mp4`), Stellar Expert contract page, README.
 - Proof: `docs/submission/dorahacks-submission.json`; BUIDL page screenshot `docs/submission/dorahacks-buidl-57891.png`; public page https://dorahacks.io/buidl/57891 HTTP 200.
 - Docs reconciled: DONE.md, README.md, SUBMISSION.md, DEMO_SCRIPT.md, ROADMAP.md, PROGRESS.md, STATE.json.
-- Remaining known gaps unchanged: Judge Mode cold-seed `<60 s` not met (P4-T5 partial, 92.27 s official run / 52.35 s single spot check); clean-clone cold verification not recorded (P8-T1 residual). CI green at run #53058156112 on commit `94bc514`.
+- Remaining known gap: clean-clone cold verification from a brand-new clone not recorded (P8-T1 residual). Judge Mode cold-seed `<60 s` is now verified (see [1.0.2]). CI green at run #53058156112 on commit `94bc514`.
+
+## [1.0.2] — 2027-01-01
+
+### Judge Mode cold-seed acceptance PASSED
+
+- Two consecutive cold-browser acceptance runs (headless Chrome, fresh context, 0 localStorage keys) against the live GitHub Pages app https://glorybuilds.github.io/guardrail/ reached `seededAt` in **47.33 s** (start 13:13:06.600Z) and **48.97 s** (start 13:15:04.816Z) from clicking Launch Judge Mode; dashboard loaded at 51.1 s and 52.05 s — both under the `<60 s` target. 8/8 steps, 10 confirmed txs each (policies #47–#49 / #50–#52, plans #35–#36 / #37–#38, subs #31–#32 / #33–#34), 11 activity entries, 0 page errors; reload idempotent (same `seededAt`, no launch button); Reset demo from About returned to landing `#/` with Launch Judge Mode visible and demo state cleared.
+- Evidence: `deployments/cold-seed-result.json` (both runs + previous 2026-12-29 92.27 s run kept as `previousRun`), `deployments/cold-seed-dashboard.png`; updated QUEUE (P4-T5 done → 23/23), STATE, DONE.md, ROADMAP.md, README.md, SUBMISSION.md, docs/FEATURE-GUIDE.md, MAP.md.

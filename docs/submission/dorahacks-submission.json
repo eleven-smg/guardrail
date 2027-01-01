@@ -79,6 +79,6 @@
     "deploy_tx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3"
   },
   "gaps": {
-    "P4-T5_cold_seed": "92.27s measured (target <60s), idempotent resume verified"
+    "P4-T5_cold_seed": "Resolved 2027-01-01: two cold-browser acceptance runs on live app seeded in 47.33s and 48.97s (<60s target); earlier 92.27s run kept as history"
   }
 }

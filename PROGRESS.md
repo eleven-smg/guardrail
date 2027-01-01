@@ -119,3 +119,11 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - Anonymous verification after submission: `GET /api/v1/hub/buidls?owner=362389` HTTP 200 count 6 includes Guardrail 57891; `GET /api/v1/hub/hackathons/2507/buidls?search=Guardrail` HTTP 200 application 63648 status **4**; `GET /api/v1/hub/buidls/57891` HTTP 200 with the three URLs; public page https://dorahacks.io/buidl/57891 HTTP 200 title `Guardrail | Buidls | DoraHacks`.
 - Proof saved: `docs/submission/dorahacks-submission.json` (full payload, IDs, verification endpoints), screenshot `docs/submission/dorahacks-buidl-57891.png`. Updated DONE.md, README.md, SUBMISSION.md, DEMO_SCRIPT.md, ROADMAP.md, STATE.json.
 - Pushed earlier commits: `55d17a8` to origin/orbit/guardrail-v1 (was at `e987926`). Remaining gaps unchanged: P4-T5 cold-seed <60s (partial), P8-T1 clean-clone cold verification not recorded.
+
+## 2027-01-01 - P4-T5 cold-seed acceptance PASSED (queue 23/23)
+
+- Ran two consecutive cold-browser acceptance runs against the live GitHub Pages app https://glorybuilds.github.io/guardrail/ (Playwright, headless Chrome, fresh context, 0 localStorage keys):
+  - Run A (start 2027-01-01T13:13:06.600Z): seededAt after 47.33 s (poll 47.44 s), dashboard 51.1 s; 8/8 steps; policies #47/#48/#49, plans #35/#36, subs #31/#32; 11 activity entries; 0 page errors; reload idempotent (650 ms, same seededAt, no launch button).
+  - Run B (start 2027-01-01T13:15:04.816Z): seededAt after 48.97 s, dashboard 52.05 s; policies #50/#51/#52, plans #37/#38, subs #33/#34; 11 activity entries; 0 page errors; reload idempotent (706 ms); Reset demo from About page -> landing `#/`, Launch Judge Mode visible, demo state cleared.
+- Both runs under the `<60 s` acceptance target. Evidence saved to `deployments/cold-seed-result.json` (runs + previous 2026-12-29 92.27 s run as `previousRun`) and `deployments/cold-seed-dashboard.png`.
+- QUEUE P4-T5 -> done (23/23 done); STATE/DONE/ROADMAP/README/SUBMISSION/FEATURE-GUIDE/MAP/CHANGELOG updated. Residual: P8-T1 clean-clone cold verification from a fresh clone not yet recorded.

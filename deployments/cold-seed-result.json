@@ -1,15 +1,121 @@
 {
-  "elapsedSec": 92.27,
-  "seededAtSec": 85.19,
-  "seededAtUtc": "2026-12-29T18:35:27.964Z",
-  "startUtc": "2026-12-29T18:34:02.769Z",
-  "url": "file:///C:/Users/Devine/full-orbit/guardrail/docs/tour/onboarding.html",
-  "viewport": "1440x900",
-  "confirmed": 10,
-  "rejected": 0,
-  "totalTransactions": 11,
-  "resetIdempotent": true,
-  "reloadIdempotent": true,
-  "pageErrors": [],
-  "note": "Measured cold-seed time 92.27s (85.19s click-to-seededAt) on testnet. Target <60s not met. Seeding completed 8 steps. Reload/resume preserves state. Reset demo returns to landing page."
+  "url": "https://glorybuilds.github.io/guardrail/",
+  "target": "cold browser -> seeded demo in <60s",
+  "result": "PASS",
+  "verifiedAtUtc": "2027-01-01T13:15:56.869Z",
+  "summary": "Two consecutive cold-browser acceptance runs against the live GitHub Pages app: seeded demo in 47.33s and 48.97s (end-to-end dashboard 51.1s and 52.05s), 8/8 steps, 10 confirmed txs each (3 policies, 2 plans, 3 vault funds, 2 subscriptions), 11 activity entries, 0 page errors. Reload idempotent (same seededAt, no launch button). Reset demo from About page returns to landing (#/) with Launch Judge Mode visible and demo state cleared.",
+  "runs": [
+    {
+      "url": "https://glorybuilds.github.io/guardrail/?v=coldcheck-20270101a",
+      "startUtc": "2027-01-01T13:13:06.600Z",
+      "seededAtUtc": "2027-01-01T13:13:53.933Z",
+      "endUtc": "2027-01-01T13:13:57.700Z",
+      "seededMinusStartMs": 47332,
+      "seededElapsedSec": 47.44,
+      "elapsedSec": 51.1,
+      "cleanStorageKeys": 0,
+      "state": {
+        "actors": {
+          "parent": "GC2LCZ4EMD3MAWL6S2EBFPPUUMKW5WWIGFTQ7FOXAV576ZAHRJIJUIDK",
+          "kid": "GCE4MH67IYXKXKN3XOEN27XCXMNGJ5ZLUUYLUNFBNGP7KTROTLR5GAZ6",
+          "merchant": "GBCFDE4ITKFEVPB44URE64EEJNZQT2IHMR7AN7W5LS55K6GQS4WSF2K7",
+          "agent": "GDPALTXMEV7XKOYS4MEAWHH5AOTHMGH7WNRAY5YND6J4ZEMHSY64E4OE"
+        },
+        "merchants": [
+          {
+            "id": "demo",
+            "name": "DemoShop",
+            "address": "GBCFDE4ITKFEVPB44URE64EEJNZQT2IHMR7AN7W5LS55K6GQS4WSF2K7"
+          },
+          {
+            "id": "book",
+            "name": "BookNook",
+            "address": "GAR6YHQLZKFIXKLY23O6HMXCLTUFO25FYCYGR5LWSBQWTV4P3UZ4YLUD"
+          },
+          {
+            "id": "weather",
+            "name": "WeatherAPI",
+            "address": "GATS245DNBWX2B666VPOFTUYVEQCES5WIZPL4UPBKAGCQ27IFPYWIFE6"
+          },
+          {
+            "id": "corner",
+            "name": "Corner Store",
+            "address": "GDKCEUMLPOAVZ6LLSKDVY3IW3SMXFGGYY4EFULXAGFRLOQ2Z7XVYJ4WQ"
+          }
+        ],
+        "seededAt": 1798809233933,
+        "policyIds": [
+          "47",
+          "48",
+          "49"
+        ],
+        "planIds": [
+          "35",
+          "36"
+        ],
+        "subIds": [
+          "31",
+          "32"
+        ],
+        "activityCount": 11
+      },
+      "reloadMs": 650,
+      "reloadIdempotent": true,
+      "reloadHadLaunchButton": false,
+      "afterResetHash": null,
+      "afterResetStorageKeys": null,
+      "afterResetLaunchButton": null,
+      "resetConfirmClicked": null,
+      "pageErrors": []
+    },
+    {
+      "url": "https://glorybuilds.github.io/guardrail/?v=coldcheck-20270101b",
+      "startUtc": "2027-01-01T13:15:04.816Z",
+      "seededAtUtc": "2027-01-01T13:15:53.789Z",
+      "endUtc": "2027-01-01T13:15:56.869Z",
+      "seededMinusStartMs": 48972,
+      "seededElapsedSec": 49.27,
+      "elapsedSec": 52.05,
+      "cleanStorageKeys": 0,
+      "state": {
+        "actors": {
+          "parent": "GCFQ7MPLQXQANYUBQSNMOJGTQ2SPOHGKDEKZWPXKV7LQ4N5KE66XQW65",
+          "kid": "GB4KUZ5AU4VWWO7NNRUE4JAHR76I73SK2EOL4Q6BYHUR2S3QOSF7QKQT",
+          "merchant": "GAMA3KFLMBZYUD2FVA2DCZG4RSYKHFCNJIO5QDRJTS5CBZXJEJMC2LTG",
+          "agent": "GCVAZZD6TQN6U6KGFKLCWYXFMF5DGZUNBUPYBRXKQ2AYPSW54TIW7PWO"
+        },
+        "seededAt": 1798809353789,
+        "policyIds": [
+          "50",
+          "51",
+          "52"
+        ],
+        "planIds": [
+          "37",
+          "38"
+        ],
+        "subIds": [
+          "33",
+          "34"
+        ],
+        "activityCount": 11
+      },
+      "reloadMs": 706,
+      "reloadIdempotent": true,
+      "reloadHadLaunchButton": false,
+      "afterResetHash": "#/",
+      "afterResetStorageKeys": 1,
+      "afterResetLaunchButton": true,
+      "resetConfirmClicked": true,
+      "pageErrors": []
+    }
+  ],
+  "previousRun": {
+    "elapsedSec": 92.27,
+    "seededAtSec": 85.19,
+    "seededAtUtc": "2026-12-29T18:35:27.964Z",
+    "startUtc": "2026-12-29T18:34:02.769Z",
+    "confirmed": 10,
+    "note": "Original 2026-12-29 run under parallel load (three subagents + local builds); target <60s not met at that time."
+  }
 }
