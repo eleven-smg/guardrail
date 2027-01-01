@@ -124,7 +124,7 @@ Full evidence: `deployments/e2e-result.json` and `deployments/smoke-result.json`
 
 ## Recording checklist
 
-Status: the recorded video is committed at the repo root as **`demo-video.mp4`** (104.588 s, 1920×1080, H.264 + AAC, 11 narrated scenes; verified with ffprobe and frame inspection; see `DONE.md`). The recording items below are retained as the production checklist; the **DoraHacks upload remains unchecked/pending** because it is an external action not verified from this workspace.
+Status: the recorded video is committed at the repo root as **`demo-video.mp4`** (104.588 s, 1920×1080, H.264 + AAC, 11 narrated scenes; verified with ffprobe and frame inspection; see `DONE.md`). The recording items below are retained as the production checklist; the **DoraHacks upload is done and verified** — BUIDL 57891 uses https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4 (verified 2027-01-01).
 
 - [x] Fresh browser profile, 100% zoom, 1080p, notifications off
 - [x] Local/hosted app running (recorded against https://glorybuilds.github.io/guardrail/)
@@ -138,5 +138,5 @@ Status: the recorded video is committed at the repo root as **`demo-video.mp4`**
 - [x] Audio levels checked; narration matches what is on screen (no invented hashes or under-60s claims)
 - [x] Captions/subtitles burned in or uploaded (include fallback captions for any cut)
 - [x] Video length under 3:00; 1080p MP4; filename `demo-video.mp4` (repo root)
-- [ ] Upload to DoraHacks BUIDL and confirm the `demo-video.mp4` link in `SUBMISSION.md` — **pending/unverified**
+- [x] Upload to DoraHacks BUIDL and confirm the `demo-video.mp4` link in `SUBMISSION.md` — **done 2027-01-01: BUIDL 57891, application 63648, status 4, video https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4**
 - [x] Keep `demo-video.mp4` at repo root (~4.8 MB); do not add more large binaries

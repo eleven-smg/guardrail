@@ -1,11 +1,12 @@
 # Guardrail — Done (v1.0.0)
 
-Date: 2026-12-29, audited and re-verified 2026-12-31 (Stellar Hacks: Full Orbit). Everything below was executed and observed on Stellar **testnet**; nothing is simulated or invented. Remaining gaps: **P4-T5 cold-seed < 60 s** (recorded 92.3 s under parallel load, single 57.3 s spot check on 2026-12-31 not a full repeated run; idempotent resume + reset verified) and **DoraHacks BUIDL/video upload** (external, unverified) — see bottom. CI workflow fix was pushed and verified with a successful GitHub Actions run; see the CI evidence below.
+Date: 2026-12-29, audited and re-verified 2026-12-31; DoraHacks submission completed 2027-01-01 (Stellar Hacks: Full Orbit). Everything below was executed and observed on Stellar **testnet**; nothing is simulated or invented. Only remaining gap: **P4-T5 cold-seed < 60 s** (recorded 92.3 s under parallel load, single 57.3 s spot check on 2026-12-31 not a full repeated run; idempotent resume + reset verified and a 52.35 s single fresh-browser spot check). CI workflow fix was pushed and verified with a successful GitHub Actions run; see the CI evidence below.
 
 ## Live links
 
 - **Live app (GitHub Pages):** https://glorybuilds.github.io/guardrail/ — verified HTTP 200, seeded end-to-end by the demo recorder on 2026-12-29.
-- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, latest commit `81a654d`, tag `v1.0.0`)
+- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, latest commit `55d17a8`, tag `v1.0.0`)
+- **DoraHacks BUIDL (submitted, verified):** https://dorahacks.io/buidl/57891 — BUIDL id `57891`, application id `63648` in Stellar Hacks: Full Orbit (hackathon 2507, Default Track 4848), verified anonymously with status 4; proof and screenshot in `docs/submission/dorahacks-submission.json` and `docs/submission/dorahacks-buidl-57891.png`
 - **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 30 fps, H.264 + AAC, 11 narrated scenes, Windows SAPI Zira voice)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour:** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) (offline, 9 real screenshots, arrow-key navigation; slide 9 callout verified pointing at active-signer box)
@@ -43,10 +44,10 @@ Date: 2026-12-29, audited and re-verified 2026-12-31 (Stellar Hacks: Full Orbit)
 
 ## Task status (22/23 done, 1 partial)
 
-All P0–P3, P4-T1..T4, P5-T1..T2, P6-T1, P6-T3..T4, P7-T1 and P8-T1..T2 are DONE with evidence above. P4-T5 is PARTIAL (below). P6-T2 CI workflow was pushed at commit `e375937` with Stellar CLI 30.1.0 fix and verified with a successful GitHub Actions run (#53058156112); prior runs on GitHub Actions failed only at the contracts wasm build. DoraHacks BUIDL submission pending.
+All P0–P3, P4-T1..T4, P5-T1..T2, P6-T1, P6-T3..T4, P7-T1 and P8-T1..T2 are DONE with evidence above. P4-T5 is PARTIAL (below). P6-T2 CI workflow was pushed at commit `e375937` with Stellar CLI 30.1.0 fix and verified with a successful GitHub Actions run (#53058156112); prior runs on GitHub Actions failed only at the contracts wasm build. DoraHacks BUIDL 57891 was submitted and verified on 2027-01-01.
 
 **Remaining gap — P4-T5 (PARTIAL):** Judge Mode one-click seed works on a cold browser and creates 4 wallets, 3 policies, 2 plans, 2 subscriptions (10 confirmed txs, 11 activity entries, 0 page errors), reload is idempotent (same `seededAt`, no re-seed, no launch button), and Reset demo returns to landing and clears storage. Measured cold-seed time in `deployments/cold-seed-result.json` was **92.27 s** (85.19 s from click to `seededAt`) while three subagents and local builds were running — above the **< 60 s** acceptance target, so it is not marked done. A single 2026-12-31 fresh-browser spot check reached `seededAt` in **52.35 s** from click (local preview, headless Chrome), but that is not a full repeated acceptance run.
 
-**Remaining gap — DoraHacks upload (external, unverified):** Deadline extended to 2027-01-01 17:00 UTC. BUIDL data prepared in `docs/submission/dorahacks-submission.json` with repo URL, live app URL, and demo video info. Submission pending via signed-in Chrome browser.
+**DoraHacks submission (DONE, verified 2027-01-01):** BUIDL `Guardrail` created as id **57891** under owner 362389 (`eleven-smg`) with live URL https://glorybuilds.github.io/guardrail/, repo https://github.com/eleven-smg/guardrail, demo video https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4 (jsDelivr of repo `demo-video.mp4`, HTTP 200 `video/mp4`, 4,804,619 bytes), contract explorer link and README link. Published to Stellar Hacks: Full Orbit (hackathon 2507) as application id **63648**, track 4848 (Default Track), submit time 2027-01-01T13:08:51Z. Anonymous re-checks after submission: `GET /api/v1/hub/buidls?owner=362389` HTTP 200 lists Guardrail (count 6); `GET /api/v1/hub/hackathons/2507/buidls?search=Guardrail` HTTP 200 includes application 63648 with status **4**; `GET /api/v1/hub/buidls/57891` HTTP 200 returns the three URLs above; public page https://dorahacks.io/buidl/57891 HTTP 200, title `Guardrail | Buidls | DoraHacks`, screenshot at `docs/submission/dorahacks-buidl-57891.png`. Proof: `docs/submission/dorahacks-submission.json`. (One private contact field was required by the DoraHacks API; the owner's existing DoraHacks profile contact was used.)
 
-**Last updated:** 2027-01-01T02:02:00Z UTC
+**Last updated:** 2027-01-01T13:15:00Z UTC

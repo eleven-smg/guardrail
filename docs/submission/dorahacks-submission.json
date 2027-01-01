@@ -1,26 +1,68 @@
 {
-  "submission_time_utc": "2027-01-01T00:00:00Z",
-  "deadline_utc": "2027-01-01T17:00:00Z",
-  "buidl_info": {
+  "platform": "DoraHacks",
+  "hackathon": "Stellar Hacks: Full Orbit",
+  "hackathon_id": 2507,
+  "status": "submitted_verified",
+  "submission_time_utc": "2027-01-01T13:08:51Z",
+  "buidl_id": 57891,
+  "application_id": 63648,
+  "application_status": 4,
+  "track": {"id": 4848, "name": "Default Track"},
+  "buidl_url": "https://dorahacks.io/buidl/57891",
+  "buidl_page_url": "https://dorahacks.io/build/57891",
+  "hackathon_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/build",
+  "screenshot": "docs/submission/dorahacks-buidl-57891.png",
+  "owner": {"id": 362389, "nick_name": "eleven-smg"},
+  "fields": {
     "name": "Guardrail",
     "vision": "Programmable on-chain spending rules for smart accounts and AI agents on Stellar Soroban",
-    "description": "Guardrail is a Soroban smart contract that enforces programmable spending rules for smart accounts and AI agents. It provides per-transaction caps, rolling window budgets, merchant allowlists, policy pause/resume, subscription management with charge scheduling, and emergency revoke with refund. Built for Stellar Hacks: Full Orbit with real testnet evidence, 47/47 contract tests, 115/115 SDK tests, 27/27 server tests, and a live GitHub Pages demo app.",
+    "description": "Guardrail is a Soroban smart contract that enforces programmable spending rules for smart accounts and AI agents. It provides per-transaction caps, rolling window budgets, merchant allowlists, policy pause/resume, subscription management with charge scheduling, and emergency revoke with refund. Built for Stellar Hacks: Full Orbit with real testnet evidence: 47/47 contract tests, 115/115 SDK tests, 27/27 server tests, 9/9 E2E beats, and a live GitHub Pages demo app.",
     "github_url": "https://github.com/eleven-smg/guardrail",
     "demo_url": "https://glorybuilds.github.io/guardrail/",
-    "demo_video_url": "repo: demo-video.mp4 (104.6s, 1920x1080, 11 narrated scenes, H.264+AAC)",
+    "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4",
+    "demo_video_source": "demo-video.mp4 (104.6s, 1920x1080, 11 narrated scenes, H.264+AAC, 4804619 bytes; jsDelivr verified HTTP 200 video/mp4)",
+    "image_url": "#166534",
     "links": [
-      {"type": "repo", "url": "https://github.com/eleven-smg/guardrail"},
-      {"type": "live", "url": "https://glorybuilds.github.io/guardrail/"},
-      {"type": "video", "url": "repo: demo-video.mp4"},
-      {"type": "contract", "url": "https://stellar.expert/explorer/testnet/contract/CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL"},
-      {"type": "docs", "url": "https://github.com/eleven-smg/guardrail/blob/orbit/guardrail-v1/README.md"}
+      "https://github.com/eleven-smg/guardrail",
+      "https://glorybuilds.github.io/guardrail/",
+      "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4",
+      "https://stellar.expert/explorer/testnet/contract/CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
+      "https://github.com/eleven-smg/guardrail/blob/orbit/guardrail-v1/README.md"
     ],
-    "team_description": "Built by Devine for Stellar Hacks: Full Orbit. Guardrail is a Soroban smart contract wallet with programmable spending rules: per-tx caps, rolling daily budgets, allowlists, policy/subscription management, and emergency revoke. All 47 contract tests pass, 115 SDK tests pass, 27 server tests pass. Live demo at https://glorybuilds.github.io/guardrail/ with real testnet transactions recorded in deployments/e2e-result.json."
+    "team_description": "Solo builder (eleven-smg). Built for Stellar Hacks: Full Orbit. Guardrail is a Soroban smart contract with programmable spending rules for smart accounts and AI agents: per-tx caps, rolling daily budgets, allowlists, policies, subscriptions, and emergency revoke. Live demo at https://glorybuilds.github.io/guardrail/ with real testnet transactions recorded in deployments/e2e-result.json."
   },
-  "hackathon_requirements": {
-    "track_ids": [4848],
-    "built_for": "Stellar Hacks: Full Orbit",
-    "network": "Stellar Testnet"
+  "verification": {
+    "method": "Anonymous GET after submission (no auth)",
+    "checked_at_utc": "2027-01-01T13:09:00Z",
+    "endpoints": {
+      "owner_list": {
+        "url": "https://dorahacks.io/api/v1/hub/buidls?owner=362389",
+        "http_status": 200,
+        "count": 6,
+        "guardrail_listed": true
+      },
+      "hackathon_buidls": {
+        "url": "https://dorahacks.io/api/v1/hub/hackathons/2507/buidls?search=Guardrail",
+        "http_status": 200,
+        "application_found": true,
+        "application_id": 63648,
+        "application_status": 4
+      },
+      "buidl_detail": {
+        "url": "https://dorahacks.io/api/v1/hub/buidls/57891",
+        "http_status": 200,
+        "name": "Guardrail",
+        "github_url": "https://github.com/eleven-smg/guardrail",
+        "demo_url": "https://glorybuilds.github.io/guardrail/",
+        "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4"
+      },
+      "public_page": {
+        "url": "https://dorahacks.io/buidl/57891",
+        "http_status": 200,
+        "title": "Guardrail | Buidls | DoraHacks",
+        "screenshot": "docs/submission/dorahacks-buidl-57891.png"
+      }
+    }
   },
   "evidence": {
     "contract_tests": "47/47 pass",
@@ -37,7 +79,6 @@
     "deploy_tx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3"
   },
   "gaps": {
-    "P4-T5_cold_seed": "92.27s measured (target <60s), idempotent resume verified",
-    "dora_hacks_upload": "Pending external upload"
+    "P4-T5_cold_seed": "92.27s measured (target <60s), idempotent resume verified"
   }
 }

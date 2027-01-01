@@ -91,7 +91,8 @@ Other beat-1 txs: faucet `19b9cbd8a668f310e1492178968e5af226979f5f5b52d1e6c73cdc
 
 - **Live app:** <https://glorybuilds.github.io/guardrail/> (verified HTTP 200, title "Guardrail - spending rules for smart accounts")
 - **Repository:** <https://github.com/eleven-smg/guardrail> (branch `orbit/guardrail-v1`)
-- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; 11:51:48Z recorded 2026-12-31 on local dev build; **DoraHacks BUIDL upload not verified** from this workspace)
+- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; 11:51:48Z recorded 2026-12-31 on local dev build; **uploaded link in DoraHacks BUIDL 57891:** https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4)
+- **DoraHacks BUIDL:** https://dorahacks.io/buidl/57891 (id 57891, application 63648 under Stellar Hacks: Full Orbit, verified 2027-01-01)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour:** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) (single self-contained file, opens by double-click)
 - **Demo script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
@@ -137,5 +138,5 @@ Built for Stellar Hacks: Full Orbit by the Guardrail team (GitHub `eleven-smg`).
 - **Signer behaviour:** Subscribe always signs as the parent actor (valid as policy owner); "Charge now" is clickable when not due to demonstrate `NotDue (#19)`; Dashboard and subscription pause/resume/cancel actions always sign as parent.
 - **Only DemoShop is a signable merchant**; BookNook, WeatherAPI and Corner Store are allowlist target addresses only.
 - **CI workflow:** 4 jobs (contracts test + wasm build, sdk, server, app). GitHub Actions run [#52959824845](https://github.com/eleven-smg/guardrail/actions/runs/52959824845) on commit `85867ea` passed all jobs. Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed sdk/server/app and failed only the contracts job at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30). The workflow fix installed Stellar CLI 30.1.0 and built via `npm run build:wasm` (`stellar contract build`).
-- **DoraHacks upload:** `SUBMISSION.md` and `demo-video.mp4` are ready in the repo; the BUIDL page upload is an external action not verified from this workspace.
+- **DoraHacks submission:** Submitted and verified on 2027-01-01 — BUIDL **57891** (https://dorahacks.io/buidl/57891), application **63648** in Stellar Hacks: Full Orbit (hackathon 2507, Default Track 4848, status 4). Proof in `docs/submission/dorahacks-submission.json`, screenshot `docs/submission/dorahacks-buidl-57891.png`.
 - **Server REST API** is tested independently and not consumed by the hosted app.

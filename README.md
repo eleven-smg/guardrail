@@ -10,7 +10,8 @@ Deployed and tested on **Stellar Testnet** only. The demo token is **Test USDC (
 
 - **Live app (Stellar Testnet):** <https://glorybuilds.github.io/guardrail/> (verified HTTP 200, title "Guardrail - spending rules for smart accounts")
 - **Repository:** <https://github.com/eleven-smg/guardrail> (branch `orbit/guardrail-v1`)
-- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; DoraHacks upload not verified from this workspace)
+- **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 11 narrated scenes; uploaded link in DoraHacks BUIDL 57891: https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4)
+- **DoraHacks BUIDL:** https://dorahacks.io/buidl/57891 — submitted to Stellar Hacks: Full Orbit (hackathon 2507, application 63648, status 4, verified 2027-01-01)
 - **Hackathon submission:** [`SUBMISSION.md`](SUBMISSION.md)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
 - **Guided tour (self-contained, opens by double-click):** [`docs/tour/onboarding.html`](docs/tour/onboarding.html)
@@ -302,7 +303,7 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 - **UI conveniences with caveats.** Checkout "Empty the vault" ($999) hits `OverPerTxCap #11` first with default caps (per-tx check precedes balance); Withdraw is all-or-nothing in the UI (contract supports partial); "Charge now" is clickable when not due to demonstrate `NotDue #19`.
 - **Reset demo is local only.** It clears browser keys, activity, and cached chain data; on-chain policies/subscriptions remain on testnet but become orphaned.
 - **CI status.** GitHub Actions run [#52959824845](https://github.com/eleven-smg/guardrail/actions/runs/52959824845) on commit `85867ea` passed all 4 jobs (contracts test + wasm build, sdk, server, app). Earlier runs `4d49d6c`, `a21821c`, `fc83d9c` passed sdk/server/app and failed only contracts at **Build release wasm** (soroban-sdk 30.1 requires Stellar CLI v30).
-- **Submission upload.** `SUBMISSION.md` and `demo-video.mp4` are ready in the repository; uploading them to the DoraHacks BUIDL page is an external action that has not been verified from this workspace.
+- **Submission upload.** Submitted and verified on 2027-01-01: DoraHacks BUIDL **57891** (application **63648**, Stellar Hacks: Full Orbit, track 4848) with live URL, repo URL, demo video link, contract explorer link and README link. Anonymous API checks and public page verified; proof in `docs/submission/dorahacks-submission.json` and screenshot `docs/submission/dorahacks-buidl-57891.png`.
 - **Docs cross-links.** `docs/tour/onboarding.html` is a self-contained offline tour; `demo-video.mp4` is the recorded walkthrough (see [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the shot list). `npm run deploy` defaults to dry-run; real deployment requires `STELLAR_DEPLOY_OK=1` and the repo-local `deployer` identity.
 
 ---
@@ -312,7 +313,7 @@ CI workflow `.github/workflows/ci.yml` defines 4 jobs: `contracts` (host tests +
 See [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md) for the living checklist and evidence. Summary at v1.0.0:
 
 - **Done:** contract policy + subscription engine, 47 tests, wasm build matching deployed bytecode, testnet deployment, SDK (115 tests), optional server (27 tests), app (typecheck/build), on-chain smoke (9 txs + 4 rejections), 9-beat E2E (17 txs + 7 rejections), browser-verified UI flows, Judge Mode seed/resume/reset, deploy/verify scripts, docs set, hosted app URL reachable (HTTP 200), tour + demo video present in repo (release `4d49d6c`, tag `v1.0.0`), UX hardening (faucet, mobile About, plan Pause/Activate, human-readable errors, stale verdict reset).
-- **Partial / pending:** cold-seed `<60 s` target not met (recorded 92.27 s; 57.3 s single spot check is not a full acceptance run, P4-T5), CI workflow verified green, clean-clone cold verification not recorded in the 2026-12-31 audit (P8-T1 residual), DoraHacks BUIDL/video upload not verified, no UI for plan price/period edit or admin pause, server API not consumed by app.
+- **Partial / pending:** cold-seed `<60 s` target not met (recorded 92.27 s; 57.3 s single spot check is not a full acceptance run, P4-T5), CI workflow verified green, clean-clone cold verification not recorded in the 2026-12-31 audit (P8-T1 residual), no UI for plan price/period edit or admin pause, server API not consumed by app. DoraHacks BUIDL 57891 submitted and verified 2027-01-01.
 
 ## License
 

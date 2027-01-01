@@ -106,4 +106,14 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 - Remaining UI gaps: edit-policy Spender dropdown is disabled (contract `update_policy` cannot change subject); no UI to edit a plan's name/price/period (`update_plan` exists in contract + SDK; Pause/Activate toggles `active`); no UI for admin `set_paused`; only DemoShop is a signable merchant.
 - Server REST API is not consumed by the hosted app (`VITE_API_URL` loaded but unused).
 - Embedded `localStorage` signer only; no Freighter/Wallet Kit or passkey support yet. Contracts are unaudited and testnet-only; TUSD is not real USDC.
-- DoraHacks BUIDL/video upload has not been verified from this workspace; `SUBMISSION.md` and `demo-video.mp4` are ready in the repository.
+- ~~DoraHacks BUIDL/video upload has not been verified from this workspace~~ — **done 2027-01-01**: BUIDL 57891 (https://dorahacks.io/buidl/57891), application 63648 in Stellar Hacks: Full Orbit, status 4, with live URL, repo URL and demo video link; proof in `docs/submission/dorahacks-submission.json`.
+
+## [1.0.1] — 2027-01-01
+
+### Submission / release evidence
+
+- DoraHacks BUIDL **Guardrail** created and submitted to Stellar Hacks: Full Orbit: BUIDL id **57891** (https://dorahacks.io/buidl/57891), application id **63648**, track 4848 (Default Track), submit time 2027-01-01T13:08:51Z, status **4** verified anonymously via `GET /api/v1/hub/buidls?owner=362389`, `GET /api/v1/hub/hackathons/2507/buidls?search=Guardrail` and `GET /api/v1/hub/buidls/57891`.
+- BUIDL links: live app https://glorybuilds.github.io/guardrail/, repo https://github.com/eleven-smg/guardrail, demo video https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4 (HTTP 200 `video/mp4`), Stellar Expert contract page, README.
+- Proof: `docs/submission/dorahacks-submission.json`; BUIDL page screenshot `docs/submission/dorahacks-buidl-57891.png`; public page https://dorahacks.io/buidl/57891 HTTP 200.
+- Docs reconciled: DONE.md, README.md, SUBMISSION.md, DEMO_SCRIPT.md, ROADMAP.md, PROGRESS.md, STATE.json.
+- Remaining known gaps unchanged: Judge Mode cold-seed `<60 s` not met (P4-T5 partial, 92.27 s official run / 52.35 s single spot check); clean-clone cold verification not recorded (P8-T1 residual). CI green at run #53058156112 on commit `94bc514`.
