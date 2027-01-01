@@ -10,7 +10,7 @@ Stellar Hacks: Full Orbit · Guardrail track · build window Dec 14–29, 2026 �
 
 Guardrail is a **consumer-grade policy engine for smart accounts on Stellar**: a Soroban contract plus a zero-install web app that lets a non-technical person give a child, a teammate, or an AI agent a *real* on-chain spending allowance — per-transaction caps, weekly/monthly budgets, merchant allowlists, expiry, and one-tap revoke — and lets merchants pull recurring subscriptions that are themselves bounded by the same rules.
 
-## 2. The problem
+## 2. The opportunity
 
 2026 shipped delegated auth and smart accounts on Stellar. Setting a spending rule still means writing a contract. Meanwhile:
 
@@ -156,7 +156,7 @@ OUT (see BACKLOG.md): fiat ramps, card issuing, mainnet, multichain, real passke
 * [x] `cargo test` green (≥25 tests), `pnpm test` green, `pnpm build` green
 * [x] Judge Mode works from a cold browser in <60s (2027-01-01: 47.33 s / 48.97 s on live app)
 * [x] Allowed spend, over-cap reject, merchant reject, pause, revoke, subscription charge all proven with tx hashes
-* [x] README: architecture diagram, 5-minute walkthrough, run instructions, limitations, roadmap
+* [x] README: architecture diagram, 5-minute walkthrough, run instructions, production readiness, roadmap
 * [x] SUBMISSION.md with contract IDs, tx hashes, demo video link/script, team, track
 * [x] CI workflow green on push
 * [x] No secrets, no real funds, testnet only

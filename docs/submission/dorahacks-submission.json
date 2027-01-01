@@ -7,16 +7,22 @@
   "buidl_id": 57891,
   "application_id": 63648,
   "application_status": 4,
-  "track": {"id": 4848, "name": "Default Track"},
+  "track": {
+    "id": 4848,
+    "name": "Default Track"
+  },
   "buidl_url": "https://dorahacks.io/buidl/57891",
   "buidl_page_url": "https://dorahacks.io/build/57891",
   "hackathon_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/build",
   "screenshot": "docs/submission/dorahacks-buidl-57891.png",
-  "owner": {"id": 362389, "nick_name": "eleven-smg"},
+  "owner": {
+    "id": 362389,
+    "nick_name": "eleven-smg"
+  },
   "fields": {
     "name": "Guardrail",
     "vision": "Programmable on-chain spending rules for smart accounts and AI agents on Stellar Soroban",
-    "description": "Guardrail is a Soroban smart contract that enforces programmable spending rules for smart accounts and AI agents. It provides per-transaction caps, rolling window budgets, merchant allowlists, policy pause/resume, subscription management with charge scheduling, and emergency revoke with refund. Built for Stellar Hacks: Full Orbit with real testnet evidence: 47/47 contract tests, 115/115 SDK tests, 27/27 server tests, 9/9 E2E beats, and a live GitHub Pages demo app.",
+    "description": "Guardrail is a Soroban smart contract that enforces programmable spending rules for smart accounts and AI agents on Stellar. It provides per-transaction caps, rolling window budgets, merchant allowlists, policy pause/resume, subscription management with charge scheduling, and emergency revoke with refund.\n\nThe opportunity\nStellar smart accounts and delegated auth make programmable money possible, but a parent, small team or AI agent still cannot set and enforce a spending rule without writing a contract. Guardrail gives them a judge-clickable, human-readable policy layer: per-tx caps, weekly/monthly budgets, merchant allowlists, expiry, one-tap revoke and bounded merchant subscriptions, all enforced on-chain.\n\nWhat this addresses\n- Families and teams can give a child, teammate or contractor a real on-chain allowance that cannot be overdrawn or spent outside approved merchants.\n- AI agents can receive bounded budgets: a per-call cap, only allowlisted APIs and an expiry, with instant revoke.\n- Subscriptions are pulled by the merchant only within the customer's policy limits, not an unlimited mandate.\n\nProduction readiness\n- Contracts: 47/47 host tests; release wasm 27,596 bytes, sha256 99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2 matching deployed bytecode; contract CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL on Stellar testnet, version() = guardrail-1.0.0.\n- SDK and server: 115/115 SDK tests, 27/27 server tests; fresh clone of commit 2c82ec4 verified on 2027-01-01 (contracts 47/47, SDK 115/115, server 27/27, app typecheck and production build 678 modules).\n- End-to-end evidence: 9/9 E2E beats with 17 confirmed testnet txs and 7 rejected simulations (OverPerTxCap #11, MerchantNotAllowed #13, PolicyPaused #8, NotDue #19, SubscriptionPaused #18, SubscriptionInactive #17, PolicyRevoked #9); smoke 9 confirmed txs + 4 rejected simulations.\n- Live demo: https://glorybuilds.github.io/guardrail/ (HTTP 200); Judge Mode cold seed measured 47.33 s and 48.97 s on 2027-01-01 (under the 60 s target; landing copy says about 50 seconds), creating 10 confirmed txs and 11 activity entries with idempotent reload and Reset demo.\n- Demo video: https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4 (104.6 s, 1920x1080, H.264+AAC).\n- Current scope: Stellar testnet only, TUSD demo token; v1.0 uses an embedded browser demo signer, and wallet-extension/passkey adapters plus plan price/period editing UI are roadmap items. The server API is tested independently and is not on the hosted app's path.\n- Repo: https://github.com/eleven-smg/guardrail; BUIDL 57891 (application 63648, Stellar Hacks: Full Orbit, track 4848).",
     "github_url": "https://github.com/eleven-smg/guardrail",
     "demo_url": "https://glorybuilds.github.io/guardrail/",
     "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4",
@@ -29,11 +35,12 @@
       "https://stellar.expert/explorer/testnet/contract/CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL",
       "https://github.com/eleven-smg/guardrail/blob/orbit/guardrail-v1/README.md"
     ],
-    "team_description": "Solo builder (eleven-smg). Built for Stellar Hacks: Full Orbit. Guardrail is a Soroban smart contract with programmable spending rules for smart accounts and AI agents: per-tx caps, rolling daily budgets, allowlists, policies, subscriptions, and emergency revoke. Live demo at https://glorybuilds.github.io/guardrail/ with real testnet transactions recorded in deployments/e2e-result.json."
+    "team_description": "Solo builder (eleven-smg). Built for Stellar Hacks: Full Orbit. Guardrail is a Soroban smart contract with programmable spending rules for smart accounts and AI agents: per-tx caps, rolling daily budgets, allowlists, policies, subscriptions, and emergency revoke. Live demo at https://glorybuilds.github.io/guardrail/ with real testnet transactions recorded in deployments/e2e-result.json.",
+    "description_paragraphs": 4
   },
   "verification": {
     "method": "Anonymous GET after submission (no auth)",
-    "checked_at_utc": "2027-01-01T13:09:00Z",
+    "checked_at_utc": "2027-01-01T16:44:19Z",
     "endpoints": {
       "owner_list": {
         "url": "https://dorahacks.io/api/v1/hub/buidls?owner=362389",
@@ -54,7 +61,15 @@
         "name": "Guardrail",
         "github_url": "https://github.com/eleven-smg/guardrail",
         "demo_url": "https://glorybuilds.github.io/guardrail/",
-        "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4"
+        "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4",
+        "description_length": 2683,
+        "description_paragraphs": 4,
+        "description_headings": [
+          "The opportunity",
+          "What this addresses",
+          "Production readiness"
+        ],
+        "old_headings_present": false
       },
       "public_page": {
         "url": "https://dorahacks.io/buidl/57891",
@@ -62,6 +77,37 @@
         "title": "Guardrail | Buidls | DoraHacks",
         "screenshot": "docs/submission/dorahacks-buidl-57891.png"
       }
+    },
+    "live_description_update": {
+      "checked_at_utc": "2027-01-01T16:44:19Z",
+      "method": "PATCH /api/v1/hub/buidls/57891 via same-origin fetch from signed-in Chrome (browse extension, eleven-smg account)",
+      "http_status": 200,
+      "live_updated_at": "2027-01-02T00:42:38",
+      "description_chars": 2683,
+      "paragraphs": 4,
+      "headings": [
+        "The opportunity",
+        "What this addresses",
+        "Production readiness"
+      ],
+      "forbidden_headings_found": false,
+      "anonymous_recheck_http_status": 200,
+      "track_4848_verified": true,
+      "application_status": 4,
+      "screenshot_refreshed": "docs/submission/dorahacks-buidl-57891.png"
+    },
+    "live_url_check": {
+      "url": "https://glorybuilds.github.io/guardrail/",
+      "http_status": 200,
+      "landing_copy": "about 50 seconds verified in live bundle assets/index-CMvhLACN.js",
+      "checked_at_utc": "2027-01-01T16:44:19Z"
+    },
+    "demo_video_check": {
+      "url": "https://cdn.jsdelivr.net/gh/eleven-smg/guardrail@55d17a8/demo-video.mp4",
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "bytes": 4804619,
+      "checked_at_utc": "2027-01-01T16:44:19Z"
     }
   },
   "evidence": {
@@ -76,9 +122,21 @@
     ],
     "wasm_sha256": "99ca93a3d1add907756abf9dcc24f96b46c4dc4d7e947b8549289c7ec90fdff2",
     "wasm_size_bytes": 27596,
-    "deploy_tx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3"
+    "deploy_tx": "983f456b47a4b9eb2644d6f03b52d3fcd9acee93cd015c9c251ea7d483e5eed3",
+    "fresh_clone": {
+      "commit": "2c82ec4",
+      "date": "2027-01-01",
+      "path": "%TEMP%\\opencode\\guardrail-cleanclone",
+      "contract_tests": "47/47 pass",
+      "sdk_tests": "115/115 pass",
+      "server_tests": "27/27 pass",
+      "app_typecheck_build": "pass, 678 modules",
+      "note": "npm install required in clone before build; final npm test 3+2 files, 115+27 tests passed; build 678 modules in 2.52s"
+    }
   },
   "gaps": {
-    "P4-T5_cold_seed": "Resolved 2027-01-01: two cold-browser acceptance runs on live app seeded in 47.33s and 48.97s (<60s target); earlier 92.27s run kept as history"
-  }
+    "P4-T5_cold_seed": "Resolved 2027-01-01: two cold-browser acceptance runs on live app seeded in 47.33s and 48.97s (<60s target); earlier 92.27s run kept as history",
+    "submission_copy_headings": "Resolved 2027-01-01: headings renamed to The opportunity / What this addresses / Production readiness in README, SUBMISSION, docs, CHANGELOG, landing copy and live BUIDL 57891 description; landing copy now about 50 seconds; fresh-clone verification recorded."
+  },
+  "submission_ready": true
 }

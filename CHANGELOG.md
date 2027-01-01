@@ -91,8 +91,8 @@ First public release: Stellar Hacks: Full Orbit submission. Deployed to Stellar 
 
 ### Documentation
 
-- `README.md`: pitch, live links, contract IDs, proof tables (E2E, smoke, browser-verified), architecture diagram, features, 5-minute Judge Mode walkthrough, local run instructions, error codes, security and limitations, repo layout, tests/CI, roadmap, license.
-- `SUBMISSION.md`: DoraHacks submission text (tagline, track, description, how it works, what is on-chain, contract IDs and tx hashes, links, tech stack, verification, limitations).
+- `README.md`: pitch, live links, contract IDs, proof tables (E2E, smoke, browser-verified), architecture diagram, features, 5-minute Judge Mode walkthrough, local run instructions, error codes, security and production readiness, repo layout, tests/CI, roadmap, license.
+- `SUBMISSION.md`: DoraHacks submission text (tagline, track, description, how it works, what is on-chain, contract IDs and tx hashes, links, tech stack, verification, production readiness).
 - `docs/FEATURE-GUIDE.md`: full verified feature inventory by area with click paths, defaults/limits, and an honest dead/unverified control list.
 - `DEMO_SCRIPT.md`: shot-by-shot under-3-minute narration script with timestamps, clicks, captions and expected on-chain results.
 - `docs/tour/onboarding.html`: self-contained offline guided tour (no network, no side effects) and `demo-video.mp4`: recorded walkthrough video.

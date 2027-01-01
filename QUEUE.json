@@ -283,7 +283,7 @@
       "app/src/lib/seed.ts",
       "app/src/pages/Landing.tsx"
     ],
-    "evidence": "Cold-browser acceptance runs on the live GitHub Pages app https://glorybuilds.github.io/guardrail/ (headless Chrome, fresh context, 0 localStorage keys) on 2027-01-01: run A started 13:13:06.600Z, seededAt in 47.33s (47.44s poll, dashboard 51.1s), 8/8 steps, 10 confirmed txs (policies #47/#48/#49, plans #35/#36, subs #31/#32), 11 activity entries, 0 page errors, reload idempotent (650ms, same seededAt, no launch button); run B started 13:15:04.816Z, seededAt in 48.97s (dashboard 52.05s), 10 txs (policies #50/#51/#52, plans #37/#38, subs #33/#34), 11 activity entries, 0 page errors, reload idempotent (706ms), Reset demo from About page returned to landing #/ with Launch Judge Mode visible and demo state cleared. Both runs <60s target. Evidence: deployments/cold-seed-result.json (runs A/B + previous 2026-12-29 92.27s run history), deployments/cold-seed-dashboard.png. Landing copy still says 'about 30 seconds'; measured ~50s."
+    "evidence": "Cold-browser acceptance runs on the live GitHub Pages app https://glorybuilds.github.io/guardrail/ (headless Chrome, fresh context, 0 localStorage keys) on 2027-01-01: run A started 13:13:06.600Z, seededAt in 47.33s (47.44s poll, dashboard 51.1s), 8/8 steps, 10 confirmed txs (policies #47/#48/#49, plans #35/#36, subs #31/#32), 11 activity entries, 0 page errors, reload idempotent (650ms, same seededAt, no launch button); run B started 13:15:04.816Z, seededAt in 48.97s (dashboard 52.05s), 10 txs (policies #50/#51/#52, plans #37/#38, subs #33/#34), 11 activity entries, 0 page errors, reload idempotent (706ms), Reset demo from About page returned to landing #/ with Launch Judge Mode visible and demo state cleared. Both runs <60s target. Evidence: deployments/cold-seed-result.json (runs A/B + previous 2026-12-29 92.27s run history), deployments/cold-seed-dashboard.png. Landing copy updated to 'about 50 seconds'."
   },
   {
     "id": "P5-T1",
@@ -371,7 +371,7 @@
     "phase": "P6",
     "version": "v1.0",
     "title": "README, SUBMISSION, docs",
-    "spec": "README with architecture, 5-min walkthrough, run instructions, limitations, roadmap; SUBMISSION.md with IDs + tx hashes",
+    "spec": "README with architecture, 5-min walkthrough, run instructions, production readiness, roadmap; SUBMISSION.md with IDs + tx hashes",
     "acceptance": [
       "every command in README verified",
       "no placeholder text"
@@ -385,7 +385,7 @@
       "SUBMISSION.md"
     ],
     "completed_at": "2026-12-29T19:40:00Z",
-    "evidence": "README.md (pitch, architecture, live URL, video, contract IDs, real tx proof table, run instructions, error codes, limitations), SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, embedded real screenshots), DEMO_SCRIPT.md, CHANGELOG.md committed in a21821c."
+    "evidence": "README.md (pitch, architecture, live URL, video, contract IDs, real tx proof table, run instructions, error codes, production readiness), SUBMISSION.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, embedded real screenshots), DEMO_SCRIPT.md, CHANGELOG.md committed in a21821c."
   },
   {
     "id": "P6-T4",

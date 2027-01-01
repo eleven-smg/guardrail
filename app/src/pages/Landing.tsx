@@ -88,7 +88,7 @@ export function Landing({ onStart, seeding, steps }: { onStart: () => void; seed
               </Button>
               <div className="text-[12px] leading-snug text-mist-dim">
                 Creates 4 throwaway testnet wallets, funds them from Friendbot, and publishes 3 policies + 2
-                subscriptions in about 30 seconds. No keys to install.
+                subscriptions in about 50 seconds. No keys to install.
               </div>
             </div>
 
