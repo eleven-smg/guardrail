@@ -5,7 +5,7 @@ Date: 2026-12-29, audited and re-verified 2026-12-31; DoraHacks submission compl
 ## Live links
 
 - **Live app (GitHub Pages):** https://glorybuilds.github.io/guardrail/ — verified HTTP 200, seeded end-to-end by the demo recorder on 2026-12-29.
-- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, latest commit `55d17a8`, tag `v1.0.0`)
+- **Source repo:** https://github.com/eleven-smg/guardrail (branch `orbit/guardrail-v1`, latest commit `2c82ec4`, tag `v1.0.0`)
 - **DoraHacks BUIDL (submitted, verified):** https://dorahacks.io/buidl/57891 — BUIDL id `57891`, application id `63648` in Stellar Hacks: Full Orbit (hackathon 2507, Default Track 4848), verified anonymously with status 4; proof and screenshot in `docs/submission/dorahacks-submission.json` and `docs/submission/dorahacks-buidl-57891.png`
 - **Demo video:** [`demo-video.mp4`](demo-video.mp4) (repo root; 104.6 s, 1920×1080, 30 fps, H.264 + AAC, 11 narrated scenes, Windows SAPI Zira voice)
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
