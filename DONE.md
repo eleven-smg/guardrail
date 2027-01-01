@@ -49,4 +49,4 @@ All P0–P3, P4-T1..T4, P5-T1..T2, P6-T1, P6-T3..T4, P7-T1 and P8-T1..T2 are DON
 
 **Remaining gap — DoraHacks upload (external, unverified):** Deadline extended to 2027-01-01 17:00 UTC. BUIDL data prepared in `docs/submission/dorahacks-submission.json` with repo URL, live app URL, and demo video info. Submission pending via signed-in Chrome browser.
 
-**Last updated:** 2027-01-01T01:30:00Z UTC
+**Last updated:** 2027-01-01T02:02:00Z UTC
